@@ -2,7 +2,9 @@
 Updated 2026-11-29 22:58 ET.
 
 - Preview: https://siinxu.github.io/ai-interview-bank/ (GitHub Pages, public repo SiinXu/ai-interview-bank, default branch `main`; `leetcode` was renamed/removed).
-- Final domain interview.incidental.site: NOT bound.
+- LIVE: https://interview.incidental.site/ (bound 2026-11-30 00:50 ET after Siin's approval). CNAME interview → siinxu.github.io, Cloudflare proxied (SSL Full; zone-level AI-bot blocking already on: curl -A GPTBot/CCBot/ClaudeBot → 403, Googlebot → 200). Repo vars CNAME + SITE_ORIGIN set; Pages https_enforced; github.io URL 301s to the domain.
+- Stats: events.js data-site=interview (whitelisted in the deployed incidental-stats; origin regex covers *.incidental.site). Check: https://stats.incidental.site/api/summary?site=interview&internal=all
+- Switch a source off: set "enabled": false in data/sources.json and push.
 - Style: flashcard / index-card (Siin 22:40 assignment). 22:55 visual upgrade: generated flat-lay photo hero (index cards + lemon highlighter, `web/img/hero-*.webp`, made with GenerateImage), colour-block stats band with count-up, featured bento (big/medium/small) of the 24 hand-written approaches, 7 tinted type tiles with icons, company monogram tiles, then the filterable list; no hairline boxes (shadows + tints), paper noise texture, scroll reveal, card tilt on hover. Cream-white cards on a dotted desk, pencil-grey ink and rules, lemon-yellow highlight line + marker, handwritten headings (Caveat, OFL, self-hosted; CJK falls back to system Kaiti). No blue/purple. Fonts: Caveat, Geist, Geist Mono only (no CJK webfont).
 
 ## Data, cron, fallback
