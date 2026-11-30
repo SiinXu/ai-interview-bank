@@ -43,7 +43,7 @@ jobs:
           if ! git diff --cached --quiet; then git commit -m "data: sync $(date -u +%FT%TZ)" && git push; else echo "no data change"; fi
       - name: Build
         run: node scripts/build.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with: { path: site }
       - id: deploy
         uses: actions/deploy-pages@v4
