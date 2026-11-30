@@ -3,7 +3,7 @@ Updated 2026-11-29 22:58 ET.
 
 - Preview: https://siinxu.github.io/ai-interview-bank/ (GitHub Pages, public repo SiinXu/ai-interview-bank, default branch `main`; `leetcode` was renamed/removed).
 - Final domain interview.incidental.site: NOT bound.
-- Style: flashcard / index-card (Siin 22:40 assignment). Cream-white cards on a dotted desk, pencil-grey ink and rules, lemon-yellow highlight line + marker, handwritten headings (Caveat, OFL, self-hosted; CJK falls back to system Kaiti). No blue/purple. Fonts: Caveat, Geist, Geist Mono only (no CJK webfont).
+- Style: flashcard / index-card (Siin 22:40 assignment). 22:55 visual upgrade: generated flat-lay photo hero (index cards + lemon highlighter, `web/img/hero-*.webp`, made with GenerateImage), colour-block stats band with count-up, featured bento (big/medium/small) of the 24 hand-written approaches, 7 tinted type tiles with icons, company monogram tiles, then the filterable list; no hairline boxes (shadows + tints), paper noise texture, scroll reveal, card tilt on hover. Cream-white cards on a dotted desk, pencil-grey ink and rules, lemon-yellow highlight line + marker, handwritten headings (Caveat, OFL, self-hosted; CJK falls back to system Kaiti). No blue/purple. Fonts: Caveat, Geist, Geist Mono only (no CJK webfont).
 
 ## Data, cron, fallback
 - `scripts/sync.mjs` runs in `.github/workflows/sync-deploy.yml` at `17 * * * *` (hourly, UTC) + on push + manual.
