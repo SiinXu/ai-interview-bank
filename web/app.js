@@ -1,0 +1,117 @@
+(() => {
+  const IB = window.IB, d = document, H = d.documentElement;
+  const track = (name, props) => { (window.__ibEvents ||= []).push([name, props, Date.now()]); }; // stats not whitelisted yet: local hook only
+  // theme
+  const tb = d.querySelector('.theme');
+  tb && tb.addEventListener('click', () => {
+    const cur = H.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const nx = cur === 'dark' ? 'light' : 'dark'; H.dataset.theme = nx; try { localStorage.setItem('ib_theme', nx); } catch (e) {}
+    track('theme_switch', { to: nx });
+  });
+  // language memory
+  d.querySelectorAll('.lang a[data-lang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('ib_lang', a.dataset.lang); } catch (e) {} }));
+  try { const saved = localStorage.getItem('ib_lang'); if (IB.loc === 'zh-cn' && saved && saved !== 'zh-cn' && location.pathname.replace(/\/$/, '') === IB.base && !location.search) location.replace(`${IB.base}/${saved}/`); } catch (e) {}
+  d.addEventListener('click', e => { const det = d.querySelector('.lang[open]'); if (det && !det.contains(e.target)) det.removeAttribute('open'); });
+  // relative update time (real fetch time)
+  const upd = d.getElementById('upd');
+  const rel = iso => { const s = (new Date(iso) - Date.now()) / 1000; const rtf = new Intl.RelativeTimeFormat(H.lang, { numeric: 'auto' }); const a = Math.abs(s);
+    return a < 3600 ? rtf.format(Math.round(s / 60), 'minute') : a < 86400 ? rtf.format(Math.round(s / 3600), 'hour') : rtf.format(Math.round(s / 86400), 'day'); };
+  const paintUpd = st => { if (!upd) return; const t = upd.querySelectorAll('time'); if (st) { t[0].dateTime = st.lastRun; t[1].dateTime = st.lastChange; }
+    t.forEach(x => { x.title = x.textContent; x.textContent = rel(x.dateTime); }); };
+  fetch(`${IB.base}/status.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).then(paintUpd).catch(() => paintUpd());
+  const view = d.querySelector('[data-view]'); if (!view) return;
+  let DATA = null, FRAG = null;
+  const load = () => DATA ? Promise.resolve(DATA) : fetch(IB.data).then(r => r.json()).then(j => (DATA = j));
+  const loadFrag = () => FRAG ? Promise.resolve(FRAG) : fetch(IB.data.replace('data.json', 'frag.json')).then(r => r.json()).then(j => (FRAG = j));
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const qhref = id => `${IB.base}${IB.pre}/q/${id}/`;
+  // ---------- filters ----------
+  const form = view.querySelector('.filters');
+  const params = new URLSearchParams(location.search);
+  const getF = () => { const f = new FormData(form); return { q: (f.get('q') || '').trim().toLowerCase(), company: f.get('company') || '', role: f.getAll('role'), type: f.getAll('type'), difficulty: f.getAll('difficulty'), ours: !!f.get('ours') }; };
+  for (const [k, v] of params) { const els = form.querySelectorAll(`[name="${k}"]`); els.forEach(el => { if (el.type === 'checkbox') { if (v.split(',').includes(el.value)) el.checked = true; } else if (el.type !== 'hidden') el.value = v; }); }
+  const match = (x, f) => {
+    if (f.company && !x.c.includes(f.company)) return false;
+    if (f.role.length && !x.r.some(r => f.role.includes(r))) return false;
+    if (f.type.length && !f.type.includes(x.t)) return false;
+    if (f.difficulty.length && !f.difficulty.includes(x.df)) return false;
+    if (f.ours && !x.a) return false;
+    if (f.q) { const hay = (x.s + ' ' + (x.st || '') + ' ' + x.c.map(c => DATA.co[c]).join(' ') + ' ' + DATA.ui['type_' + x.t] + ' ' + DATA.src[x.src].n).toLowerCase(); if (!f.q.split(/\s+/).every(w => hay.includes(w))) return false; }
+    return true;
+  };
+  const syncUrl = f => { const p = new URLSearchParams(location.search); ['q', 'company', 'role', 'type', 'difficulty', 'ours'].forEach(k => p.delete(k));
+    if (f.q) p.set('q', f.q); if (f.company && !form.querySelector('input[type=hidden][name=company]')) p.set('company', f.company);
+    ['role', 'type', 'difficulty'].forEach(k => f[k].length && p.set(k, f[k].join(','))); if (f.ours) p.set('ours', '1');
+    history.replaceState(history.state, '', location.pathname + (p.toString() ? '?' + p : '')); };
+  const countEl = view.querySelector('.count');
+  const ui = k => DATA.ui[k];
+  const card = x => { const co = x.c.slice(0, 3).map(c => DATA.co[c]).join(' · '); const main = x.st || x.s;
+    return `<article class="card" data-id="${x.id}"><div class="meta mono"><span>${esc(ui('type_' + x.t))}</span><span class="dot d-${x.df}">${esc(ui('diff_' + x.df))}</span></div><h3><a class="stretch" href="${qhref(x.id)}" data-q="${x.id}"${x.st ? '' : ` lang="${x.l}"`}>${esc(main)}</a></h3>${x.st ? `<p class="orig" lang="${x.l}">${esc(x.s)}</p>` : ''}<div class="foot-c mono"><span>${esc(co)}</span><span>${esc(DATA.src[x.src].n)}${x.a ? ' · <b class="ours">✎</b>' : ''}</span></div></article>`; };
+  let list = [], shown = 0; const PAGE = 24;
+  const grid = view.querySelector('#grid'), more = view.querySelector('.more'), empty = view.querySelector('.empty');
+  const order = arr => arr.slice().sort((a, b) => (!!b.a - !!a.a) || ((b.c[0] !== 'unattributed') - (a.c[0] !== 'unattributed')) || String(b.d || '').localeCompare(String(a.d || '')));
+  function apply(first) {
+    const f = getF(); if (!first) { syncUrl(f); track('filter', {}); }
+    const base = view.dataset.company ? DATA.q.filter(x => x.c.includes(view.dataset.company)) : DATA.q;
+    list = order(base.filter(x => match(x, f)));
+    countEl.textContent = countEl.dataset.tpl.replace('{n}', list.length);
+    if (view.dataset.view === 'list') { shown = 0; grid.innerHTML = ''; renderMore(); empty.hidden = !!list.length; }
+    else practiceNext(first && params.get('p'));
+  }
+  function renderMore() { grid.insertAdjacentHTML('beforeend', list.slice(shown, shown + PAGE).map(card).join('')); shown = Math.min(list.length, shown + PAGE); more.hidden = shown >= list.length; }
+  more && more.addEventListener('click', renderMore);
+  let tmr; form.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => apply(false), 120); });
+  form.addEventListener('reset', () => setTimeout(() => apply(false), 0));
+  // ---------- modal ----------
+  const modal = d.getElementById('modal'); let lastFocus = null, pushed = false;
+  const focusables = () => [...modal.querySelectorAll('a[href],button,input,select,[tabindex]:not([tabindex="-1"])')].filter(el => !el.hidden && el.offsetParent !== null);
+  async function openQ(id, fromUser) {
+    const fr = await loadFrag(); if (!fr[id]) return;
+    modal.querySelector('#m-body').innerHTML = fr[id];
+    modal.querySelector('.q-title')?.setAttribute('id', 'm-title');
+    modal.querySelector('.fullpage').href = qhref(id);
+    modal.hidden = false; H.classList.add('lock');
+    modal.querySelector('.sheet').focus(); modal.querySelector('.sheet-body').scrollTop = 0;
+    if (fromUser) { const u = new URL(location.href); u.searchParams.set('q_id', id); history.pushState({ m: id }, '', u); pushed = true; }
+    track('preview_open', { id });
+  }
+  function closeQ(fromPop) {
+    if (modal.hidden) return; modal.hidden = true; H.classList.remove('lock');
+    if (!fromPop) { if (pushed) { pushed = false; history.back(); } else { const u = new URL(location.href); u.searchParams.delete('q_id'); history.replaceState(null, '', u); } }
+    if (lastFocus && d.contains(lastFocus)) lastFocus.focus();
+  }
+  if (modal) {
+    modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeQ(false); });
+    modal.querySelector('.copy').addEventListener('click', e => { const b = e.currentTarget; navigator.clipboard?.writeText(location.origin + modal.querySelector('.fullpage').getAttribute('href')).then(() => { const o = b.textContent; b.textContent = b.dataset.ok; setTimeout(() => b.textContent = o, 1400); }); track('copy', {}); });
+    d.addEventListener('keydown', e => {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeQ(false); }
+      if (e.key === 'Tab') { const f = focusables(); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && (d.activeElement === a || d.activeElement === modal.querySelector('.sheet'))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus(); } }
+    });
+    addEventListener('popstate', () => { const id = new URL(location.href).searchParams.get('q_id'); if (id) { pushed = false; openQ(id, false); } else { pushed = false; closeQ(true); } });
+    view.addEventListener('click', e => {
+      const c = e.target.closest('.card'); if (!c) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault(); lastFocus = c.querySelector('.stretch'); openQ(c.dataset.id, true);
+    });
+    view.addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('.card .stretch')) { e.preventDefault(); e.target.click(); } });
+  }
+  // ---------- practice ----------
+  const pcard = d.getElementById('pcard'); let cur = null;
+  async function practiceNext(wantId) {
+    if (!pcard) return; const fr = await loadFrag();
+    if (!list.length) { pcard.innerHTML = `<p class="empty">${esc(ui('noResults'))}</p>`; return; }
+    let x = wantId && list.find(y => y.id === wantId);
+    if (!x) { do { x = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && cur && x.id === cur.id); }
+    cur = x; pcard.innerHTML = fr[x.id] + `<p class="kicker mono"><a href="${qhref(x.id)}">${esc(ui('fullPage'))} →</a></p>`;
+    pcard.querySelectorAll('.ap, .ap + .note, .ap ~ .note').forEach(el => el.classList.add('hidden-ap'));
+    pcard.querySelectorAll('h2').forEach(el => el.classList.add('hidden-ap'));
+    pcard.classList.remove('flip'); void pcard.offsetWidth; pcard.classList.add('flip');
+    const u = new URL(location.href); u.searchParams.set('p', x.id); history.replaceState(null, '', u);
+    const rb = view.querySelector('.reveal'); rb.hidden = false;
+  }
+  view.querySelector('.reveal')?.addEventListener('click', () => { pcard.querySelectorAll('.hidden-ap').forEach(el => el.classList.remove('hidden-ap')); view.querySelector('.reveal').hidden = true; track('preview_open', { id: cur?.id, practice: 1 }); });
+  view.querySelector('.next')?.addEventListener('click', () => practiceNext());
+  load().then(() => { apply(true); const id = params.get('q_id'); if (id && modal) openQ(id, false); });
+})();

@@ -1,0 +1,37 @@
+{
+  "lastRun": "2026-11-30T03:37:45.311Z",
+  "sources": {
+    "exponent": {
+      "ok": true,
+      "count": 510,
+      "fetchedAt": "2026-11-30T03:37:45.311Z",
+      "lastGood": "2026-11-30T03:37:45.311Z"
+    },
+    "kalyan-llm": {
+      "ok": true,
+      "count": 115,
+      "fetchedAt": "2026-11-30T03:37:45.311Z",
+      "lastGood": "2026-11-30T03:37:45.311Z"
+    },
+    "kalyan-rag": {
+      "ok": true,
+      "count": 105,
+      "fetchedAt": "2026-11-30T03:37:45.311Z",
+      "lastGood": "2026-11-30T03:37:45.311Z"
+    },
+    "dsi": {
+      "ok": true,
+      "count": 164,
+      "fetchedAt": "2026-11-30T03:37:45.311Z",
+      "lastGood": "2026-11-30T03:37:45.311Z"
+    },
+    "km1994": {
+      "ok": true,
+      "count": 534,
+      "fetchedAt": "2026-11-30T03:37:45.311Z",
+      "lastGood": "2026-11-30T03:37:45.311Z"
+    }
+  },
+  "lastChange": "2026-11-30T03:37:45.311Z",
+  "total": 1423
+}

@@ -1,0 +1,4 @@
+site/
+node_modules/
+data/status.json
+.DS_Store

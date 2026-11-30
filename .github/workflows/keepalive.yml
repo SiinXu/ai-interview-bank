@@ -1,0 +1,20 @@
+name: keepalive
+# GitHub disables scheduled workflows after 60 days without repository activity. Data commits normally keep it alive;
+# this is the fallback: an empty commit when the last commit is older than 45 days.
+on:
+  schedule:
+    - cron: '0 6 1,15 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          last=$(git log -1 --format=%ct); now=$(date +%s)
+          if [ $(( (now - last) / 86400 )) -ge 45 ]; then
+            git config user.name "interview-bank-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --allow-empty -m "chore: keepalive" && git push
+          else echo "recent activity, nothing to do"; fi

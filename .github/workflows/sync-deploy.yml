@@ -1,0 +1,52 @@
+name: sync-and-deploy
+on:
+  schedule:
+    - cron: '17 * * * *'   # hourly (UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  # Preview on github.io. When interview.incidental.site is bound: set repo variables BASE_PATH='' (empty), SITE_ORIGIN=https://interview.incidental.site, CNAME=interview.incidental.site
+  BASE_PATH: ${{ vars.BASE_PATH != null && vars.BASE_PATH || '/ai-interview-bank' }}
+  SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://siinxu.github.io/ai-interview-bank' }}
+  CNAME: ${{ vars.CNAME || '' }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Sync upstream sources (keeps previous data on failure)
+        id: sync
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS_URL: ${{ env.SITE_ORIGIN }}/status.json
+        run: node scripts/sync.mjs
+      - name: Commit data if the question set changed
+        run: |
+          git config user.name "interview-bank-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/questions.json data/meta.json
+          if ! git diff --cached --quiet; then git commit -m "data: sync $(date -u +%FT%TZ)" && git push; else echo "no data change"; fi
+      - name: Build
+        run: node scripts/build.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Fail the run (email) if every source failed
+        if: steps.sync.outcome == 'failure'
+        run: echo "::error::sync failed for all sources; previous data was deployed" && exit 1

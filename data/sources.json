@@ -1,0 +1,51 @@
+[
+ {
+  "id": "exponent",
+  "name": "Exponent",
+  "url": "https://www.aced.io/questions",
+  "license": "未授权再分发（All rights reserved）",
+  "license_en": "No open license (all rights reserved)",
+  "policy": "stem-link",
+  "author": "Exponent 社区（候选人回报）",
+  "note": "只取题目标题（短句）、公司标签与日期，并链接原题页；不复制任何答案或讨论。",
+  "author_en": "Exponent community (candidate reports)",
+  "note_en": "We take only the question title, company tags and date, and link to the original page. No answers or discussion are copied."
+ },
+ {
+  "id": "kalyan-llm",
+  "name": "LLM Interview Questions and Answers Hub",
+  "url": "https://github.com/KalyanKS-NLP/LLM-Interview-Questions-and-Answers-Hub",
+  "license": "Apache-2.0",
+  "license_en": "Apache-2.0",
+  "policy": "stem-link",
+  "author": "Kalyan KS"
+ },
+ {
+  "id": "kalyan-rag",
+  "name": "RAG Interview Questions and Answers Hub",
+  "url": "https://github.com/KalyanKS-NLP/RAG-Interview-Questions-and-Answers-Hub",
+  "license": "Apache-2.0",
+  "license_en": "Apache-2.0",
+  "policy": "stem-link",
+  "author": "Kalyan KS"
+ },
+ {
+  "id": "dsi",
+  "name": "data-science-interviews",
+  "url": "https://github.com/alexeygrigorev/data-science-interviews",
+  "license": "CC-BY-4.0",
+  "license_en": "CC-BY-4.0",
+  "policy": "stem-link",
+  "author": "Alexey Grigorev & contributors"
+ },
+ {
+  "id": "km1994",
+  "name": "LLMs_interview_notes",
+  "url": "https://github.com/km1994/LLMs_interview_notes",
+  "license": "Apache-2.0",
+  "license_en": "Apache-2.0",
+  "policy": "stem-link",
+  "author": "km1994",
+  "lang": "zh"
+ }
+]

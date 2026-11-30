@@ -1,0 +1,2894 @@
+{
+ "en": {
+  "ui": {
+   "site": "AI Interview Bank",
+   "tagline": "Publicly reported AI PM and AI engineer interview questions, each linked to its source, with answer approaches written by us.",
+   "search": "Search questions",
+   "searchPh": "Search, e.g. RAG, evals, KV cache",
+   "all": "All",
+   "company": "Company",
+   "role": "Role",
+   "type": "Question type",
+   "difficulty": "Difficulty",
+   "clear": "Clear filters",
+   "results": "{n} questions",
+   "noResults": "No questions match these filters.",
+   "loadMore": "Show more",
+   "practice": "Practice",
+   "practiceIntro": "One random question at a time from your current filters. Think it through, then reveal the approach.",
+   "reveal": "Show approach",
+   "next": "Next question",
+   "startPractice": "Start practice",
+   "companies": "Companies",
+   "companiesIntro": "Questions grouped by the company the source says asked them.",
+   "unattributed": "Unattributed",
+   "questionsAt": "Questions reported at {c}",
+   "approach": "Answer approach",
+   "approachOurs": "Written by Incidental AI. It is a way to structure your answer, not an official or model answer.",
+   "framework": "General framework for this question type",
+   "frameworkNote": "We have not written a specific approach for this question yet, so here is our framework for the question type.",
+   "source": "Source",
+   "sourceDate": "Source date",
+   "lastAsked": "Last reported asked",
+   "license": "Licence",
+   "viewSource": "Open the original",
+   "fullPage": "Open full page",
+   "close": "Close",
+   "copyLink": "Copy link",
+   "copied": "Copied",
+   "originalWording": "Original wording",
+   "estDiff": "Estimated by us",
+   "srcDiff": "From the source",
+   "alsoIn": "Also listed in",
+   "updated": "Data updated",
+   "checked": "Last checked",
+   "sources": "Sources",
+   "sourcesIntro": "Every question comes from a public source below. We copy only the short question text and link back; answers are never copied.",
+   "count": "Questions",
+   "status": "Status",
+   "ok": "OK",
+   "stale": "Fetch failed, showing previous data",
+   "about": "About",
+   "aboutText": "Built by Incidental AI. Data is synced from upstream every day by a scheduled job. If a fetch fails, the previous data stays up and is marked here.",
+   "home": "Questions",
+   "lang": "Language",
+   "theme": "Theme",
+   "light": "Light",
+   "dark": "Dark",
+   "skip": "Skip to content",
+   "back": "Back to all questions",
+   "diff_easy": "Easy",
+   "diff_medium": "Medium",
+   "diff_hard": "Hard",
+   "role_ai-pm": "AI product manager",
+   "role_ai-engineer": "AI engineer",
+   "role_ml-engineer": "ML engineer",
+   "role_data-science": "Data scientist",
+   "type_product_sense": "Product sense",
+   "type_llm_sysdesign": "LLM system design",
+   "type_ml_fundamentals": "ML fundamentals",
+   "type_coding": "Coding",
+   "type_behavioral": "Behavioural",
+   "type_case_metrics": "Cases and metrics",
+   "type_prompt_eval": "Prompts and evals",
+   "hasApproach": "With specific approach",
+   "withApproachOnly": "Only questions with a specific approach",
+   "hiddenZh": "{n} questions written only in Chinese are shown on the Chinese pages.",
+   "notFound": "Page not found",
+   "notFoundText": "This page does not exist. Go back to the question bank."
+  },
+  "fw": {
+   "product_sense": [
+    "Clarify the goal, the user and the context before proposing anything.",
+    "Segment users and pick one segment with a clear, painful problem.",
+    "Brainstorm a few solutions, then prioritise by impact, effort and risk, including where AI genuinely helps.",
+    "Define success metrics and guardrails, and say what you would test first."
+   ],
+   "llm_sysdesign": [
+    "Pin down requirements: users, scale, latency, cost and quality targets.",
+    "Draw the main path end to end: clients, API, orchestration, retrieval or tools, model serving, storage.",
+    "Go deep on the hardest part (often context, batching, or retrieval) and state trade-offs.",
+    "Cover evaluation, monitoring, safety and failure handling."
+   ],
+   "ml_fundamentals": [
+    "Give a precise one-sentence definition.",
+    "Explain the intuition, and the math only as far as needed.",
+    "Compare with an alternative and say when you would choose each.",
+    "Add a practical pitfall or example from real work."
+   ],
+   "coding": [
+    "Restate the problem and confirm inputs, outputs and edge cases.",
+    "Start with a simple correct solution, then improve it.",
+    "Talk through complexity in time and space.",
+    "Test with normal, edge and failure cases."
+   ],
+   "behavioral": [
+    "Pick one specific, recent story that fits the question.",
+    "Use STAR: situation, task, action, result.",
+    "Focus on your own decisions and give a measurable result.",
+    "Close with what you learned or would do differently."
+   ],
+   "case_metrics": [
+    "Clarify the product, the goal and the time frame.",
+    "Choose a north-star metric and the input metrics that drive it.",
+    "For a change in a metric, check data issues first, then segment by user, platform and time.",
+    "State a hypothesis, how you would test it, and the guardrail metrics."
+   ],
+   "prompt_eval": [
+    "Define the task and what good output looks like.",
+    "Build a small labelled eval set before changing prompts or models.",
+    "Pick metrics: automatic checks, rubric scores by humans or a calibrated LLM judge, and online signals.",
+    "Iterate one change at a time and keep a regression suite."
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "Clarify the goal first: throughput vs. per-request latency (time to first token, tokens/s), model size, GPU count, traffic shape.",
+    "Explain why naive static batching wastes GPU: requests finish at different lengths. Propose continuous (in-flight) batching: a scheduler adds and drops sequences every decoding step.",
+    "Cover memory: KV cache grows with sequence length; use paged KV blocks, a max-tokens budget per batch, and admission control / queueing with priorities and timeouts.",
+    "Close with trade-offs and metrics: p50/p99 latency, GPU utilisation, tokens per second per GPU, fairness, and what you would load-test first."
+   ],
+   "7e0f46d0f5": [
+    "Scope it: which part of ChatGPT (chat UI, conversation storage, model serving, streaming)? Agree on users, QPS and latency targets.",
+    "Sketch the path: client → API gateway (auth, rate limits) → conversation service (history, context assembly) → inference fleet (batching, streaming tokens via SSE/WebSocket).",
+    "Discuss state: conversation store, context-window truncation or summarisation, file/tool calls, safety filters before and after the model.",
+    "Finish with scaling and failure modes: GPU capacity planning, queueing under load, graceful degradation to smaller models, observability and cost per conversation."
+   ],
+   "13a1cecdc9": [
+    "Separate offline and online evaluation, and tie both to the task (classification, extraction, open-ended chat, RAG).",
+    "Offline: a held-out golden set with task metrics (exact match, F1, pass@k), plus rubric scoring by humans or an LLM judge that you calibrate against humans.",
+    "Online: user signals (thumbs, edits, retries, task completion), A/B tests, latency and cost per request.",
+    "Mention failure-focused checks: hallucination rate, safety and refusal tests, regression suites run on every prompt or model change."
+   ],
+   "b424f15c98": [
+    "Give a crisp definition: output that is fluent but not supported by the input, the retrieved context or real-world facts.",
+    "Distinguish types: intrinsic (contradicts the source) vs. extrinsic (adds unsupported facts); factual errors vs. fabricated citations.",
+    "Explain causes: next-token training objective, gaps or noise in training data, decoding settings, missing or weak grounding.",
+    "Show mitigation and measurement: retrieval grounding, citing sources, constrained output, abstaining when unsure, and faithfulness metrics or human review."
+   ],
+   "ff8b44a0e6": [
+    "Frame prompt engineering as an iterative, test-driven loop, not one-off wording tricks.",
+    "Start with a clear task spec: role, inputs, constraints, output format (often JSON schema) and a few representative examples.",
+    "Build a small eval set before tuning; change one thing at a time (instructions, examples, decomposition, chain of thought, tool use) and measure.",
+    "Know when to stop prompting: move to retrieval, fine-tuning or code when the gap is knowledge or consistency, and version prompts like code."
+   ],
+   "1ed269bd91": [
+    "Clarify what compaction means: keeping a conversation under the context limit while preserving what matters (goals, decisions, facts, open tasks).",
+    "Propose a policy: keep the system prompt and last N turns verbatim; summarise older turns into a running summary; pin key entities and tool results.",
+    "Implement with token counting, a trigger threshold (e.g. 80% of the window), and an idempotent summarise step; store originals so nothing is lost.",
+    "Test it: unit tests for boundaries, plus an eval that asks questions about early turns before and after compaction."
+   ],
+   "8b7af4ba64": [
+    "One-line definition: RAG retrieves relevant external documents at query time and gives them to the LLM as context, so answers are grounded and up to date.",
+    "Indexing: load documents, chunk them, embed chunks, store vectors (often with keyword search as well).",
+    "Query time: embed the query, retrieve top-k, optionally re-rank, build the prompt with citations, generate.",
+    "Close with trade-offs: chunk size, recall vs. precision, latency, and how you evaluate retrieval and answers separately."
+   ],
+   "04bc269692": [
+    "Define the context window: the maximum tokens the model attends to in one call (prompt plus output).",
+    "Benefits of larger windows: more documents, longer conversations, fewer retrieval hops.",
+    "Costs: attention compute and KV-cache memory grow with length, higher latency and price, and models can miss facts in the middle of long contexts.",
+    "Practical answer: choose the window per use case and combine with retrieval, summarisation and testing on long-context evals."
+   ],
+   "3ae4b97d9d": [
+    "Ask which latency matters: time to first token or total generation time, and at what batch size.",
+    "Model-level levers: quantisation, distillation or a smaller model, speculative decoding.",
+    "Serving levers: KV caching, continuous batching, optimised attention kernels, tensor parallelism, prompt caching for shared prefixes.",
+    "Application levers: shorter prompts and outputs, streaming, caching frequent answers; measure each change against quality."
+   ],
+   "273854d79f": [
+    "Clarify why multiple agents are needed at all; a single agent with tools is often simpler.",
+    "Pick a coordination pattern: orchestrator–worker, pipeline, or debate/critic, and define each agent's role, tools and output contract.",
+    "Handle shared state and communication: structured messages, a shared task store, limits on turns and budget to avoid loops.",
+    "Cover evaluation and safety: end-to-end task success, tracing each agent's steps, human checkpoints for risky actions."
+   ],
+   "8446611ca7": [
+    "Define what good Deep Research output is: correct, well-sourced, complete for the question, readable, delivered in acceptable time.",
+    "Build a task set from real user queries across domains and difficulty, with expert-written reference answers or rubrics.",
+    "Score along several axes: factual accuracy and citation validity (does the source support the claim), coverage, and synthesis quality, using expert graders plus a calibrated LLM judge.",
+    "Add online signals (saves, follow-ups, report edits) and guardrail metrics (cost, latency, unsafe content), and track regressions per release."
+   ],
+   "e2a1d01219": [
+    "Clarify the use: who uses the scores (recruiters, candidates) and what decision they drive.",
+    "Define criteria and ground truth: job-relevant rubrics, labelled resumes from experienced recruiters, agreement between labellers.",
+    "Evaluate the model on accuracy against labels and on fairness: compare outcomes across groups, test with counterfactual resumes that change only protected attributes.",
+    "Ship with guardrails: human review of decisions, explanations, monitoring drift, and compliance with hiring regulations."
+   ],
+   "41aed8da13": [
+    "Define efficiency in terms the business cares about: cost per resolved task, latency, and engineering effort, not just accuracy.",
+    "Measure quality and cost together: answer accuracy or task success alongside tokens, GPU or API spend per request, and p95 latency.",
+    "For RAG, add retrieval metrics (recall@k, context precision) to see whether cost goes to useful context.",
+    "Compare against a baseline (human process or previous system) and describe what you changed based on the numbers."
+   ],
+   "b0afd22d70": [
+    "Start from the model goal: what capabilities and languages the data must teach, and what risks to avoid.",
+    "Describe the pipeline: sourcing (licensed, public, synthetic), deduplication, quality filtering, toxicity and PII removal, decontamination against eval sets.",
+    "Explain the mix: domain weighting, ablations on small models to decide ratios, documenting provenance and licences.",
+    "As a PM, name the metrics and trade-offs: downstream eval gains, cost per token of curation, legal risk, and iteration speed."
+   ],
+   "5667c19b66": [
+    "Pick two or three concrete examples with a clear before and after, not a list of tools.",
+    "For each, use a short STAR shape: the problem, how you used AI (tools, prompts, workflow), and the measurable result.",
+    "Show judgement: where AI did not work, how you checked its output, and privacy or quality limits you respected.",
+    "End with what you would roll out to your team and how you would measure adoption."
+   ],
+   "650feb5e55": [
+    "Define agentic AI: systems that plan and take actions with tools, not just generate text.",
+    "Name concrete risks: wrong or irreversible actions, prompt injection from untrusted content, over-reliance by users, unclear accountability, bias in high-stakes decisions.",
+    "Propose mitigations: least-privilege tools, human approval for consequential steps, sandboxing, audit logs, red-teaming, and staged rollout.",
+    "Tie it to the domain (healthcare, finance, hiring) and mention regulation and how you would measure residual risk."
+   ],
+   "dc3db67b58": [
+    "Treat it as a scoped build exercise: confirm the user, the job to be done, and the time box before coding.",
+    "Choose the simplest architecture that works: one model call with a clear prompt and structured output, then add retrieval or tools only if needed.",
+    "Narrate trade-offs while building: model choice, latency, cost, error handling, and what you are deliberately leaving out.",
+    "Show how you would test it: a few hand-made cases, an eval set, and a demo of failure handling."
+   ],
+   "f1e951f1d6": [
+    "Clarify users, file types and scale, permissions, and freshness needs.",
+    "Ingestion: parse files (including PDFs and tables), chunk with metadata, embed, index; respect access control at index and query time.",
+    "Retrieval: hybrid keyword plus vector search, re-ranking, then generate an answer with links back to the exact files.",
+    "Measure: retrieval recall, answer accuracy with citations, latency, and user success (did they open the right file)."
+   ],
+   "1efa44f3dd": [
+    "Answer with one or two specific projects, not a general yes.",
+    "State your role, the user problem, and what the AI part actually did (model, data, prompts, evaluation).",
+    "Share a result and a lesson: a metric that moved, and a limitation you discovered and handled.",
+    "If your experience is limited, show a side project or how you have learned, and connect it to this role."
+   ],
+   "5bb01594bf": [
+    "Clarify semantics: nested transactions, what get returns inside a transaction, error on commit or rollback with no open transaction.",
+    "Design: a base dict plus a stack of transaction layers; set writes to the top layer; get checks layers from top to bottom; deletes use a tombstone marker.",
+    "Commit merges the top layer into the one below (or into the base); abort pops the top layer.",
+    "Discuss complexity and tests: O(depth) reads, memory per layer, and edge cases such as nested commits and deleted keys."
+   ],
+   "53c6571956": [
+    "Explain autoregressive decoding: each new token attends to all previous tokens' keys and values.",
+    "Without a cache, those keys and values are recomputed every step; the KV cache stores them so each step only computes the new token.",
+    "This turns per-step cost from re-processing the whole prefix into processing one token, cutting latency sharply.",
+    "Mention the cost: memory grows with batch size, sequence length and layers, which motivates paged KV, quantised KV and multi-query or grouped-query attention."
+   ],
+   "c5b8eea02e": [
+    "First-stage retrieval (vector or BM25) is tuned for recall and speed, so the top-k often contains near-misses.",
+    "A re-ranker (usually a cross-encoder) scores each query–passage pair jointly and is more accurate but slower, so it runs only on the candidates.",
+    "Better ordering means the most relevant chunks fit in the limited context window, improving answers and reducing hallucination.",
+    "Mention trade-offs and measurement: added latency, choosing k, and metrics such as nDCG or answer accuracy with and without re-ranking."
+   ],
+   "c1cef4dcd5": [
+    "Define both: bias is error from overly simple assumptions; variance is sensitivity to the particular training sample.",
+    "Link to under- and overfitting, and to how expected test error decomposes into bias squared, variance and noise.",
+    "Give levers: model complexity, regularisation, more data, ensembling (bagging cuts variance, boosting cuts bias).",
+    "Show how you diagnose it in practice with training vs. validation curves."
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "Design an LLM inference batching system",
+   "7e0f46d0f5": "Design ChatGPT",
+   "13a1cecdc9": "What methods or metrics do you use to evaluate how well your LLM performs?",
+   "b424f15c98": "Define hallucinations in LLMs.",
+   "ff8b44a0e6": "What's your approach to prompt engineering?",
+   "1ed269bd91": "Implement chatbot compaction logic.",
+   "8b7af4ba64": "Explain how RAG works.",
+   "04bc269692": "What's the effect of adjusting an LLM's context window size?",
+   "3ae4b97d9d": "How would you reduce inference times in LLMs?",
+   "273854d79f": "How do you handle multi-agent system collaboration?",
+   "8446611ca7": "How would you build evals for Deep Research?",
+   "e2a1d01219": "How would you design an AI evaluation system for resumes?",
+   "41aed8da13": "How do you measure whether an LLM or RAG project you worked on is efficient?",
+   "b0afd22d70": "How would you approach data curation for an LLM training pipeline?",
+   "5667c19b66": "How have you adopted AI in your workflows? Walk through examples.",
+   "650feb5e55": "What are the ethical risks of deploying agentic AI systems in high-stakes environments?",
+   "dc3db67b58": "Build a tool with AI",
+   "f1e951f1d6": "Design a RAG system for file search.",
+   "1efa44f3dd": "Have you worked with AI or generative AI products before?",
+   "5bb01594bf": "Design and implement an in-memory key-value store that supports set, transactional begin, commit, and abort operations.",
+   "53c6571956": "Explain how KV Cache accelerates LLM inference.",
+   "c5b8eea02e": "Why is re-ranking important in the RAG pipeline after initial document retrieval?",
+   "c1cef4dcd5": "What is the bias-variance trade-off?"
+  }
+ },
+ "zh-cn": {
+  "ui": {
+   "site": "AI 求职题库",
+   "tagline": "公开报道的 AI 产品经理与 AI 工程师面试题，每题附原始出处，答案思路由本站撰写。",
+   "search": "搜索题目",
+   "searchPh": "搜索，如 RAG、评测、KV cache",
+   "all": "全部",
+   "company": "公司",
+   "role": "岗位",
+   "type": "题型",
+   "difficulty": "难度",
+   "clear": "清除筛选",
+   "results": "共 {n} 题",
+   "noResults": "没有符合筛选条件的题目。",
+   "loadMore": "显示更多",
+   "practice": "练习模式",
+   "practiceIntro": "按当前筛选随机抽一道题。先自己想，再展开答案思路。",
+   "reveal": "展开思路",
+   "next": "下一题",
+   "startPractice": "开始练习",
+   "companies": "公司",
+   "companiesIntro": "按出处所写的提问公司分组。",
+   "unattributed": "未标注公司",
+   "questionsAt": "{c} 的面试题",
+   "approach": "答案思路",
+   "approachOurs": "由 Incidental AI 撰写，是组织回答的思路，不是官方或标准答案。",
+   "framework": "该题型的通用答题框架",
+   "frameworkNote": "这道题还没有专门的思路，先给出该题型的通用框架。",
+   "source": "出处",
+   "sourceDate": "出处日期",
+   "lastAsked": "最近被报告提问",
+   "license": "许可",
+   "viewSource": "查看原题",
+   "fullPage": "打开完整页",
+   "close": "关闭",
+   "copyLink": "复制链接",
+   "copied": "已复制",
+   "originalWording": "原文",
+   "estDiff": "本站估计",
+   "srcDiff": "出处标注",
+   "alsoIn": "也收录于",
+   "updated": "数据更新于",
+   "checked": "最近检查",
+   "sources": "数据来源",
+   "sourcesIntro": "每道题都来自下列公开来源。本站只摘录简短的题目原文并链接回去，从不复制答案。",
+   "count": "题数",
+   "status": "状态",
+   "ok": "正常",
+   "stale": "抓取失败，显示上一次的数据",
+   "about": "关于",
+   "aboutText": "由 Incidental AI 制作。定时任务每天从上游同步数据；抓取失败时保留上一次的数据，并在这里标明。",
+   "home": "题库",
+   "lang": "语言",
+   "theme": "主题",
+   "light": "浅色",
+   "dark": "深色",
+   "skip": "跳到正文",
+   "back": "返回全部题目",
+   "diff_easy": "简单",
+   "diff_medium": "中等",
+   "diff_hard": "困难",
+   "role_ai-pm": "AI 产品经理",
+   "role_ai-engineer": "AI 工程师",
+   "role_ml-engineer": "机器学习工程师",
+   "role_data-science": "数据科学家",
+   "type_product_sense": "产品感",
+   "type_llm_sysdesign": "LLM 系统设计",
+   "type_ml_fundamentals": "ML 基础",
+   "type_coding": "编码",
+   "type_behavioral": "行为题",
+   "type_case_metrics": "案例与指标",
+   "type_prompt_eval": "Prompt 与评测",
+   "hasApproach": "有专门思路",
+   "withApproachOnly": "只看有专门思路的题",
+   "hiddenZh": "",
+   "notFound": "页面不存在",
+   "notFoundText": "这个页面不存在，返回题库。"
+  },
+  "fw": {
+   "product_sense": [
+    "先澄清目标、用户和背景，再提方案。",
+    "细分用户，选一个痛点清晰的群体。",
+    "发散几个方案，按影响、成本、风险排序，说明 AI 真正起作用的地方。",
+    "定义成功指标和护栏指标，说出你会先验证什么。"
+   ],
+   "llm_sysdesign": [
+    "先确定需求：用户、规模、延迟、成本和质量目标。",
+    "端到端画出主链路：客户端、API、编排、检索或工具、模型服务、存储。",
+    "深入最难的一环（常是上下文、批处理或检索），讲清权衡。",
+    "补上评测、监控、安全和故障处理。"
+   ],
+   "ml_fundamentals": [
+    "先给出准确的一句话定义。",
+    "讲直觉，必要时再给公式。",
+    "和替代方案对比，说明各自适用的场景。",
+    "补充一个实践中的坑或实际例子。"
+   ],
+   "coding": [
+    "复述题目，确认输入、输出和边界情况。",
+    "先写一个简单正确的解，再优化。",
+    "分析时间和空间复杂度。",
+    "用常规、边界和异常用例测试。"
+   ],
+   "behavioral": [
+    "挑一个具体、近期、贴合问题的经历。",
+    "用 STAR：情境、任务、行动、结果。",
+    "突出你自己的决定，给出可量化的结果。",
+    "最后讲收获或下次会怎么做。"
+   ],
+   "case_metrics": [
+    "澄清产品、目标和时间范围。",
+    "选定北极星指标，以及驱动它的输入指标。",
+    "指标变化时先排查数据问题，再按用户、平台、时间拆分。",
+    "提出假设、验证方式和护栏指标。"
+   ],
+   "prompt_eval": [
+    "定义任务，以及好的输出是什么样。",
+    "改 prompt 或换模型前，先建一个小的标注评测集。",
+    "选指标：自动检查、按细则的人工或校准过的 LLM 评审打分、线上信号。",
+    "每次只改一处并保留回归测试集。"
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "先澄清目标：吞吐还是单请求延迟（首 token 时间、每秒 token 数）、模型大小、GPU 数量、流量形态。",
+    "说明朴素静态批处理为什么浪费 GPU：请求长度不同、结束时间不同。提出连续批处理（in-flight batching）：调度器在每个解码步加入或移出序列。",
+    "讲清显存：KV cache 随序列长度增长；用分页 KV 块、每批最大 token 预算、准入控制与带优先级和超时的队列。",
+    "最后讲权衡与指标：p50/p99 延迟、GPU 利用率、每卡每秒 token、公平性，以及你会先压测什么。"
+   ],
+   "7e0f46d0f5": [
+    "先定范围：设计 ChatGPT 的哪一部分（聊天界面、对话存储、模型服务、流式输出）？对齐用户量、QPS 和延迟目标。",
+    "画出主链路：客户端 → API 网关（鉴权、限流）→ 对话服务（历史、上下文拼装）→ 推理集群（批处理，用 SSE/WebSocket 流式返回 token）。",
+    "讨论状态：对话存储、上下文窗口截断或摘要、文件和工具调用、模型前后的安全过滤。",
+    "收尾讲扩展与故障：GPU 容量规划、高峰排队、降级到小模型、可观测性与单次对话成本。"
+   ],
+   "13a1cecdc9": [
+    "把离线评测和线上评测分开，并都绑定到具体任务（分类、抽取、开放对话、RAG）。",
+    "离线：留出的标准答案集 + 任务指标（精确匹配、F1、pass@k），再加人工或 LLM 评审按评分细则打分，并用人工结果校准评审。",
+    "线上：用户信号（点赞、修改、重试、任务完成率）、A/B 实验、单次请求延迟与成本。",
+    "补充针对失败的检查：幻觉率、安全与拒答测试、每次改 prompt 或换模型都要跑的回归集。"
+   ],
+   "b424f15c98": [
+    "先给清晰定义：输出流畅，却得不到输入、检索上下文或真实世界事实的支持。",
+    "区分类型：内在幻觉（与原文矛盾）和外在幻觉（添加无依据的信息）；事实错误和编造引用。",
+    "解释成因：下一个 token 的训练目标、训练数据缺口或噪声、解码参数、缺少或较弱的事实锚定。",
+    "给出缓解与度量：检索增强、标注出处、约束输出格式、不确定时拒答，以及忠实度指标或人工抽检。"
+   ],
+   "ff8b44a0e6": [
+    "把 prompt 工程讲成一个迭代、以测试驱动的循环，而不是一次性的措辞技巧。",
+    "先写清任务说明：角色、输入、约束、输出格式（常用 JSON schema），再配几条有代表性的示例。",
+    "调优前先建一个小评测集；每次只改一处（指令、示例、任务拆解、思维链、工具调用）并量化效果。",
+    "知道何时停止调 prompt：缺知识或一致性时改用检索、微调或代码实现，并像代码一样给 prompt 做版本管理。"
+   ],
+   "1ed269bd91": [
+    "先澄清「压缩」的含义：让对话保持在上下文上限内，同时保留重要信息（目标、决定、事实、未完成事项）。",
+    "提出策略：系统提示和最近 N 轮原样保留；更早的轮次合并成滚动摘要；关键实体和工具结果单独固定。",
+    "实现上用 token 计数、触发阈值（如窗口的 80%）和可重复执行的摘要步骤；原文另存，避免丢失。",
+    "讲测试：边界条件单测，再加一个评测，压缩前后都问关于早期对话的问题，对比答案。"
+   ],
+   "8b7af4ba64": [
+    "一句话定义：RAG 在提问时检索相关的外部文档，作为上下文交给大模型，让回答有依据、能更新。",
+    "建索引：加载文档、切块、对块做向量化、存入向量库（常与关键词检索结合）。",
+    "查询时：对问题向量化、取 top-k、可选重排、拼进带引用的 prompt、生成回答。",
+    "最后讲权衡：块大小、召回与精度、延迟，以及检索效果和回答效果要分开评测。"
+   ],
+   "04bc269692": [
+    "先定义上下文窗口：模型一次调用能处理的最大 token 数（输入加输出）。",
+    "窗口变大的好处：能放更多文档、更长对话，减少检索次数。",
+    "代价：注意力计算和 KV cache 显存随长度增长，延迟和费用上升，模型还可能漏掉长上下文中间的信息。",
+    "实务回答：按场景选择窗口大小，结合检索和摘要，并用长上下文评测验证。"
+   ],
+   "3ae4b97d9d": [
+    "先问清是哪种延迟：首 token 时间还是总生成时间，在多大的批量下。",
+    "模型层面：量化、蒸馏或换小模型、投机解码。",
+    "服务层面：KV cache、连续批处理、优化的注意力算子、张量并行、共享前缀的 prompt 缓存。",
+    "应用层面：缩短 prompt 和输出、流式返回、缓存高频答案；每项改动都要同时看质量。"
+   ],
+   "273854d79f": [
+    "先说清为什么需要多个 agent；很多时候一个带工具的 agent 更简单。",
+    "选协作模式：编排者-执行者、流水线、辩论/评审，并定义每个 agent 的职责、工具和输出约定。",
+    "处理共享状态与通信：结构化消息、共享任务存储、限制轮数和预算以防死循环。",
+    "讲评测与安全：端到端任务成功率、追踪每个 agent 的步骤、高风险操作设人工确认。"
+   ],
+   "8446611ca7": [
+    "先定义好的 Deep Research 输出：正确、出处可靠、覆盖问题所需内容、易读、在可接受时间内完成。",
+    "用真实用户问题建任务集，覆盖不同领域和难度，配专家撰写的参考答案或评分细则。",
+    "多维度打分：事实准确率与引用有效性（来源是否真的支持该说法）、覆盖度、综合质量；用专家评审加校准过的 LLM 评审。",
+    "补充线上信号（收藏、追问、报告修改）和护栏指标（成本、延迟、不安全内容），每次发版跟踪回归。"
+   ],
+   "e2a1d01219": [
+    "先澄清用途：谁使用评分（招聘方还是候选人），用来做什么决定。",
+    "定义标准和真值：与岗位相关的评分细则、资深招聘官标注的简历、标注者之间的一致性。",
+    "评测模型的准确度和公平性：对比不同群体的结果，用只改受保护属性的反事实简历做测试。",
+    "上线护栏：关键决定由人复核、给出解释、监控漂移，并符合招聘相关法规。"
+   ],
+   "41aed8da13": [
+    "用业务关心的口径定义效率：每完成一个任务的成本、延迟、工程投入，而不只是准确率。",
+    "质量和成本一起量：回答准确率或任务成功率，同时看每次请求的 token、GPU 或 API 花费、p95 延迟。",
+    "RAG 项目再加检索指标（recall@k、上下文精确度），看成本是否花在有用的上下文上。",
+    "与基线（人工流程或旧系统）对比，并说明你根据这些数字做了哪些改动。"
+   ],
+   "b0afd22d70": [
+    "从模型目标出发：数据要教会哪些能力和语言，需要规避哪些风险。",
+    "讲清流水线：数据来源（授权、公开、合成）、去重、质量过滤、去毒和去除个人信息、与评测集去污染。",
+    "解释配比：领域权重、用小模型消融实验决定比例、记录数据来源和许可。",
+    "作为 PM，说出指标与权衡：下游评测提升、单位 token 的整理成本、法律风险、迭代速度。"
+   ],
+   "5667c19b66": [
+    "挑两三个具体例子，讲清使用前后的变化，而不是罗列工具。",
+    "每个例子用简短的 STAR：问题、你怎么用 AI（工具、prompt、流程）、可量化的结果。",
+    "展示判断力：哪些地方 AI 不好用、你怎么核查它的输出、遵守了哪些隐私或质量边界。",
+    "最后说你会把什么推广到团队，以及怎么衡量采用情况。"
+   ],
+   "650feb5e55": [
+    "先定义 agentic AI：会规划并通过工具执行操作的系统，而不只是生成文字。",
+    "说出具体风险：错误或不可逆的操作、来自不可信内容的提示注入、用户过度依赖、责任不清、高风险决定中的偏见。",
+    "提出缓解：工具最小权限、关键步骤需人工批准、沙箱、审计日志、红队测试、分阶段上线。",
+    "结合具体领域（医疗、金融、招聘）谈监管要求，以及如何衡量剩余风险。"
+   ],
+   "dc3db67b58": [
+    "把它当作有边界的动手题：写代码前先确认用户、要解决的任务和时间限制。",
+    "选能跑通的最简架构：一次模型调用 + 清晰 prompt + 结构化输出，确有需要再加检索或工具。",
+    "边做边讲权衡：模型选择、延迟、成本、错误处理，以及你有意不做的部分。",
+    "说明怎么测：几条手工用例、一个评测集，并演示出错时的处理。"
+   ],
+   "f1e951f1d6": [
+    "先澄清用户、文件类型与规模、权限要求、数据更新频率。",
+    "入库：解析文件（含 PDF 和表格）、带元数据切块、向量化、建索引；建索引和查询时都要遵守权限。",
+    "检索：关键词 + 向量的混合检索、重排，再生成回答并附上指向具体文件的链接。",
+    "度量：检索召回率、带引用的回答准确率、延迟，以及用户是否找到了正确文件。"
+   ],
+   "1efa44f3dd": [
+    "用一两个具体项目回答，不要只说「做过」。",
+    "讲清你的角色、用户问题，以及 AI 部分具体做了什么（模型、数据、prompt、评测）。",
+    "给出结果和教训：哪个指标变了，你发现并处理了什么局限。",
+    "如果经验不多，就讲个人项目或学习方式，并和这个岗位联系起来。"
+   ],
+   "5bb01594bf": [
+    "先澄清语义：是否支持嵌套事务、事务中 get 返回什么、没有打开事务时 commit 或 abort 是否报错。",
+    "设计：一个基础字典 + 事务层的栈；set 写入栈顶层；get 从上往下逐层查找；删除用墓碑标记。",
+    "commit 把栈顶层合并到下一层（或基础字典）；abort 直接弹出栈顶层。",
+    "讨论复杂度和测试：读操作 O(层数)、每层的内存，以及嵌套提交、被删除的键等边界情况。"
+   ],
+   "53c6571956": [
+    "先讲自回归解码：每生成一个新 token，都要对之前所有 token 的 key 和 value 做注意力。",
+    "没有缓存时每一步都要重算这些 key 和 value；KV cache 把它们存起来，每步只算新 token。",
+    "这样每步的代价从重处理整个前缀变成只处理一个 token，延迟大幅下降。",
+    "补充代价：显存随批量、序列长度和层数增长，因此有分页 KV、KV 量化、多查询或分组查询注意力。"
+   ],
+   "c5b8eea02e": [
+    "第一阶段检索（向量或 BM25）追求召回和速度，top-k 里常混有似是而非的结果。",
+    "重排模型（通常是交叉编码器）把问题和段落放在一起打分，更准但更慢，所以只对候选集运行。",
+    "排序更好，最相关的块才能放进有限的上下文窗口，回答更准、幻觉更少。",
+    "补充权衡与度量：增加的延迟、k 的选择，以及有无重排时的 nDCG 或回答准确率对比。"
+   ],
+   "c1cef4dcd5": [
+    "分别定义：偏差是假设过于简单带来的误差；方差是模型对具体训练样本的敏感程度。",
+    "联系欠拟合与过拟合，以及期望测试误差可分解为偏差平方、方差和噪声。",
+    "给出调节手段：模型复杂度、正则化、更多数据、集成（bagging 降方差，boosting 降偏差）。",
+    "说明实践中如何用训练集与验证集的学习曲线来诊断。"
+   ],
+   "22fc4cd72c": [
+    "先讲自回归生成：每个新 token 都要和之前所有 token 的 K、V 做注意力。",
+    "KV Cache 把已算过的 K、V 按层缓存起来，每步只计算新 token，避免重复计算。",
+    "代价是显存：与批量 × 序列长度 × 层数 × 头维度成正比，长上下文时尤其明显。",
+    "延伸：PagedAttention、KV 量化、MQA/GQA 都是为了压缩或更好地管理这部分显存。"
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "设计一个 LLM 推理批处理系统",
+   "7e0f46d0f5": "设计 ChatGPT",
+   "13a1cecdc9": "你用哪些方法或指标评估 LLM 的表现？",
+   "b424f15c98": "定义 LLM 中的幻觉。",
+   "ff8b44a0e6": "你做 prompt 工程的方法是什么？",
+   "1ed269bd91": "实现聊天机器人的对话压缩逻辑。",
+   "8b7af4ba64": "解释 RAG 是如何工作的。",
+   "04bc269692": "调整 LLM 上下文窗口大小会带来什么影响？",
+   "3ae4b97d9d": "你会如何降低 LLM 的推理耗时？",
+   "273854d79f": "你如何处理多 agent 系统之间的协作？",
+   "8446611ca7": "你会如何为 Deep Research 搭建评测？",
+   "e2a1d01219": "你会如何设计一个评估简历的 AI 评测系统？",
+   "41aed8da13": "你如何衡量自己做过的 LLM 或 RAG 项目是否高效？",
+   "b0afd22d70": "你会如何为 LLM 训练流水线做数据整理？",
+   "5667c19b66": "你如何在工作流程中采用 AI？请举例说明。",
+   "650feb5e55": "在高风险环境中部署 agentic AI 系统有哪些伦理风险？",
+   "dc3db67b58": "用 AI 做一个工具",
+   "f1e951f1d6": "为文件搜索设计一个 RAG 系统。",
+   "1efa44f3dd": "你做过 AI 或生成式 AI 产品吗？",
+   "5bb01594bf": "设计并实现一个支持 set 以及事务 begin、commit、abort 操作的内存键值存储。",
+   "53c6571956": "解释 KV Cache 如何加速 LLM 推理。",
+   "c5b8eea02e": "为什么在 RAG 流程中初次检索之后还要做重排？",
+   "c1cef4dcd5": "什么是偏差-方差权衡？"
+  }
+ },
+ "zh-tw": {
+  "ui": {
+   "site": "AI 求職題庫",
+   "tagline": "公開報道的 AI 產品經理與 AI 工程師面試題，每題附原始出處，答案思路由本站撰寫。",
+   "search": "搜尋題目",
+   "searchPh": "搜尋，如 RAG、評測、KV cache",
+   "all": "全部",
+   "company": "公司",
+   "role": "崗位",
+   "type": "題型",
+   "difficulty": "難度",
+   "clear": "清除篩選",
+   "results": "共 {n} 題",
+   "noResults": "沒有符合篩選條件的題目。",
+   "loadMore": "顯示更多",
+   "practice": "練習模式",
+   "practiceIntro": "按當前篩選隨機抽一道題。先自己想，再展開答案思路。",
+   "reveal": "展開思路",
+   "next": "下一題",
+   "startPractice": "開始練習",
+   "companies": "公司",
+   "companiesIntro": "按出處所寫的提問公司分組。",
+   "unattributed": "未標註公司",
+   "questionsAt": "{c} 的面試題",
+   "approach": "答案思路",
+   "approachOurs": "由 Incidental AI 撰寫，是組織回答的思路，不是官方或標準答案。",
+   "framework": "該題型的通用答題框架",
+   "frameworkNote": "這道題還沒有專門的思路，先給出該題型的通用框架。",
+   "source": "出處",
+   "sourceDate": "出處日期",
+   "lastAsked": "最近被報告提問",
+   "license": "許可",
+   "viewSource": "檢視原題",
+   "fullPage": "開啟完整頁",
+   "close": "關閉",
+   "copyLink": "複製連結",
+   "copied": "已複製",
+   "originalWording": "原文",
+   "estDiff": "本站估計",
+   "srcDiff": "出處標註",
+   "alsoIn": "也收錄於",
+   "updated": "資料更新於",
+   "checked": "最近檢查",
+   "sources": "資料來源",
+   "sourcesIntro": "每道題都來自下列公開來源。本站只摘錄簡短的題目原文並連結回去，從不復制答案。",
+   "count": "題數",
+   "status": "狀態",
+   "ok": "正常",
+   "stale": "抓取失敗，顯示上一次的資料",
+   "about": "關於",
+   "aboutText": "由 Incidental AI 製作。定時任務每天從上游同步資料；抓取失敗時保留上一次的資料，並在這裡標明。",
+   "home": "題庫",
+   "lang": "語言",
+   "theme": "主題",
+   "light": "淺色",
+   "dark": "深色",
+   "skip": "跳到正文",
+   "back": "返回全部題目",
+   "diff_easy": "簡單",
+   "diff_medium": "中等",
+   "diff_hard": "困難",
+   "role_ai-pm": "AI 產品經理",
+   "role_ai-engineer": "AI 工程師",
+   "role_ml-engineer": "機器學習工程師",
+   "role_data-science": "資料科學家",
+   "type_product_sense": "產品感",
+   "type_llm_sysdesign": "LLM 系統設計",
+   "type_ml_fundamentals": "ML 基礎",
+   "type_coding": "編碼",
+   "type_behavioral": "行為題",
+   "type_case_metrics": "案例與指標",
+   "type_prompt_eval": "Prompt 與評測",
+   "hasApproach": "有專門思路",
+   "withApproachOnly": "只看有專門思路的題",
+   "hiddenZh": "",
+   "notFound": "頁面不存在",
+   "notFoundText": "這個頁面不存在，返回題庫。"
+  },
+  "fw": {
+   "product_sense": [
+    "先澄清目標、使用者和背景，再提方案。",
+    "細分使用者，選一個痛點清晰的群體。",
+    "發散幾個方案，按影響、成本、風險排序，說明 AI 真正起作用的地方。",
+    "定義成功指標和護欄指標，說出你會先驗證什麼。"
+   ],
+   "llm_sysdesign": [
+    "先確定需求：使用者、規模、延遲、成本和質量目標。",
+    "端到端畫出主鏈路：客戶端、API、編排、檢索或工具、模型服務、儲存。",
+    "深入最難的一環（常是上下文、批處理或檢索），講清權衡。",
+    "補上評測、監控、安全和故障處理。"
+   ],
+   "ml_fundamentals": [
+    "先給出準確的一句話定義。",
+    "講直覺，必要時再給公式。",
+    "和替代方案對比，說明各自適用的場景。",
+    "補充一個實踐中的坑或實際例子。"
+   ],
+   "coding": [
+    "複述題目，確認輸入、輸出和邊界情況。",
+    "先寫一個簡單正確的解，再最佳化。",
+    "分析時間和空間複雜度。",
+    "用常規、邊界和異常用例測試。"
+   ],
+   "behavioral": [
+    "挑一個具體、近期、貼合問題的經歷。",
+    "用 STAR：情境、任務、行動、結果。",
+    "突出你自己的決定，給出可量化的結果。",
+    "最後講收穫或下次會怎麼做。"
+   ],
+   "case_metrics": [
+    "澄清產品、目標和時間範圍。",
+    "選定北極星指標，以及驅動它的輸入指標。",
+    "指標變化時先排查資料問題，再按使用者、平臺、時間拆分。",
+    "提出假設、驗證方式和護欄指標。"
+   ],
+   "prompt_eval": [
+    "定義任務，以及好的輸出是什麼樣。",
+    "改 prompt 或換模型前，先建一個小的標註評測集。",
+    "選指標：自動檢查、按細則的人工或校準過的 LLM 評審打分、線上訊號。",
+    "每次只改一處並保留迴歸測試集。"
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "先澄清目標：吞吐還是單請求延遲（首 token 時間、每秒 token 數）、模型大小、GPU 數量、流量形態。",
+    "說明樸素靜態批處理為什麼浪費 GPU：請求長度不同、結束時間不同。提出連續批處理（in-flight batching）：排程器在每個解碼步加入或移出序列。",
+    "講清視訊記憶體：KV cache 隨序列長度增長；用分頁 KV 塊、每批最大 token 預算、准入控制與帶優先順序和超時的佇列。",
+    "最後講權衡與指標：p50/p99 延遲、GPU 利用率、每卡每秒 token、公平性，以及你會先壓測什麼。"
+   ],
+   "7e0f46d0f5": [
+    "先定範圍：設計 ChatGPT 的哪一部分（聊天介面、對話儲存、模型服務、流式輸出）？對齊使用者量、QPS 和延遲目標。",
+    "畫出主鏈路：客戶端 → API 閘道器（鑑權、限流）→ 對話服務（歷史、上下文拼裝）→ 推理叢集（批處理，用 SSE/WebSocket 流式返回 token）。",
+    "討論狀態：對話儲存、上下文視窗截斷或摘要、檔案和工具呼叫、模型前後的安全過濾。",
+    "收尾講擴充套件與故障：GPU 容量規劃、高峰排隊、降級到小模型、可觀測性與單次對話成本。"
+   ],
+   "13a1cecdc9": [
+    "把離線評測和線上評測分開，並都繫結到具體任務（分類、抽取、開放對話、RAG）。",
+    "離線：留出的標準答案集 + 任務指標（精確匹配、F1、pass@k），再加人工或 LLM 評審按評分細則打分，並用人工結果校準評審。",
+    "線上：使用者訊號（點贊、修改、重試、任務完成率）、A/B 實驗、單次請求延遲與成本。",
+    "補充針對失敗的檢查：幻覺率、安全與拒答測試、每次改 prompt 或換模型都要跑的迴歸集。"
+   ],
+   "b424f15c98": [
+    "先給清晰定義：輸出流暢，卻得不到輸入、檢索上下文或真實世界事實的支援。",
+    "區分型別：內在幻覺（與原文矛盾）和外在幻覺（新增無依據的資訊）；事實錯誤和編造引用。",
+    "解釋成因：下一個 token 的訓練目標、訓練資料缺口或噪聲、解碼引數、缺少或較弱的事實錨定。",
+    "給出緩解與度量：檢索增強、標註出處、約束輸出格式、不確定時拒答，以及忠實度指標或人工抽檢。"
+   ],
+   "ff8b44a0e6": [
+    "把 prompt 工程講成一個迭代、以測試驅動的迴圈，而不是一次性的措辭技巧。",
+    "先寫清任務說明：角色、輸入、約束、輸出格式（常用 JSON schema），再配幾條有代表性的示例。",
+    "調優前先建一個小評測集；每次只改一處（指令、示例、任務拆解、思維鏈、工具呼叫）並量化效果。",
+    "知道何時停止調 prompt：缺知識或一致性時改用檢索、微調或程式碼實現，並像程式碼一樣給 prompt 做版本管理。"
+   ],
+   "1ed269bd91": [
+    "先澄清「壓縮」的含義：讓對話保持在上下文上限內，同時保留重要資訊（目標、決定、事實、未完成事項）。",
+    "提出策略：系統提示和最近 N 輪原樣保留；更早的輪次合併成滾動摘要；關鍵實體和工具結果單獨固定。",
+    "實現上用 token 計數、觸發閾值（如視窗的 80%）和可重複執行的摘要步驟；原文另存，避免丟失。",
+    "講測試：邊界條件單測，再加一個評測，壓縮前後都問關於早期對話的問題，對比答案。"
+   ],
+   "8b7af4ba64": [
+    "一句話定義：RAG 在提問時檢索相關的外部文件，作為上下文交給大模型，讓回答有依據、能更新。",
+    "建索引：載入文件、切塊、對塊做向量化、存入向量庫（常與關鍵詞檢索結合）。",
+    "查詢時：對問題向量化、取 top-k、可選重排、拼進帶引用的 prompt、生成回答。",
+    "最後講權衡：塊大小、召回與精度、延遲，以及檢索效果和回答效果要分開評測。"
+   ],
+   "04bc269692": [
+    "先定義上下文視窗：模型一次呼叫能處理的最大 token 數（輸入加輸出）。",
+    "視窗變大的好處：能放更多文件、更長對話，減少檢索次數。",
+    "代價：注意力計算和 KV cache 視訊記憶體隨長度增長，延遲和費用上升，模型還可能漏掉長上下文中間的資訊。",
+    "實務回答：按場景選擇視窗大小，結合檢索和摘要，並用長上下文評測驗證。"
+   ],
+   "3ae4b97d9d": [
+    "先問清是哪種延遲：首 token 時間還是總生成時間，在多大的批次下。",
+    "模型層面：量化、蒸餾或換小模型、投機解碼。",
+    "服務層面：KV cache、連續批處理、最佳化的注意力運算元、張量並行、共享字首的 prompt 快取。",
+    "應用層面：縮短 prompt 和輸出、流式返回、快取高頻答案；每項改動都要同時看質量。"
+   ],
+   "273854d79f": [
+    "先說清為什麼需要多個 agent；很多時候一個帶工具的 agent 更簡單。",
+    "選協作模式：編排者-執行者、流水線、辯論/評審，並定義每個 agent 的職責、工具和輸出約定。",
+    "處理共享狀態與通訊：結構化訊息、共享任務儲存、限制輪數和預算以防死迴圈。",
+    "講評測與安全：端到端任務成功率、追蹤每個 agent 的步驟、高風險操作設人工確認。"
+   ],
+   "8446611ca7": [
+    "先定義好的 Deep Research 輸出：正確、出處可靠、覆蓋問題所需內容、易讀、在可接受時間內完成。",
+    "用真實使用者問題建任務集，覆蓋不同領域和難度，配專家撰寫的參考答案或評分細則。",
+    "多維度打分：事實準確率與引用有效性（來源是否真的支援該說法）、覆蓋度、綜合質量；用專家評審加校準過的 LLM 評審。",
+    "補充線上訊號（收藏、追問、報告修改）和護欄指標（成本、延遲、不安全內容），每次發版跟蹤迴歸。"
+   ],
+   "e2a1d01219": [
+    "先澄清用途：誰使用評分（招聘方還是候選人），用來做什麼決定。",
+    "定義標準和真值：與崗位相關的評分細則、資深招聘官標註的簡歷、標註者之間的一致性。",
+    "評測模型的準確度和公平性：對比不同群體的結果，用只改受保護屬性的反事實簡歷做測試。",
+    "上線護欄：關鍵決定由人複核、給出解釋、監控漂移，並符合招聘相關法規。"
+   ],
+   "41aed8da13": [
+    "用業務關心的口徑定義效率：每完成一個任務的成本、延遲、工程投入，而不只是準確率。",
+    "質量和成本一起量：回答準確率或任務成功率，同時看每次請求的 token、GPU 或 API 花費、p95 延遲。",
+    "RAG 專案再加檢索指標（recall@k、上下文精確度），看成本是否花在有用的上下文上。",
+    "與基線（人工流程或舊系統）對比，並說明你根據這些數字做了哪些改動。"
+   ],
+   "b0afd22d70": [
+    "從模型目標出發：資料要教會哪些能力和語言，需要規避哪些風險。",
+    "講清流水線：資料來源（授權、公開、合成）、去重、質量過濾、去毒和去除個人資訊、與評測集去汙染。",
+    "解釋配比：領域權重、用小模型消融實驗決定比例、記錄資料來源和許可。",
+    "作為 PM，說出指標與權衡：下游評測提升、單位 token 的整理成本、法律風險、迭代速度。"
+   ],
+   "5667c19b66": [
+    "挑兩三個具體例子，講清使用前後的變化，而不是羅列工具。",
+    "每個例子用簡短的 STAR：問題、你怎麼用 AI（工具、prompt、流程）、可量化的結果。",
+    "展示判斷力：哪些地方 AI 不好用、你怎麼核查它的輸出、遵守了哪些隱私或質量邊界。",
+    "最後說你會把什麼推廣到團隊，以及怎麼衡量採用情況。"
+   ],
+   "650feb5e55": [
+    "先定義 agentic AI：會規劃並透過工具執行操作的系統，而不只是生成文字。",
+    "說出具體風險：錯誤或不可逆的操作、來自不可信內容的提示注入、使用者過度依賴、責任不清、高風險決定中的偏見。",
+    "提出緩解：工具最小許可權、關鍵步驟需人工批准、沙箱、審計日誌、紅隊測試、分階段上線。",
+    "結合具體領域（醫療、金融、招聘）談監管要求，以及如何衡量剩餘風險。"
+   ],
+   "dc3db67b58": [
+    "把它當作有邊界的動手題：寫程式碼前先確認使用者、要解決的任務和時間限制。",
+    "選能跑通的最簡架構：一次模型呼叫 + 清晰 prompt + 結構化輸出，確有需要再加檢索或工具。",
+    "邊做邊講權衡：模型選擇、延遲、成本、錯誤處理，以及你有意不做的部分。",
+    "說明怎麼測：幾條手工用例、一個評測集，並演示出錯時的處理。"
+   ],
+   "f1e951f1d6": [
+    "先澄清使用者、檔案型別與規模、許可權要求、資料更新頻率。",
+    "入庫：解析檔案（含 PDF 和表格）、帶後設資料切塊、向量化、建索引；建索引和查詢時都要遵守許可權。",
+    "檢索：關鍵詞 + 向量的混合檢索、重排，再生成回答並附上指向具體檔案的連結。",
+    "度量：檢索召回率、帶引用的回答準確率、延遲，以及使用者是否找到了正確檔案。"
+   ],
+   "1efa44f3dd": [
+    "用一兩個具體專案回答，不要只說「做過」。",
+    "講清你的角色、使用者問題，以及 AI 部分具體做了什麼（模型、資料、prompt、評測）。",
+    "給出結果和教訓：哪個指標變了，你發現並處理了什麼侷限。",
+    "如果經驗不多，就講個人專案或學習方式，並和這個崗位聯絡起來。"
+   ],
+   "5bb01594bf": [
+    "先澄清語義：是否支援巢狀事務、事務中 get 返回什麼、沒有開啟事務時 commit 或 abort 是否報錯。",
+    "設計：一個基礎字典 + 事務層的棧；set 寫入棧頂層；get 從上往下逐層查詢；刪除用墓碑標記。",
+    "commit 把棧頂層合併到下一層（或基礎字典）；abort 直接彈出棧頂層。",
+    "討論複雜度和測試：讀操作 O(層數)、每層的記憶體，以及巢狀提交、被刪除的鍵等邊界情況。"
+   ],
+   "53c6571956": [
+    "先講自迴歸解碼：每生成一個新 token，都要對之前所有 token 的 key 和 value 做注意力。",
+    "沒有快取時每一步都要重算這些 key 和 value；KV cache 把它們存起來，每步只算新 token。",
+    "這樣每步的代價從重處理整個字首變成只處理一個 token，延遲大幅下降。",
+    "補充代價：視訊記憶體隨批次、序列長度和層數增長，因此有分頁 KV、KV 量化、多查詢或分組查詢注意力。"
+   ],
+   "c5b8eea02e": [
+    "第一階段檢索（向量或 BM25）追求召回和速度，top-k 裡常混有似是而非的結果。",
+    "重排模型（通常是交叉編碼器）把問題和段落放在一起打分，更準但更慢，所以只對候選集執行。",
+    "排序更好，最相關的塊才能放進有限的上下文視窗，回答更準、幻覺更少。",
+    "補充權衡與度量：增加的延遲、k 的選擇，以及有無重排時的 nDCG 或回答準確率對比。"
+   ],
+   "c1cef4dcd5": [
+    "分別定義：偏差是假設過於簡單帶來的誤差；方差是模型對具體訓練樣本的敏感程度。",
+    "聯絡欠擬合與過擬合，以及期望測試誤差可分解為偏差平方、方差和噪聲。",
+    "給出調節手段：模型複雜度、正則化、更多資料、整合（bagging 降方差，boosting 降偏差）。",
+    "說明實踐中如何用訓練集與驗證集的學習曲線來診斷。"
+   ],
+   "22fc4cd72c": [
+    "先講自迴歸生成：每個新 token 都要和之前所有 token 的 K、V 做注意力。",
+    "KV Cache 把已算過的 K、V 按層快取起來，每步只計算新 token，避免重複計算。",
+    "代價是視訊記憶體：與批次 × 序列長度 × 層數 × 頭維度成正比，長上下文時尤其明顯。",
+    "延伸：PagedAttention、KV 量化、MQA/GQA 都是為了壓縮或更好地管理這部分視訊記憶體。"
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "設計一個 LLM 推理批處理系統",
+   "7e0f46d0f5": "設計 ChatGPT",
+   "13a1cecdc9": "你用哪些方法或指標評估 LLM 的表現？",
+   "b424f15c98": "定義 LLM 中的幻覺。",
+   "ff8b44a0e6": "你做 prompt 工程的方法是什麼？",
+   "1ed269bd91": "實現聊天機器人的對話壓縮邏輯。",
+   "8b7af4ba64": "解釋 RAG 是如何工作的。",
+   "04bc269692": "調整 LLM 上下文視窗大小會帶來什麼影響？",
+   "3ae4b97d9d": "你會如何降低 LLM 的推理耗時？",
+   "273854d79f": "你如何處理多 agent 系統之間的協作？",
+   "8446611ca7": "你會如何為 Deep Research 搭建評測？",
+   "e2a1d01219": "你會如何設計一個評估簡歷的 AI 評測系統？",
+   "41aed8da13": "你如何衡量自己做過的 LLM 或 RAG 專案是否高效？",
+   "b0afd22d70": "你會如何為 LLM 訓練流水線做資料整理？",
+   "5667c19b66": "你如何在工作流程中採用 AI？請舉例說明。",
+   "650feb5e55": "在高風險環境中部署 agentic AI 系統有哪些倫理風險？",
+   "dc3db67b58": "用 AI 做一個工具",
+   "f1e951f1d6": "為檔案搜尋設計一個 RAG 系統。",
+   "1efa44f3dd": "你做過 AI 或生成式 AI 產品嗎？",
+   "5bb01594bf": "設計並實現一個支援 set 以及事務 begin、commit、abort 操作的記憶體鍵值儲存。",
+   "53c6571956": "解釋 KV Cache 如何加速 LLM 推理。",
+   "c5b8eea02e": "為什麼在 RAG 流程中初次檢索之後還要做重排？",
+   "c1cef4dcd5": "什麼是偏差-方差權衡？"
+  }
+ },
+ "ja": {
+  "ui": {
+   "site": "AI Interview Bank",
+   "tagline": "AI PMおよびAIエンジニアの面接で実際に報告された質問を公開し、それぞれ出典に紐づけ、私たちが作成した回答アプローチを記載しています。",
+   "search": "質問を検索",
+   "searchPh": "検索例：RAG、evals、KV cache",
+   "all": "すべて",
+   "company": "企業",
+   "role": "役割",
+   "type": "質問タイプ",
+   "difficulty": "難易度",
+   "clear": "フィルターを解除",
+   "results": "{n}件の質問",
+   "noResults": "指定されたフィルターに一致する質問はありません。",
+   "loadMore": "さらに表示",
+   "practice": "練習する",
+   "practiceIntro": "現在のフィルターから1つずつランダムに質問を出します。自分で考えた後、アプローチを確認できます。",
+   "reveal": "アプローチを表示",
+   "next": "次の質問",
+   "startPractice": "練習を開始",
+   "companies": "企業別",
+   "companiesIntro": "出典に基づき、質問が出された企業ごとにまとめています。",
+   "unattributed": "出典なし",
+   "questionsAt": "{c}で報告された質問",
+   "approach": "回答アプローチ",
+   "approachOurs": "Incidental AIが作成しました。これは回答を構造化するための枠組みであり、公式回答や模範解答ではありません。",
+   "framework": "この質問タイプの一般的な枠組み",
+   "frameworkNote": "この質問に対する具体的なアプローチはまだ作成していませんので、質問タイプの一般的な枠組みを記載します。",
+   "source": "出典",
+   "sourceDate": "出典日",
+   "lastAsked": "最終報告日",
+   "license": "ライセンス",
+   "viewSource": "原文を開く",
+   "fullPage": "全文ページを開く",
+   "close": "閉じる",
+   "copyLink": "リンクをコピー",
+   "copied": "コピーしました",
+   "originalWording": "原文",
+   "estDiff": "当社推定",
+   "srcDiff": "出典記載",
+   "alsoIn": "他にも掲載",
+   "updated": "データ更新日",
+   "checked": "最終確認日",
+   "sources": "出典一覧",
+   "sourcesIntro": "すべての質問は以下の公開ソースから取得しています。質問の短いテキストのみを引用し、リンクを貼り戻しています。回答は一切コピーしていません。",
+   "count": "質問数",
+   "status": "状態",
+   "ok": "正常",
+   "stale": "取得に失敗したため前回のデータを表示しています",
+   "about": "このサイトについて",
+   "aboutText": "Incidental AIが構築しました。データは毎日スケジュールされたジョブにより上流から同期されています。取得に失敗した場合は前回のデータが維持され、ここに表示されます。",
+   "home": "質問一覧",
+   "lang": "言語",
+   "theme": "テーマ",
+   "light": "ライト",
+   "dark": "ダーク",
+   "skip": "コンテンツへスキップ",
+   "back": "すべての質問に戻る",
+   "diff_easy": "易",
+   "diff_medium": "中",
+   "diff_hard": "難",
+   "role_ai-pm": "AIプロダクトマネージャー",
+   "role_ai-engineer": "AIエンジニア",
+   "role_ml-engineer": "MLエンジニア",
+   "role_data-science": "データサイエンティスト",
+   "type_product_sense": "プロダクトセンス",
+   "type_llm_sysdesign": "LLMシステム設計",
+   "type_ml_fundamentals": "ML基礎",
+   "type_coding": "コーディング",
+   "type_behavioral": "行動",
+   "type_case_metrics": "ケースと指標",
+   "type_prompt_eval": "プロンプトと評価",
+   "hasApproach": "具体的なアプローチあり",
+   "withApproachOnly": "具体的なアプローチがある質問のみ",
+   "hiddenZh": "中国語のみで記載された{n}件の質問は、中国語ページで表示されています。",
+   "notFound": "ページが見つかりません",
+   "notFoundText": "このページは存在しません。質問バンクに戻ってください。"
+  },
+  "fw": {
+   "product_sense": [
+    "まず目標、ユーザー、コンテキストを明確にした上で提案を始める。",
+    "ユーザーをセグメント化し、明確で深刻な課題を抱えるセグメントを1つ選ぶ。",
+    "複数の解決策をブレインストームし、影響度・労力・リスク（特にAIが本当に役立つかどうか）で優先順位付けする。",
+    "成功指標とガードレールを定義し、最初に何をテストするかを述べる。"
+   ],
+   "llm_sysdesign": [
+    "要件を確定する：ユーザー、スケール、レイテンシ、コスト、品質目標。",
+    "エンドツーエンドの主要フローを描く：クライアント、API、オーケストレーション、検索またはツール、モデルサービング、ストレージ。",
+    "最も難しい部分（文脈、バッチ処理、検索が多い）に深く踏み込み、トレードオフを述べる。",
+    "評価、監視、安全性、障害処理を網羅する。"
+   ],
+   "ml_fundamentals": [
+    "正確な1文での定義を与える。",
+    "直感を説明し、必要な範囲でのみ数学を用いる。",
+    "代替手法と比較し、それぞれを選ぶ場面を述べる。",
+    "実務での落とし穴や具体例を加える。"
+   ],
+   "coding": [
+    "問題を再述し、入力・出力・エッジケースを確認する。",
+    "シンプルで正しい解から始め、徐々に改善する。",
+    "時間・空間計算量について説明する。",
+    "通常ケース、エッジケース、障害ケースでテストする。"
+   ],
+   "behavioral": [
+    "質問に合う具体的で最近のエピソードを1つ選ぶ。",
+    "STAR（状況、タスク、行動、結果）を使って構造化する。",
+    "自身の判断に焦点を当て、測定可能な結果を述べる。",
+    "学んだことや次に変える点を締めくくりとする。"
+   ],
+   "case_metrics": [
+    "プロダクト、目標、期間を明確にする。",
+    "北極星指標と、それを駆動する入力指標を選ぶ。",
+    "指標の変化に対しては、まずデータの問題を確認し、次にユーザー・プラットフォーム・時間でセグメント化する。",
+    "仮説を述べ、テスト方法とガードレール指標を説明する。"
+   ],
+   "prompt_eval": [
+    "タスクと望ましい出力像を定義する。",
+    "プロンプトやモデルを変更する前に、小規模なラベル付き評価セットを作成する。",
+    "指標を選ぶ：自動チェック、人間または調整済みLLMによるルーブリックスコア、オンラインシグナル。",
+    "1回の変更ごとにイテレーションし、リグレッションスイートを維持する。"
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "まず目標を明確にする：スループットかリクエストごとのレイテンシ（time to first token、tokens/s）、モデルサイズ、GPU数、トラフィックの形状。",
+    "単純な静的バッチ処理がGPUを無駄にする理由を説明する：リクエストの完了長が異なるため。連続（in-flight）バッチ処理を提案する：スケジューラがデコードの各ステップでシーケンスを追加・削除する。",
+    "メモリについて説明する：KV cacheはシーケンス長とともに増大する。ページングされたKVブロック、1バッチあたりの最大トークン予算、優先度とタイムアウト付きのアドミッションコントロール／キューイングを用いる。",
+    "トレードオフと指標で締めくくる：p50/p99レイテンシ、GPU利用率、GPUあたりのトークン/秒、公平性、そして最初にどのような負荷テストを行うか。"
+   ],
+   "7e0f46d0f5": [
+    "範囲を決める：ChatGPTのどの部分か（チャットUI、会話保存、モデルサービング、ストリーミングか）。ユーザー数、QPS、レイテンシ目標を合意する。",
+    "フローを描く：クライアント → APIゲートウェイ（認証・レート制限） → 会話サービス（履歴・コンテキスト組み立て） → 推論フリート（バッチ処理、SSE/WebSocketによるトークンストリーミング）。",
+    "状態について議論する：会話ストア、コンテキストウィンドウの切り詰めまたは要約、ファイル／ツール呼び出し、モデル前後の安全フィルター。",
+    "スケーリングと障害モードで締めくくる：GPU容量計画、負荷時のキューイング、小型モデルへの graceful degradation、可観測性、会話あたりのコスト。"
+   ],
+   "13a1cecdc9": [
+    "オフライン評価とオンライン評価を分け、どちらもタスク（分類、抽出、オープンエンドのチャット、RAG）に紐づける。",
+    "オフライン：タスク指標（exact match、F1、pass@k）を持つホールドアウトのゴールデンセットに加え、人間またはLLMジャッジによるルーブリックスコア（人間に対して調整済み）。",
+    "オンライン：ユーザーシグナル（サムズアップ・編集・再試行・タスク完了）、A/Bテスト、レイテンシ、リクエストあたりのコスト。",
+    "障害に焦点を当てたチェックを挙げる：ハルシネーション率、安全性・拒否テスト、プロンプトまたはモデル変更ごとのリグレッションスイート。"
+   ],
+   "b424f15c98": [
+    "明確な定義を与える：入力、検索されたコンテキスト、または現実世界の事実に裏付けられないが流暢な出力。",
+    "種類を区別する：内在的（出典と矛盾）対外在的（裏付けのない事実を追加）、事実誤り対捏造された引用。",
+    "原因を説明する：次のトークンを予測する訓練目標、訓練データのギャップやノイズ、デコード設定、根拠付けの不足または弱さ。",
+    "緩和策と測定方法を示す：検索による根拠付け、出典の明記、出力の制約、不確実時の回答保留、faithfulness指標または人間レビュー。"
+   ],
+   "ff8b44a0e6": [
+    "プロンプトエンジニアリングを、単発の言葉選びではなく、反復的でテスト駆動型のループとして位置づける。",
+    "明確なタスク仕様から始める：役割、入力、制約、出力形式（多くの場合JSON schema）、代表的な少数の例。",
+    "チューニング前に小規模な評価セットを作成し、1つずつ変更（指示、例、分解、chain of thought、ツール使用）しながら測定する。",
+    "プロンプトをいつ止めるかを知る：知識や一貫性のギャップがある場合は検索、ファインチューニング、コードに移行し、プロンプトをコードと同じようにバージョン管理する。"
+   ],
+   "1ed269bd91": [
+    "コンパクションとは何かを明確にする：コンテキスト制限内に会話を収めつつ、重要な情報（目標、決定、事実、未解決タスク）を保持すること。",
+    "ポリシーを提案する：システムプロンプトと直近Nターンはそのまま保持、古いターンは実行中の要約にまとめる、重要なエンティティとツール結果をピン留めする。",
+    "トークンカウント、トリガー閾値（例：ウィンドウの80%）、冪等な要約ステップで実装する。オリジナルは保存するため情報は失われない。",
+    "テスト方法：境界値のユニットテストと、コンパクション前後で初期ターンの質問に答える評価。"
+   ],
+   "8b7af4ba64": [
+    "1行で定義する：RAGはクエリ時に関連する外部ドキュメントを取得し、それをLLMのコンテキストとして与えることで、回答を根拠があり最新のものにする。",
+    "インデックス作成：ドキュメントを読み込み、チャンク化、埋め込み、ベクトル保存（多くの場合キーワード検索も併用）。",
+    "クエリ時：クエリを埋め込み、上位k件を取得（必要に応じて再順位付け）、引用付きでプロンプトを構築し、生成する。",
+    "トレードオフで締めくくる：チャンクサイズ、recallとprecision、レイテンシ、そして検索と回答を個別にどう評価するか。"
+   ],
+   "04bc269692": [
+    "コンテキストウィンドウを定義する：1回の呼び出しでモデルが attention する最大トークン数（プロンプト＋出力）。",
+    "大きなウィンドウの利点：より多くのドキュメント、より長い会話、検索ホップの削減。",
+    "コスト：attention計算とKV cacheメモリが長さに比例して増大、レイテンシと価格の上昇、長文脈の中央付近の事実を見落とす可能性。",
+    "実践的な答え：ユースケースごとにウィンドウを選択し、検索、要約、長文脈評価でのテストと組み合わせる。"
+   ],
+   "3ae4b97d9d": [
+    "どのレイテンシが重要かを確認する：time to first tokenか全体の生成時間か、そしてどのバッチサイズか。",
+    "モデルレベルのレバー：量子化、蒸留、小型モデル、speculative decoding。",
+    "サービングのレバー：KV caching、continuous batching、最適化されたattentionカーネル、tensor parallelism、共有プレフィックスに対するprompt caching。",
+    "アプリケーションのレバー：プロンプトと出力の短縮、ストリーミング、頻出回答のキャッシュ。各変更を品質に対して測定する。"
+   ],
+   "273854d79f": [
+    "まず複数のエージェントが必要な理由を明確にする：ツールを持つ単一エージェントの方がシンプルな場合が多い。",
+    "協調パターンを選ぶ：orchestrator–worker、パイプライン、debate/criticなど。各エージェントの役割、ツール、出力契約を定義する。",
+    "共有状態と通信を扱う：構造化メッセージ、共有タスクストア、ループ防止のためのターン数・予算制限。",
+    "評価と安全性：エンドツーエンドのタスク成功率、各エージェントのステップのトレース、リスクある行動に対する人間のチェックポイント。"
+   ],
+   "8446611ca7": [
+    "優れたDeep Research出力とは何か定義する：正しく、出典が明確で、質問に対して十分、読みやすく、許容できる時間で提供されること。",
+    "実ユーザーのクエリから、ドメインと難易度を横断したタスクセットを作成し、専門家が書いた参照回答またはルーブリックを用意する。",
+    "複数の軸でスコアリングする：事実の正確性と引用の妥当性（出典が主張を裏付けているか）、網羅性、統合の質。専門家評価者と調整済みLLMジャッジを使用。",
+    "オンラインシグナル（保存、フォローアップ、レポート編集）とガードレール指標（コスト、レイテンシ、不適切コンテンツ）を加え、リリースごとのリグレッションを追跡する。"
+   ],
+   "e2a1d01219": [
+    "スコアの利用者を明確にする：採用担当者か候補者か、そしてどのような意思決定に用いるか。",
+    "基準とground truthを定義する：職務に関連するルーブリック、経験豊富な採用担当者によるラベル付き履歴書、ラベラー間の合意。",
+    "モデルをラベルに対する正確性と公平性で評価する：グループ間の結果比較、保護属性のみを変更したcounterfactual履歴書でのテスト。",
+    "ガードレール付きでリリース：決定の人間レビュー、説明、ドリフト監視、採用規制への準拠。"
+   ],
+   "41aed8da13": [
+    "ビジネスが重視する観点で効率を定義する：解決されたタスクあたりのコスト、レイテンシ、エンジニアリング工数であり、正確性だけではない。",
+    "品質とコストを同時に測定する：回答精度またはタスク成功率とともに、トークン、GPUまたはAPI支出（リクエストあたり）、p95レイテンシ。",
+    "RAGの場合は検索指標（recall@k、context precision）を加え、コストが有用なコンテキストに使われているかを確認する。",
+    "ベースライン（人間プロセスまたは旧システム）と比較し、数値に基づいて何を変えたかを説明する。"
+   ],
+   "b0afd22d70": [
+    "モデルの目標から始める：データが教えるべき能力と言語、そして避けるべきリスク。",
+    "パイプラインを説明する：調達（ライセンス済み、公開、合成）、重複除去、品質フィルタリング、toxicityとPIIの除去、評価セットに対するdecontamination。",
+    "ミックスを説明する：ドメイン重み付け、小型モデルでのアブレーションによる比率決定、出所とライセンスの文書化。",
+    "PMとして指標とトレードオフを挙げる：下流評価の向上、キュレーションあたりのトークンコスト、法的リスク、イテレーション速度。"
+   ],
+   "5667c19b66": [
+    "明確なbefore/afterのある2〜3つの具体例を挙げ、ツールの単なるリストにしない。",
+    "各例で短いSTAR形式を使う：問題、AIの使用方法（ツール、プロンプト、ワークフロー）、測定可能な結果。",
+    "判断力を示す：AIが機能しなかった場面、出力の確認方法、守ったプライバシーや品質の制限。",
+    "チームへのロールアウト計画と採用状況の測定方法で締めくくる。"
+   ],
+   "650feb5e55": [
+    "agentic AIを定義する：テキストを生成するだけでなく、ツールを使って計画・行動するシステム。",
+    "具体的なリスクを挙げる：誤ったまたは不可逆な行動、信頼できないコンテンツからのprompt injection、ユーザーの過度な依存、責任の不明確さ、高リスク判断におけるバイアス。",
+    "緩和策を提案する：最小権限のツール、重要なステップでの人間承認、サンドボックス化、監査ログ、レッドチーム、段階的ロールアウト。",
+    "ドメイン（医療、金融、採用）に紐づけ、規制と残存リスクの測定方法を述べる。"
+   ],
+   "dc3db67b58": [
+    "限定された構築演習として扱う：ユーザー、達成すべき仕事、時間枠を確認してからコーディングを始める。",
+    "最もシンプルで動作するアーキテクチャを選ぶ：明確なプロンプトと構造化出力による1回のモデル呼び出しから始め、必要に応じて検索やツールを追加。",
+    "構築しながらトレードオフを語る：モデル選択、レイテンシ、コスト、エラー処理、意図的に省いている部分。",
+    "テスト方法を示す：手作りした数ケース、評価セット、障害処理のデモ。"
+   ],
+   "f1e951f1d6": [
+    "ユーザー、ファイル種類、スケール、権限、新鮮度要件を明確にする。",
+    "取り込み：ファイル解析（PDFや表を含む）、メタデータ付きチャンク化、埋め込み、インデックス化。インデックス時とクエリ時の両方でアクセス制御を尊重する。",
+    "検索：キーワード＋ベクトルのハイブリッド検索、再順位付け、正確なファイルへのリンク付きで回答を生成。",
+    "測定：検索recall、引用付き回答精度、レイテンシ、ユーザー成功（正しいファイルを開いたか）。"
+   ],
+   "1efa44f3dd": [
+    "一般論ではなく、1つか2つの具体的なプロジェクトで答える。",
+    "自身の役割、ユーザーの課題、AI部分が実際に何をしたか（モデル、データ、プロンプト、評価）を述べる。",
+    "結果と学びを共有する：動いた指標と、発見して対応した制限。",
+    "経験が限定的な場合は、サイドプロジェクトや学習方法を示し、この役割にどう結びつくかを述べる。"
+   ],
+   "5bb01594bf": [
+    "セマンティクスを明確にする：ネストされたトランザクション、トランザクション内でのgetの挙動、open transactionがない場合のcommit/rollback時のエラー。",
+    "設計：ベースとなる辞書とトランザクション層のスタック。setは最上層に書き込み、getは上から下へ層をチェック、deleteはtombstoneマーカーを使用。",
+    "commitは最上層を1つ下の層（またはベース）にマージ、abortは最上層をポップする。",
+    "複雑さとテストを議論する：O(depth)の読み込み、各層のメモリ、ネストされたcommitや削除されたキーなどのエッジケース。"
+   ],
+   "53c6571956": [
+    "autoregressive decodingを説明する：新しいトークンごとに、これまでのすべてのトークンのkeyとvalueにattentionする。",
+    "キャッシュがないと、keyとvalueが毎ステップ再計算される。KV cacheはこれらを保存し、各ステップで新しいトークンのみ計算する。",
+    "これにより、ステップごとのコストがプレフィックス全体の再処理から1トークンの処理に変わり、レイテンシが大幅に低下する。",
+    "コストについて述べる：バッチサイズ、シーケンス長、レイヤー数とともにメモリが増大するため、paged KV、量子化KV、multi-queryまたはgrouped-query attentionが求められる。"
+   ],
+   "c5b8eea02e": [
+    "第1段階の検索（ベクトルまたはBM25）はrecallと速度を優先するため、上位k件に近いが不十分なものが含まれることが多い。",
+    "re-ranker（通常cross-encoder）はクエリとpassageのペアを同時にスコアリングし、より正確だが遅いため、候補に対してのみ実行する。",
+    "順位が良くなることで、限られたコンテキストウィンドウに最も関連性の高いチャンクが入り、回答品質が向上しハルシネーションが減少する。",
+    "トレードオフと測定を挙げる：追加レイテンシ、kの選択、re-rankingの有無によるnDCGや回答精度などの指標。"
+   ],
+   "c1cef4dcd5": [
+    "両方を定義する：biasは過度に単純な仮定による誤差、varianceは特定の訓練サンプルに対する感度。",
+    "underfitting/overfittingと関連づけ、期待テスト誤差がbias²、variance、noiseに分解されることを説明する。",
+    "レバーを挙げる：モデル複雑度、正則化、データ増加、アンサンブル（baggingはvarianceを、boostingはbiasを低減）。",
+    "実務での診断方法として、訓練曲線と検証曲線の比較を示す。"
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "LLM推論のバッチ処理システムを設計せよ",
+   "7e0f46d0f5": "ChatGPTを設計せよ",
+   "13a1cecdc9": "LLMの性能を評価するためにどのような方法や指標を使いますか？",
+   "b424f15c98": "LLMにおけるhallucinationsを定義してください。",
+   "ff8b44a0e6": "プロンプトエンジニアリングへのアプローチを教えてください。",
+   "1ed269bd91": "チャットボットのコンパクションロジックを実装せよ",
+   "8b7af4ba64": "RAGの仕組みを説明してください。",
+   "04bc269692": "LLMのコンテキストウィンドウサイズを調整するとどのような影響がありますか？",
+   "3ae4b97d9d": "LLMの推論時間を短縮するにはどうしますか？",
+   "273854d79f": "マルチエージェントシステムの協調をどのように扱いますか？",
+   "8446611ca7": "Deep Researchの評価をどのように構築しますか？",
+   "e2a1d01219": "履歴書向けAI評価システムをどのように設計しますか？",
+   "41aed8da13": "自分が携わったLLMまたはRAGプロジェクトが効率的かどうかをどのように測定しますか？",
+   "b0afd22d70": "LLM訓練パイプラインのデータキュレーションにどのように取り組みますか？",
+   "5667c19b66": "業務でAIをどのように取り入れていますか。具体例を挙げて説明してください。",
+   "650feb5e55": "高ステークス環境でagentic AIシステムを展開する際の倫理的リスクは何ですか？",
+   "dc3db67b58": "AIを使ってツールを構築せよ",
+   "f1e951f1d6": "ファイル検索のためのRAGシステムを設計せよ",
+   "1efa44f3dd": "これまでにAIまたはgenerative AIプロダクトに携わったことはありますか？",
+   "5bb01594bf": "set、トランザクションのbegin、commit、abortをサポートするインメモリkey-value storeを設計・実装せよ",
+   "53c6571956": "KV CacheがLLM推論をどのように高速化するか説明してください。",
+   "c5b8eea02e": "RAGパイプラインで初期検索後にre-rankingが重要な理由は何ですか？",
+   "c1cef4dcd5": "bias-variance trade-offとは何ですか？"
+  }
+ },
+ "ko": {
+  "ui": {
+   "site": "AI Interview Bank",
+   "tagline": "AI PM 및 AI 엔지니어 인터뷰 질문 모음으로, 각 질문의 출처를 공개하고 당사가 작성한 답변 접근법을 함께 제공합니다.",
+   "search": "질문 검색",
+   "searchPh": "검색어 입력 (예: RAG, evals, KV cache)",
+   "all": "전체",
+   "company": "회사",
+   "role": "직무",
+   "type": "질문 유형",
+   "difficulty": "난이도",
+   "clear": "필터 초기화",
+   "results": "{n}개 질문",
+   "noResults": "선택한 필터와 일치하는 질문이 없습니다.",
+   "loadMore": "더 보기",
+   "practice": "연습하기",
+   "practiceIntro": "현재 필터에서 무작위로 한 질문씩 제공합니다. 먼저 스스로 생각한 후 접근법을 확인하세요.",
+   "reveal": "접근법 보기",
+   "next": "다음 질문",
+   "startPractice": "연습 시작하기",
+   "companies": "회사별",
+   "companiesIntro": "출처에 따르면 해당 회사가 실제로 물었다고 보고된 질문들을 회사별로 정리했습니다.",
+   "unattributed": "출처 미상",
+   "questionsAt": "{c}에서 보고된 질문",
+   "approach": "답변 접근법",
+   "approachOurs": "Incidental AI가 작성하였습니다. 이는 답변을 구성하는 하나의 방법이며, 공식 답안이나 모델 답안이 아닙니다.",
+   "framework": "이 질문 유형에 대한 일반 프레임워크",
+   "frameworkNote": "아직 이 질문에 대한 구체적인 접근법을 작성하지 않았으므로, 해당 질문 유형에 대한 일반 프레임워크를 제공합니다.",
+   "source": "출처",
+   "sourceDate": "출처 등록일",
+   "lastAsked": "마지막 보고된 질문 시점",
+   "license": "라이선스",
+   "viewSource": "원문 열기",
+   "fullPage": "전체 페이지 열기",
+   "close": "닫기",
+   "copyLink": "링크 복사",
+   "copied": "복사됨",
+   "originalWording": "원문",
+   "estDiff": "당사 추정",
+   "srcDiff": "출처 기준",
+   "alsoIn": "다른 곳에서도 등록됨",
+   "updated": "데이터 업데이트",
+   "checked": "마지막 확인일",
+   "sources": "출처",
+   "sourcesIntro": "모든 질문은 아래 공개 출처에서 가져왔습니다. 짧은 질문 텍스트만 복사하고 출처 링크를 제공하며, 답변은 절대 복사하지 않습니다.",
+   "count": "질문 수",
+   "status": "상태",
+   "ok": "정상",
+   "stale": "새로고침 실패, 이전 데이터 표시 중",
+   "about": "소개",
+   "aboutText": "Incidental AI에서 제작했습니다. 매일 예약된 작업으로 상위 출처에서 데이터를 동기화합니다. 가져오기에 실패하면 이전 데이터가 유지되며 여기 표시됩니다.",
+   "home": "질문 목록",
+   "lang": "언어",
+   "theme": "테마",
+   "light": "밝게",
+   "dark": "어둡게",
+   "skip": "본문으로 바로가기",
+   "back": "전체 질문 목록으로 돌아가기",
+   "diff_easy": "쉬움",
+   "diff_medium": "보통",
+   "diff_hard": "어려움",
+   "role_ai-pm": "AI 제품 관리자",
+   "role_ai-engineer": "AI 엔지니어",
+   "role_ml-engineer": "ML 엔지니어",
+   "role_data-science": "데이터 과학자",
+   "type_product_sense": "제품 감각",
+   "type_llm_sysdesign": "LLM 시스템 설계",
+   "type_ml_fundamentals": "ML 기초",
+   "type_coding": "코딩",
+   "type_behavioral": "행동 역량",
+   "type_case_metrics": "사례 및 지표",
+   "type_prompt_eval": "프롬프트와 평가",
+   "hasApproach": "구체적인 접근법 포함",
+   "withApproachOnly": "구체적인 접근법이 있는 질문만",
+   "hiddenZh": "중국어로만 작성된 {n}개 질문은 중국어 페이지에서 볼 수 있습니다.",
+   "notFound": "페이지를 찾을 수 없습니다",
+   "notFoundText": "존재하지 않는 페이지입니다. 질문 은행으로 돌아가세요."
+  },
+  "fw": {
+   "product_sense": [
+    "무엇이든 제안하기 전에 목표, 사용자, 맥락을 먼저 명확히 하세요.",
+    "사용자를 세분화하고 명확하고 고통스러운 문제를 가진 하나의 세그먼트를 선택하세요.",
+    "여러 해결책을 브레인스토밍한 후 영향력, 노력, 위험, 그리고 AI가 진정으로 도움이 되는 부분을 고려하여 우선순위를 정하세요.",
+    "성공 지표와 가드레일을 정의하고, 가장 먼저 테스트할 항목을 제시하세요."
+   ],
+   "llm_sysdesign": [
+    "요구사항을 구체화하세요: 사용자, 규모, 지연 시간, 비용, 품질 목표.",
+    "클라이언트, API, 오케스트레이션, 검색 또는 도구, 모델 서빙, 스토리지까지 전체 주요 흐름을 그려보세요.",
+    "가장 어려운 부분(대개 컨텍스트, 배칭, 검색)에 깊이 들어가고 트레이드오프를 명시하세요.",
+    "평가, 모니터링, 안전, 실패 처리 방안을 다루세요."
+   ],
+   "ml_fundamentals": [
+    "정확한 한 문장 정의를 제시하세요.",
+    "직관을 설명하고, 필요한 수준까지만 수학을 사용하세요.",
+    "대안과 비교하며 각각 언제 선택할지 설명하세요.",
+    "실무에서 겪을 수 있는 실전적인 함정이나 예시를 추가하세요."
+   ],
+   "coding": [
+    "문제를 다시 설명하고 입력, 출력, 엣지 케이스를 확인하세요.",
+    "간단하고 올바른 해결책부터 시작한 후 개선하세요.",
+    "시간과 공간 복잡도를 설명하세요.",
+    "일반, 엣지, 실패 케이스로 테스트하세요."
+   ],
+   "behavioral": [
+    "질문에 잘 맞는 구체적이고 최근의 경험 하나를 선택하세요.",
+    "STAR 기법(상황, 과제, 행동, 결과)을 사용하세요.",
+    "자신의 결정에 집중하고 측정 가능한 결과를 제시하세요.",
+    "배운 점이나 다르게 했을 점으로 마무리하세요."
+   ],
+   "case_metrics": [
+    "제품, 목표, 기간을 명확히 하세요.",
+    "북극성 지표와 이를 이끄는 입력 지표를 선택하세요.",
+    "지표 변화 시 먼저 데이터 문제를 확인한 후 사용자, 플랫폼, 시간별로 세분화하세요.",
+    "가설을 제시하고 테스트 방법, 가드레일 지표를 설명하세요."
+   ],
+   "prompt_eval": [
+    "작업과 좋은 출력의 기준을 정의하세요.",
+    "프롬프트나 모델을 변경하기 전에 작은 라벨링된 평가 세트를 먼저 만드세요.",
+    "자동 검사, 인간 또는 보정된 LLM 심사자의 루브릭 점수, 온라인 신호 등 지표를 선택하세요.",
+    "한 번에 하나의 변경만 적용하며 회귀 테스트 스위트를 유지하면서 반복하세요."
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "목표를 먼저 명확히 하세요: 처리량 대비 요청당 지연 시간(time to first token, tokens/s), 모델 크기, GPU 수, 트래픽 패턴.",
+    "단순 정적 배칭이 GPU를 낭비하는 이유를 설명하세요. 요청 길이가 다르기 때문에 완료 시점이 제각각입니다. 연속(인플라이트) 배칭을 제안하세요. 디코딩 단계마다 스케줄러가 시퀀스를 추가하고 제거합니다.",
+    "메모리 문제를 다루세요. KV cache는 시퀀스 길이에 따라 증가합니다. 페이지드 KV 블록, 배치당 최대 토큰 예산, 우선순위와 타임아웃을 적용한 admission control 및 큐잉을 사용하세요.",
+    "트레이드오프와 지표로 마무리하세요: p50/p99 지연 시간, GPU 이용률, GPU당 초당 토큰 수, 공정성, 그리고 가장 먼저 로드 테스트할 항목."
+   ],
+   "7e0f46d0f5": [
+    "범위를 정하세요: ChatGPT의 어느 부분(채팅 UI, 대화 저장, 모델 서빙, 스트리밍)인지, 사용자 수, QPS, 지연 시간 목표를 합의하세요.",
+    "전체 흐름을 스케치하세요: 클라이언트 → API 게이트웨이(인증, 속도 제한) → 대화 서비스(히스토리, 컨텍스트 조립) → 추론 플릿(배칭, SSE/WebSocket을 통한 토큰 스트리밍).",
+    "상태 관리를 논의하세요: 대화 저장소, 컨텍스트 윈도우 축소 또는 요약, 파일/도구 호출, 모델 전후 안전 필터.",
+    "확장성과 실패 모드로 마무리하세요: GPU 용량 계획, 부하 시 큐잉, 작은 모델로의 점진적 저하, 관측 가능성, 대화당 비용."
+   ],
+   "13a1cecdc9": [
+    "오프라인 평가와 온라인 평가를 구분하고, 둘 다 작업(분류, 추출, 개방형 대화, RAG)과 연계하세요.",
+    "오프라인: 보류된 골든 세트와 작업별 지표(exact match, F1, pass@k), 인간 또는 LLM 심사자의 루브릭 평가(인간과 보정).",
+    "온라인: 사용자 신호(좋아요/싫어요, 수정, 재시도, 작업 완료), A/B 테스트, 지연 시간, 요청당 비용.",
+    "실패 중심 검사(환각률, 안전 및 거부 테스트, 프롬프트나 모델 변경 시마다 실행되는 회귀 스위트)를 언급하세요."
+   ],
+   "b424f15c98": [
+    "명확한 정의를 제시하세요: 입력, 검색된 컨텍스트, 또는 실세계 사실에 근거하지 않으면서 유창한 출력.",
+    "유형을 구분하세요: 내재적(출처와 모순) vs. 외재적(근거 없는 사실 추가), 사실 오류 vs. 가짜 인용.",
+    "원인을 설명하세요: 다음 토큰 예측 학습 목표, 학습 데이터의 공백이나 노이즈, 디코딩 설정, 부족하거나 약한 근거 제공.",
+    "완화 및 측정 방법을 제시하세요: 검색 근거 제공, 출처 인용, 출력 제한, 불확실할 때 기권, faithfulness 지표 또는 인간 검토."
+   ],
+   "ff8b44a0e6": [
+    "프롬프트 엔지니어링을 일회성 단어 선택이 아닌, 반복적이고 테스트 중심의 루프로 프레임하세요.",
+    "명확한 작업 명세로 시작하세요: 역할, 입력, 제약, 출력 형식(대개 JSON 스키마), 대표적인 몇 가지 예시.",
+    "튜닝 전에 작은 평가 세트를 만들고, 한 번에 한 가지만 변경(지시문, 예시, 분해, 사고의 연쇄, 도구 사용)하며 측정하세요.",
+    "프롬프트를 언제 멈춰야 하는지 아세요: 지식이나 일관성의 차이일 경우 검색, 파인튜닝, 코드로 이동하고, 프롬프트도 코드처럼 버전 관리하세요."
+   ],
+   "1ed269bd91": [
+    "압축(compaction)이 무엇을 의미하는지 명확히 하세요: 컨텍스트 제한 내에서 대화를 유지하면서 중요한 내용(목표, 결정, 사실, 미해결 과제)을 보존하는 것.",
+    "정책을 제안하세요: 시스템 프롬프트와 최근 N턴은 그대로 유지, 이전 턴은 실행 중인 요약으로 압축, 핵심 엔티티와 도구 결과는 고정.",
+    "토큰 수 계산, 트리거 임계값(예: 윈도우의 80%), 멱등한 요약 단계를 사용해 구현하세요. 원본은 저장하여 손실을 방지하세요.",
+    "테스트하세요: 경계값에 대한 단위 테스트와, 압축 전후 초기 턴에 대한 질문을 하는 평가."
+   ],
+   "8b7af4ba64": [
+    "한 줄 정의: RAG는 쿼리 시점에 관련 외부 문서를 검색해 LLM에게 컨텍스트로 제공함으로써 답변이 근거 있고 최신 정보를 반영하게 합니다.",
+    "인덱싱: 문서를 로드하고 청킹한 뒤 임베딩하여 벡터 저장(종종 키워드 검색도 함께).",
+    "쿼리 시점: 쿼리를 임베딩하고 상위 k개를 검색, 필요 시 재순위하고 인용과 함께 프롬프트를 구성해 생성.",
+    "트레이드오프를 언급하세요: 청크 크기, recall vs. precision, 지연 시간, 검색과 답변을 별도로 평가하는 방법."
+   ],
+   "04bc269692": [
+    "컨텍스트 윈도우를 정의하세요: 한 번의 호출에서 모델이 주의할 수 있는 최대 토큰 수(프롬프트 + 출력).",
+    "큰 윈도우의 장점: 더 많은 문서, 긴 대화, 적은 검색 hops.",
+    "비용: 길이에 따라 attention 연산과 KV cache 메모리가 증가하고, 지연 시간과 가격이 높아지며, 긴 컨텍스트 중간의 사실을 놓칠 수 있습니다.",
+    "실무적 답변: 사용 사례에 따라 윈도우를 선택하고 검색, 요약, 긴 컨텍스트 평가 테스트를 함께 활용하세요."
+   ],
+   "3ae4b97d9d": [
+    "어느 지연 시간이 중요한지 명확히 하세요: 첫 토큰 생성 시간인지 전체 생성 시간인지, 그리고 어떤 배치 크기에서인지.",
+    "모델 수준 레버: 양자화, 증류, 더 작은 모델, speculative decoding.",
+    "서빙 레버: KV caching, continuous batching, 최적화된 attention 커널, tensor parallelism, 공유 프리픽스를 위한 prompt caching.",
+    "애플리케이션 레버: 더 짧은 프롬프트와 출력, 스트리밍, 자주 나오는 답변 캐싱. 각 변경을 품질과 비교해 측정하세요."
+   ],
+   "273854d79f": [
+    "여러 에이전트가 정말 필요한 이유를 먼저 명확히 하세요. 도구를 가진 단일 에이전트가 대개 더 간단합니다.",
+    "조정 패턴(오케스트레이터-워커, 파이프라인, 토론/비평)을 선택하고 각 에이전트의 역할, 도구, 출력 계약을 정의하세요.",
+    "공유 상태와 통신을 처리하세요: 구조화된 메시지, 공유 작업 저장소, 루프 방지를 위한 턴 및 예산 제한.",
+    "평가와 안전을 다루세요: 종단 간 작업 성공률, 각 에이전트 단계 추적, 위험한 행동에 대한 인간 체크포인트."
+   ],
+   "8446611ca7": [
+    "좋은 Deep Research 출력의 기준을 정의하세요: 정확하고 출처가 명확하며 질문에 충분하고 읽기 쉬우며 적절한 시간 내에 제공되는 것.",
+    "다양한 도메인과 난이도의 실제 사용자 질문을 바탕으로 전문가가 작성한 참고 답변 또는 루브릭을 갖춘 태스크 세트를 만드세요.",
+    "여러 축으로 평가하세요: 사실 정확성과 인용 타당성(출처가 주장을 뒷받침하는가), 커버리지, 종합 품질. 전문가 평가자와 보정된 LLM 심사자를 함께 사용하세요.",
+    "온라인 신호(저장, 후속 질문, 보고서 수정)와 가드레일 지표(비용, 지연 시간, 안전하지 않은 콘텐츠)를 추가하고, 릴리스별 회귀를 추적하세요."
+   ],
+   "e2a1d01219": [
+    "점수의 사용자를 명확히 하세요(채용 담당자, 지원자)와 어떤 결정을 내리는 데 사용되는지.",
+    "기준과 ground truth를 정의하세요: 직무 관련 루브릭, 경험이 풍부한 채용 담당자가 라벨링한 이력서, 라벨러 간 일치도.",
+    "라벨 대비 정확도와 공정성을 평가하세요: 그룹 간 결과 비교, 보호 속성만 변경한 counterfactual 이력서 테스트.",
+    "가드레일을 두고 배포하세요: 결정에 대한 인간 검토, 설명 제공, drift 모니터링, 채용 관련 규정 준수."
+   ],
+   "41aed8da13": [
+    "비즈니스가 중요하게 여기는 관점에서 효율성을 정의하세요: 정확도뿐 아니라 해결된 작업당 비용, 지연 시간, 엔지니어링 노력.",
+    "품질과 비용을 함께 측정하세요: 답변 정확도 또는 작업 성공률과 함께 토큰, GPU 또는 API 지출, p95 지연 시간.",
+    "RAG의 경우 retrieval 지표(recall@k, context precision)를 추가해 비용이 유용한 컨텍스트에 사용되는지 확인하세요.",
+    "기준(인간 프로세스 또는 이전 시스템)과 비교하고, 숫자를 바탕으로 무엇을 변경했는지 설명하세요."
+   ],
+   "b0afd22d70": [
+    "모델 목표에서 시작하세요: 데이터가 가르쳐야 할 능력과 언어, 피해야 할 위험.",
+    "파이프라인을 설명하세요: 소싱(라이선스, 공개, 합성), 중복 제거, 품질 필터링, toxicity 및 PII 제거, 평가 세트에 대한 decontamination.",
+    "믹스를 설명하세요: 도메인 가중치, 작은 모델에서의 ablation을 통한 비율 결정, 출처와 라이선스 문서화.",
+    "PM 관점에서 지표와 트레이드오프를 제시하세요: 다운스트림 평가 향상, 큐레이션당 토큰 비용, 법적 위험, 반복 속도."
+   ],
+   "5667c19b66": [
+    "도구 목록이 아닌, 명확한 전후가 있는 두세 가지 구체적인 사례를 선택하세요.",
+    "각 사례에 간단한 STAR 구조를 사용하세요: 문제, AI(도구, 프롬프트, 워크플로우) 활용 방법, 측정 가능한 결과.",
+    "판단력을 보여주세요: AI가 효과가 없었던 경우, 출력 검증 방법, 존중한 프라이버시 또는 품질 제한.",
+    "팀에 어떻게 롤아웃할지, 채택률을 어떻게 측정할지로 마무리하세요."
+   ],
+   "650feb5e55": [
+    "agentic AI를 정의하세요: 단순히 텍스트를 생성하는 것이 아니라 도구를 사용해 계획하고 행동하는 시스템.",
+    "구체적인 위험을 나열하세요: 잘못되거나 되돌릴 수 없는 행동, 신뢰할 수 없는 콘텐츠로부터의 프롬프트 인젝션, 사용자 과의존, 불분명한 책임, 고위험 결정에서의 편향.",
+    "완화책을 제안하세요: 최소 권한 도구, 중요한 단계에서의 인간 승인, 샌드박싱, 감사 로그, 레드팀 테스트, 단계적 롤아웃.",
+    "도메인(의료, 금융, 채용)과 연계하고 규제, 잔여 위험 측정 방법을 언급하세요."
+   ],
+   "dc3db67b58": [
+    "범위가 정해진 구축 연습으로 다루세요: 사용자, 수행해야 할 작업, 시간 제한을 코딩 전에 확인하세요.",
+    "작동하는 가장 단순한 아키텍처를 선택하세요: 명확한 프롬프트와 구조화된 출력이 있는 단일 모델 호출, 필요할 때만 검색이나 도구 추가.",
+    "구축하면서 트레이드오프를 설명하세요: 모델 선택, 지연 시간, 비용, 오류 처리, 의도적으로 제외한 부분.",
+    "테스트 방법을 보여주세요: 몇 가지 수작업 케이스, 평가 세트, 실패 처리 데모."
+   ],
+   "f1e951f1d6": [
+    "사용자, 파일 유형, 규모, 권한, 최신성 요구사항을 명확히 하세요.",
+    "수집: 파일(PDF, 테이블 포함) 파싱, 메타데이터와 함께 청킹, 임베딩, 인덱싱. 인덱스와 쿼리 시점 모두 접근 제어 준수.",
+    "검색: 키워드와 벡터 하이브리드 검색, 재순위, 정확한 파일 링크와 함께 답변 생성.",
+    "측정: 검색 recall, 인용이 포함된 답변 정확도, 지연 시간, 사용자 성공률(올바른 파일을 열었는지)."
+   ],
+   "1efa44f3dd": [
+    "일반적인 ‘예’가 아닌 한두 개의 구체적인 프로젝트로 답하세요.",
+    "자신의 역할, 사용자 문제, AI가 실제로 수행한 부분(모델, 데이터, 프롬프트, 평가)을 밝히세요.",
+    "결과와 교훈을 공유하세요: 움직인 지표, 발견하고 대처한 제한사항.",
+    "경험이 부족하다면 사이드 프로젝트나 학습 과정을 보여주고 해당 역할과 연결하세요."
+   ],
+   "5bb01594bf": [
+    "의미를 명확히 하세요: 중첩 트랜잭션, 트랜잭션 내부 get의 동작, 열린 트랜잭션이 없을 때 commit 또는 rollback 오류.",
+    "설계: 기본 dict와 트랜잭션 레이어 스택. set은 최상위 레이어에 기록, get은 위에서 아래로 레이어 확인, delete는 tombstone 마커 사용.",
+    "commit은 최상위 레이어를 아래 레이어(또는 기본)로 병합. abort는 최상위 레이어를 제거.",
+    "복잡도와 테스트를 논의하세요: O(깊이) 읽기, 레이어별 메모리, 중첩 commit, 삭제된 키 등의 엣지 케이스."
+   ],
+   "53c6571956": [
+    "자동회귀 디코딩을 설명하세요: 새로운 토큰이 이전 모든 토큰의 키와 값에 주의합니다.",
+    "캐시가 없으면 매 단계마다 키와 값을 다시 계산합니다. KV cache는 이를 저장해 매 단계 새로운 토큰만 계산하게 합니다.",
+    "이로 인해 단계당 비용이 전체 프리픽스 재처리에서 한 토큰 처리로 줄어들어 지연 시간이 크게 감소합니다.",
+    "비용을 언급하세요: 배치 크기, 시퀀스 길이, 레이어 수에 따라 메모리가 증가하므로 paged KV, 양자화된 KV, multi-query 또는 grouped-query attention이 필요합니다."
+   ],
+   "c5b8eea02e": [
+    "1단계 검색(vector 또는 BM25)은 recall과 속도를 위해 튜닝되므로 top-k에 근접 미스가 자주 포함됩니다.",
+    "재순위기(cross-encoder)는 쿼리-패시지 쌍을 함께 점수화해 더 정확하지만 느리므로 후보에 대해서만 실행됩니다.",
+    "더 나은 순서는 제한된 컨텍스트 윈도우 안에 가장 관련성 높은 청크를 넣어 답변 품질을 높이고 환각을 줄입니다.",
+    "트레이드오프와 측정을 언급하세요: 추가 지연 시간, k 선택, re-ranking 유무에 따른 nDCG 또는 답변 정확도."
+   ],
+   "c1cef4dcd5": [
+    "둘 다 정의하세요: bias는 지나치게 단순한 가정에서 오는 오류, variance는 특정 학습 샘플에 대한 민감도.",
+    "underfitting과 overfitting, 예상 테스트 오류가 bias² + variance + noise로 분해되는 것과 연결하세요.",
+    "레버를 제시하세요: 모델 복잡도, 정규화, 더 많은 데이터, 앙상블(bagging은 variance 감소, boosting은 bias 감소).",
+    "훈련 vs. 검증 곡선을 통해 실제로 어떻게 진단하는지 보여주세요."
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "LLM 추론 배칭 시스템 설계",
+   "7e0f46d0f5": "ChatGPT 설계",
+   "13a1cecdc9": "LLM 성능을 평가하기 위해 어떤 방법이나 지표를 사용하나요?",
+   "b424f15c98": "LLM의 환각(hallucination)을 정의하세요.",
+   "ff8b44a0e6": "프롬프트 엔지니어링에 대한 접근법은 무엇인가요?",
+   "1ed269bd91": "챗봇 압축(compaction) 로직 구현",
+   "8b7af4ba64": "RAG의 작동 원리를 설명하세요.",
+   "04bc269692": "LLM의 컨텍스트 윈도우 크기를 조정하면 어떤 영향이 있나요?",
+   "3ae4b97d9d": "LLM 추론 시간을 어떻게 줄일 수 있나요?",
+   "273854d79f": "멀티 에이전트 시스템의 협력을 어떻게 처리하나요?",
+   "8446611ca7": "Deep Research를 위한 평가를 어떻게 구축할까요?",
+   "e2a1d01219": "이력서 평가를 위한 AI 시스템을 어떻게 설계할까요?",
+   "41aed8da13": "작업한 LLM 또는 RAG 프로젝트의 효율성을 어떻게 측정하나요?",
+   "b0afd22d70": "LLM 학습 파이프라인을 위한 데이터 큐레이션은 어떻게 접근하나요?",
+   "5667c19b66": "워크플로우에 AI를 어떻게 도입했나요? 구체적인 사례를 들어 설명하세요.",
+   "650feb5e55": "고위험 환경에서 agentic AI 시스템을 배포할 때의 윤리적 위험은 무엇인가요?",
+   "dc3db67b58": "AI를 활용한 도구 만들기",
+   "f1e951f1d6": "파일 검색을 위한 RAG 시스템 설계",
+   "1efa44f3dd": "AI 또는 생성 AI 제품을 이전에 다뤄본 경험이 있나요?",
+   "5bb01594bf": "set, transactional begin, commit, abort를 지원하는 인-메모리 키-밸류 저장소 설계 및 구현",
+   "53c6571956": "KV Cache가 LLM 추론을 어떻게 가속하나요?",
+   "c5b8eea02e": "초기 문서 검색 후 RAG 파이프라인에서 재순위(re-ranking)가 중요한 이유는 무엇인가요?",
+   "c1cef4dcd5": "bias-variance 트레이드오프란 무엇인가요?"
+  }
+ },
+ "ms": {
+  "ui": {
+   "site": "AI Interview Bank",
+   "tagline": "Soalan temu duga AI PM dan jurutera AI yang dilaporkan secara terbuka, setiap satu dipautkan kepada sumbernya, dengan pendekatan jawapan yang ditulis oleh kami.",
+   "search": "Cari soalan",
+   "searchPh": "Cari, contohnya RAG, evals, KV cache",
+   "all": "Semua",
+   "company": "Syarikat",
+   "role": "Peranan",
+   "type": "Jenis soalan",
+   "difficulty": "Tahap kesukaran",
+   "clear": "Kosongkan penapis",
+   "results": "{n} soalan",
+   "noResults": "Tiada soalan yang sepadan dengan penapis ini.",
+   "loadMore": "Tunjukkan lagi",
+   "practice": "Latihan",
+   "practiceIntro": "Satu soalan rawak pada satu masa daripada penapis semasa anda. Fikirkan dengan teliti, kemudian dedahkan pendekatan.",
+   "reveal": "Tunjukkan pendekatan",
+   "next": "Soalan seterusnya",
+   "startPractice": "Mulakan latihan",
+   "companies": "Syarikat",
+   "companiesIntro": "Soalan dikelompokkan mengikut syarikat yang disebutkan dalam sumber.",
+   "unattributed": "Tidak dinyatakan",
+   "questionsAt": "Soalan yang dilaporkan di {c}",
+   "approach": "Pendekatan jawapan",
+   "approachOurs": "Ditulis oleh Incidental AI. Ia adalah cara untuk menyusun jawapan anda, bukan jawapan rasmi atau model.",
+   "framework": "Kerangka umum untuk jenis soalan ini",
+   "frameworkNote": "Kami belum menulis pendekatan khusus untuk soalan ini, jadi berikut adalah kerangka kami untuk jenis soalan tersebut.",
+   "source": "Sumber",
+   "sourceDate": "Tarikh sumber",
+   "lastAsked": "Terakhir dilaporkan ditanya",
+   "license": "Lesen",
+   "viewSource": "Buka sumber asal",
+   "fullPage": "Buka halaman penuh",
+   "close": "Tutup",
+   "copyLink": "Salin pautan",
+   "copied": "Disalin",
+   "originalWording": "Perkataan asal",
+   "estDiff": "Dianggarkan oleh kami",
+   "srcDiff": "Daripada sumber",
+   "alsoIn": "Juga disenaraikan dalam",
+   "updated": "Data dikemas kini",
+   "checked": "Terakhir disemak",
+   "sources": "Sumber",
+   "sourcesIntro": "Setiap soalan berasal daripada sumber awam di bawah. Kami hanya menyalin teks soalan ringkas dan memautkannya semula; jawapan tidak pernah disalin.",
+   "count": "Soalan",
+   "status": "Status",
+   "ok": "OK",
+   "stale": "Pengambilan gagal, menunjukkan data sebelumnya",
+   "about": "Tentang",
+   "aboutText": "Dibina oleh Incidental AI. Data disegerakkan daripada hulu setiap hari oleh tugas berjadual. Jika pengambilan gagal, data sebelumnya kekal dan ditandakan di sini.",
+   "home": "Soalan",
+   "lang": "Bahasa",
+   "theme": "Tema",
+   "light": "Terang",
+   "dark": "Gelap",
+   "skip": "Langsung ke kandungan",
+   "back": "Kembali ke semua soalan",
+   "diff_easy": "Mudah",
+   "diff_medium": "Sederhana",
+   "diff_hard": "Sukar",
+   "role_ai-pm": "Pengurus produk AI",
+   "role_ai-engineer": "Jurutera AI",
+   "role_ml-engineer": "Jurutera ML",
+   "role_data-science": "Saintis data",
+   "type_product_sense": "Pemahaman produk",
+   "type_llm_sysdesign": "Reka bentuk sistem LLM",
+   "type_ml_fundamentals": "Asas ML",
+   "type_coding": "Pengekodan",
+   "type_behavioral": "Kelakuan",
+   "type_case_metrics": "Kes dan metrik",
+   "type_prompt_eval": "Prompt dan eval",
+   "hasApproach": "Dengan pendekatan khusus",
+   "withApproachOnly": "Hanya soalan dengan pendekatan khusus",
+   "hiddenZh": "{n} soalan yang ditulis hanya dalam bahasa Cina ditunjukkan pada halaman bahasa Cina.",
+   "notFound": "Halaman tidak ditemui",
+   "notFoundText": "Halaman ini tidak wujud. Kembali ke bank soalan."
+  },
+  "fw": {
+   "product_sense": [
+    "Jelaskan matlamat, pengguna dan konteks terlebih dahulu sebelum mencadangkan apa-apa.",
+    "Bahagikan pengguna dan pilih satu segmen dengan masalah yang jelas dan menyakitkan.",
+    "Cadangkan beberapa penyelesaian, kemudian utamakan mengikut impak, usaha dan risiko, termasuk di mana AI benar-benar membantu.",
+    "Takrifkan metrik kejayaan dan pagar keselamatan, serta nyatakan apa yang anda akan uji terlebih dahulu."
+   ],
+   "llm_sysdesign": [
+    "Tentukan keperluan: pengguna, skala, kependaman, kos dan sasaran kualiti.",
+    "Lukis laluan utama dari hujung ke hujung: klien, API, orkestrasi, pengambilan atau alat, penyajian model, storan.",
+    "Dalami bahagian paling sukar (selalunya konteks, pengelompokan atau pengambilan) dan nyatakan pertukaran.",
+    "Liputi penilaian, pemantauan, keselamatan dan pengendalian kegagalan."
+   ],
+   "ml_fundamentals": [
+    "Berikan takrifan satu ayat yang tepat.",
+    "Terangkan intuisi, dan matematik hanya setakat yang diperlukan.",
+    "Bandingkan dengan alternatif dan nyatakan bila anda akan memilih setiap satu.",
+    "Tambah perangkap praktikal atau contoh daripada kerja sebenar."
+   ],
+   "coding": [
+    "Ulangi semula masalah dan sahkan input, output serta kes pinggir.",
+    "Mulakan dengan penyelesaian yang betul dan mudah, kemudian tingkatkan.",
+    "Bincangkan kerumitan dari segi masa dan ruang.",
+    "Uji dengan kes biasa, pinggir dan kegagalan."
+   ],
+   "behavioral": [
+    "Pilih satu cerita khusus dan terkini yang sesuai dengan soalan.",
+    "Gunakan STAR: situasi, tugas, tindakan, hasil.",
+    "Fokus pada keputusan anda sendiri dan berikan hasil yang boleh diukur.",
+    "Tutup dengan apa yang anda pelajari atau akan lakukan secara berbeza."
+   ],
+   "case_metrics": [
+    "Jelaskan produk, matlamat dan tempoh masa.",
+    "Pilih metrik bintang utara dan metrik input yang mendorongnya.",
+    "Untuk perubahan dalam metrik, semak isu data terlebih dahulu, kemudian bahagikan mengikut pengguna, platform dan masa.",
+    "Nyatakan hipotesis, cara anda akan mengujinya, dan metrik pagar keselamatan."
+   ],
+   "prompt_eval": [
+    "Takrifkan tugas dan seperti apa output yang baik.",
+    "Bina set eval berlabel kecil sebelum mengubah prompt atau model.",
+    "Pilih metrik: semakan automatik, skor rubrik oleh manusia atau hakim LLM yang dikalibrasi, dan isyarat dalam talian.",
+    "Ulangi satu perubahan pada satu masa dan kekalkan suite regresi."
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "Jelaskan matlamat terlebih dahulu: throughput berbanding kependaman setiap permintaan (masa ke token pertama, token/s), saiz model, bilangan GPU, bentuk trafik.",
+    "Terangkan mengapa pengelompokan statik naif membuang GPU: permintaan selesai pada panjang yang berbeza. Cadangkan pengelompokan berterusan (dalam penerbangan): penjadual menambah dan menjatuhkan urutan setiap langkah penyahkodan.",
+    "Liputi memori: KV cache bertambah dengan panjang urutan; gunakan blok KV berhalaman, bajet token maksimum setiap kumpulan, dan kawalan kemasukan / giliran dengan keutamaan dan had masa.",
+    "Tutup dengan pertukaran dan metrik: kependaman p50/p99, penggunaan GPU, token sesaat setiap GPU, keadilan, dan apa yang anda akan uji beban terlebih dahulu."
+   ],
+   "7e0f46d0f5": [
+    "Skopkan: bahagian mana ChatGPT (UI sembang, storan perbualan, penyajian model, penstriman)? Setuju mengenai pengguna, QPS dan sasaran kependaman.",
+    "Lakarkan laluan: klien → gerbang API (pengesahan, had kadar) → perkhidmatan perbualan (sejarah, pemasangan konteks) → armada inferens (pengelompokan, penstriman token melalui SSE/WebSocket).",
+    "Bincangkan keadaan: storan perbualan, pemotongan tetingkap konteks atau ringkasan, panggilan fail/alat, penapis keselamatan sebelum dan selepas model.",
+    "Selesai dengan penskalaan dan mod kegagalan: perancangan kapasiti GPU, giliran di bawah beban, degradasi anggun kepada model yang lebih kecil, kebolehperhatian dan kos setiap perbualan."
+   ],
+   "13a1cecdc9": [
+    "Asingkan penilaian luar talian dan dalam talian, dan kaitkan kedua-duanya dengan tugas (pengelasan, pengekstrakan, sembang terbuka, RAG).",
+    "Luar talian: set emas yang disimpan dengan metrik tugas (padanan tepat, F1, pass@k), ditambah skor rubrik oleh manusia atau hakim LLM yang anda kalibrasi terhadap manusia.",
+    "Dalam talian: isyarat pengguna (jempol, suntingan, percubaan semula, penyelesaian tugas), ujian A/B, kependaman dan kos setiap permintaan.",
+    "Sebutkan semakan berfokuskan kegagalan: kadar halusinasi, ujian keselamatan dan penolakan, suite regresi dijalankan pada setiap perubahan prompt atau model."
+   ],
+   "b424f15c98": [
+    "Berikan takrifan yang ringkas: output yang lancar tetapi tidak disokong oleh input, konteks yang diperoleh atau fakta dunia sebenar.",
+    "Bezakan jenis: intrinsik (bertentangan dengan sumber) berbanding ekstrinsik (menambah fakta tidak disokong); ralat faktual berbanding petikan yang direka.",
+    "Terangkan punca: objektif latihan token seterusnya, jurang atau hingar dalam data latihan, tetapan penyahkodan, grounding yang hilang atau lemah.",
+    "Tunjukkan pengurangan dan pengukuran: grounding pengambilan, memetik sumber, output terkekang, menahan diri apabila tidak pasti, dan metrik kesetiaan atau semakan manusia."
+   ],
+   "ff8b44a0e6": [
+    "Bingkaikan kejuruteraan prompt sebagai gelung berulang dan berasaskan ujian, bukan tip perkataan sekali gus.",
+    "Mulakan dengan spesifikasi tugas yang jelas: peranan, input, kekangan, format output (selalunya skema JSON) dan beberapa contoh wakilan.",
+    "Bina set eval kecil sebelum menala; ubah satu perkara pada satu masa (arahan, contoh, penguraian, rantaian pemikiran, penggunaan alat) dan ukur.",
+    "Ketahuilah bila hendak berhenti meminta: beralih kepada pengambilan, penalaan halus atau kod apabila jurang adalah pengetahuan atau konsistensi, dan versi prompt seperti kod."
+   ],
+   "1ed269bd91": [
+    "Jelaskan maksud pemadatan: mengekalkan perbualan di bawah had konteks sambil mengekalkan apa yang penting (matlamat, keputusan, fakta, tugas terbuka).",
+    "Cadangkan dasar: kekalkan prompt sistem dan N pusingan terakhir secara verbatim; ringkaskan pusingan lama menjadi ringkasan berjalan; pin entiti utama dan hasil alat.",
+    "Laksanakan dengan pengiraan token, ambang pencetus (cth. 80% tetingkap), dan langkah ringkasan idempoten; simpan asal supaya tiada yang hilang.",
+    "Uji: ujian unit untuk sempadan, ditambah eval yang bertanya soalan tentang pusingan awal sebelum dan selepas pemadatan."
+   ],
+   "8b7af4ba64": [
+    "Takrifan satu baris: RAG mengambil dokumen luaran yang berkaitan pada masa pertanyaan dan memberikannya kepada LLM sebagai konteks, supaya jawapan berasaskan dan terkini.",
+    "Pengindeksan: muatkan dokumen, potongkannya, benamkan potongan, simpan vektor (selalunya dengan carian kata kunci juga).",
+    "Masa pertanyaan: benamkan pertanyaan, ambil top-k, secara pilihan susun semula, bina prompt dengan petikan, jana.",
+    "Tutup dengan pertukaran: saiz potongan, recall berbanding ketepatan, kependaman, dan cara anda menilai pengambilan dan jawapan secara berasingan."
+   ],
+   "04bc269692": [
+    "Takrifkan tetingkap konteks: token maksimum yang dihadiri oleh model dalam satu panggilan (prompt ditambah output).",
+    "Faedah tetingkap yang lebih besar: lebih banyak dokumen, perbualan lebih panjang, kurang lompatan pengambilan.",
+    "Kos: pengiraan perhatian dan memori KV-cache bertambah dengan panjang, kependaman dan harga lebih tinggi, dan model boleh terlepas fakta di tengah konteks panjang.",
+    "Jawapan praktikal: pilih tetingkap mengikut kes penggunaan dan gabungkan dengan pengambilan, ringkasan dan ujian pada eval konteks panjang."
+   ],
+   "3ae4b97d9d": [
+    "Tanya kependaman mana yang penting: masa ke token pertama atau masa penjanaan keseluruhan, dan pada saiz kumpulan berapa.",
+    "Tuas peringkat model: kuantisasi, penyulingan atau model yang lebih kecil, penyahkodan spekulatif.",
+    "Tuas penyajian: KV caching, pengelompokan berterusan, kernel perhatian yang dioptimumkan, paralelisme tensor, caching prompt untuk awalan berkongsi.",
+    "Tuas aplikasi: prompt dan output yang lebih pendek, penstriman, caching jawapan kerap; ukur setiap perubahan terhadap kualiti."
+   ],
+   "273854d79f": [
+    "Jelaskan mengapa ejen berbilang diperlukan sama sekali; ejen tunggal dengan alat sering lebih mudah.",
+    "Pilih corak koordinasi: orkestrator–pekerja, paip, atau perdebatan/pengkritik, dan takrifkan peranan, alat dan kontrak output setiap ejen.",
+    "Kendalikan keadaan berkongsi dan komunikasi: mesej berstruktur, storan tugas berkongsi, had pusingan dan bajet untuk mengelakkan gelung.",
+    "Liputi penilaian dan keselamatan: kejayaan tugas hujung ke hujung, penjejakan langkah setiap ejen, titik semak manusia untuk tindakan berisiko."
+   ],
+   "8446611ca7": [
+    "Takrifkan output Deep Research yang baik: betul, bersumber baik, lengkap untuk soalan, boleh dibaca, disampaikan dalam masa yang boleh diterima.",
+    "Bina set tugas daripada pertanyaan pengguna sebenar merentasi domain dan kesukaran, dengan jawapan rujukan atau rubrik yang ditulis pakar.",
+    "Skor mengikut beberapa paksi: ketepatan faktual dan kesahihan petikan (adakah sumber menyokong dakwaan), liputan, dan kualiti sintesis, menggunakan penggred pakar ditambah hakim LLM yang dikalibrasi.",
+    "Tambah isyarat dalam talian (simpan, susulan, suntingan laporan) dan metrik pagar keselamatan (kos, kependaman, kandungan tidak selamat), dan jejak regresi setiap keluaran."
+   ],
+   "e2a1d01219": [
+    "Jelaskan kegunaan: siapa yang menggunakan skor (perekrut, calon) dan keputusan apa yang didorongnya.",
+    "Takrifkan kriteria dan kebenaran asas: rubrik berkaitan pekerjaan, resume berlabel daripada perekrut berpengalaman, persetujuan antara pelabel.",
+    "Nilaikan model pada ketepatan terhadap label dan pada keadilan: bandingkan hasil merentasi kumpulan, uji dengan resume kaunterfakta yang hanya mengubah atribut dilindungi.",
+    "Hantar dengan pagar keselamatan: semakan manusia terhadap keputusan, penjelasan, pemantauan hanyutan, dan pematuhan dengan peraturan pengambilan."
+   ],
+   "41aed8da13": [
+    "Takrifkan kecekapan dari segi yang diambil berat oleh perniagaan: kos setiap tugas yang diselesaikan, kependaman, dan usaha kejuruteraan, bukan hanya ketepatan.",
+    "Ukur kualiti dan kos bersama: ketepatan jawapan atau kejayaan tugas bersama token, GPU atau perbelanjaan API setiap permintaan, dan kependaman p95.",
+    "Untuk RAG, tambah metrik pengambilan (recall@k, ketepatan konteks) untuk melihat sama ada kos pergi ke konteks yang berguna.",
+    "Bandingkan dengan garis dasar (proses manusia atau sistem sebelumnya) dan terangkan apa yang anda ubah berdasarkan nombor."
+   ],
+   "b0afd22d70": [
+    "Mulakan daripada matlamat model: keupayaan dan bahasa apa yang mesti diajar oleh data, dan risiko apa yang perlu dielakkan.",
+    "Terangkan paip: penyumberan (berlesen, awam, sintetik), penyahpenduaan, penapisan kualiti, penyingkiran ketoksikan dan PII, penyahcemaran terhadap set eval.",
+    "Terangkan campuran: pemberat domain, ablasi pada model kecil untuk memutuskan nisbah, mendokumenkan asal usul dan lesen.",
+    "Sebagai PM, namakan metrik dan pertukaran: keuntungan eval hiliran, kos setiap token kurasi, risiko undang-undang, dan kelajuan iterasi."
+   ],
+   "5667c19b66": [
+    "Pilih dua atau tiga contoh konkrit dengan sebelum dan selepas yang jelas, bukan senarai alat.",
+    "Untuk setiap satu, gunakan bentuk STAR ringkas: masalah, bagaimana anda menggunakan AI (alat, prompt, aliran kerja), dan hasil yang boleh diukur.",
+    "Tunjukkan pertimbangan: di mana AI tidak berfungsi, bagaimana anda menyemak outputnya, dan had privasi atau kualiti yang anda hormati.",
+    "Akhiri dengan apa yang anda akan gulungkan kepada pasukan anda dan bagaimana anda akan mengukur pengambilan."
+   ],
+   "650feb5e55": [
+    "Takrifkan AI agentik: sistem yang merancang dan mengambil tindakan dengan alat, bukan hanya menjana teks.",
+    "Namakan risiko konkrit: tindakan salah atau tidak boleh dibalikkan, suntikan prompt daripada kandungan tidak dipercayai, terlalu bergantung oleh pengguna, akauntabiliti tidak jelas, berat sebelah dalam keputusan berisiko tinggi.",
+    "Cadangkan pengurangan: alat hak istimewa paling rendah, kelulusan manusia untuk langkah penting, sandboxing, log audit, red-teaming, dan pelancaran berperingkat.",
+    "Kaitkan dengan domain (penjagaan kesihatan, kewangan, pengambilan) dan sebutkan peraturan serta bagaimana anda akan mengukur risiko baki."
+   ],
+   "dc3db67b58": [
+    "Anggap sebagai latihan binaan yang berskop: sahkan pengguna, tugas yang perlu dilakukan, dan kotak masa sebelum mengekod.",
+    "Pilih seni bina paling mudah yang berfungsi: satu panggilan model dengan prompt yang jelas dan output berstruktur, kemudian tambah pengambilan atau alat hanya jika diperlukan.",
+    "Narasi pertukaran semasa membina: pilihan model, kependaman, kos, pengendalian ralat, dan apa yang anda sengaja tinggalkan.",
+    "Tunjukkan cara anda akan mengujinya: beberapa kes buatan tangan, set eval, dan demo pengendalian kegagalan."
+   ],
+   "f1e951f1d6": [
+    "Jelaskan pengguna, jenis fail dan skala, kebenaran, dan keperluan kesegaran.",
+    "Pengingesan: huraikan fail (termasuk PDF dan jadual), potong dengan metadata, benamkan, indeks; hormati kawalan akses pada masa indeks dan pertanyaan.",
+    "Pengambilan: carian kata kunci hibrid ditambah vektor, susun semula, kemudian jana jawapan dengan pautan kembali ke fail tepat.",
+    "Ukur: recall pengambilan, ketepatan jawapan dengan petikan, kependaman, dan kejayaan pengguna (adakah mereka membuka fail yang betul)."
+   ],
+   "1efa44f3dd": [
+    "Jawab dengan satu atau dua projek khusus, bukan ya secara umum.",
+    "Nyatakan peranan anda, masalah pengguna, dan apa yang sebenarnya dilakukan oleh bahagian AI (model, data, prompt, penilaian).",
+    "Kongsi hasil dan pelajaran: metrik yang bergerak, dan batasan yang anda temui dan kendalikan.",
+    "Jika pengalaman anda terhad, tunjukkan projek sampingan atau bagaimana anda telah belajar, dan kaitkan dengan peranan ini."
+   ],
+   "5bb01594bf": [
+    "Jelaskan semantik: transaksi bersarang, apa yang get kembalikan di dalam transaksi, ralat pada komit atau rollback tanpa transaksi terbuka.",
+    "Reka bentuk: kamus asas ditambah tindanan lapisan transaksi; set menulis ke lapisan atas; get menyemak lapisan dari atas ke bawah; padam menggunakan penanda batu nisan.",
+    "Komit menggabungkan lapisan atas ke lapisan di bawah (atau ke asas); abort mengeluarkan lapisan atas.",
+    "Bincangkan kerumitan dan ujian: bacaan O(depth), memori setiap lapisan, dan kes pinggir seperti komit bersarang dan kunci yang dipadam."
+   ],
+   "53c6571956": [
+    "Terangkan penyahkodan autoregresif: setiap token baharu menghadiri semua kunci dan nilai token sebelumnya.",
+    "Tanpa cache, kunci dan nilai tersebut dikira semula setiap langkah; KV cache menyimpannya supaya setiap langkah hanya mengira token baharu.",
+    "Ini menukar kos setiap langkah daripada memproses semula keseluruhan awalan kepada memproses satu token, mengurangkan kependaman dengan ketara.",
+    "Sebutkan kos: memori bertambah dengan saiz kumpulan, panjang urutan dan lapisan, yang mendorong KV berhalaman, KV terkuantiti dan perhatian multi-query atau grouped-query."
+   ],
+   "c5b8eea02e": [
+    "Pengambilan peringkat pertama (vektor atau BM25) ditala untuk recall dan kelajuan, jadi top-k sering mengandungi hampir-miss.",
+    "Penyusun semula (biasanya penyulang silang) menjaring setiap pasangan pertanyaan–petikan secara bersama dan lebih tepat tetapi lebih lambat, jadi ia hanya berjalan pada calon.",
+    "Susunan yang lebih baik bermakna potongan paling berkaitan muat dalam tetingkap konteks terhad, meningkatkan jawapan dan mengurangkan halusinasi.",
+    "Sebutkan pertukaran dan pengukuran: kependaman tambahan, memilih k, dan metrik seperti nDCG atau ketepatan jawapan dengan dan tanpa penyusunan semula."
+   ],
+   "c1cef4dcd5": [
+    "Takrifkan kedua-duanya: berat sebelah adalah ralat daripada andaian terlalu mudah; varians adalah kepekaan kepada sampel latihan tertentu.",
+    "Kaitkan dengan kurang dan terlalu sesuai, dan bagaimana ralat ujian yang dijangka terurai kepada kuasa dua berat sebelah, varians dan hingar.",
+    "Berikan tuas: kerumitan model, penyelarasan, lebih banyak data, pengelompokan (bagging mengurangkan varians, boosting mengurangkan berat sebelah).",
+    "Tunjukkan cara anda mendiagnosisnya dalam amalan dengan lengkung latihan berbanding pengesahan."
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "Reka bentuk sistem pengelompokan inferens LLM",
+   "7e0f46d0f5": "Reka bentuk ChatGPT",
+   "13a1cecdc9": "Kaedah atau metrik apakah yang anda gunakan untuk menilai prestasi LLM anda?",
+   "b424f15c98": "Takrifkan halusinasi dalam LLM.",
+   "ff8b44a0e6": "Apakah pendekatan anda terhadap kejuruteraan prompt?",
+   "1ed269bd91": "Laksanakan logik pemadatan chatbot.",
+   "8b7af4ba64": "Terangkan cara RAG berfungsi.",
+   "04bc269692": "Apakah kesan menyesuaikan saiz tetingkap konteks LLM?",
+   "3ae4b97d9d": "Bagaimanakah anda akan mengurangkan masa inferens dalam LLM?",
+   "273854d79f": "Bagaimanakah anda mengendalikan kerjasama sistem ejen berbilang?",
+   "8446611ca7": "Bagaimanakah anda akan membina eval untuk Deep Research?",
+   "e2a1d01219": "Bagaimanakah anda akan mereka bentuk sistem penilaian AI untuk resume?",
+   "41aed8da13": "Bagaimanakah anda mengukur sama ada projek LLM atau RAG yang anda kerjakan adalah cekap?",
+   "b0afd22d70": "Bagaimanakah anda akan mendekati kurasi data untuk paip latihan LLM?",
+   "5667c19b66": "Bagaimanakah anda telah mengguna pakai AI dalam aliran kerja anda? Jalankan melalui contoh.",
+   "650feb5e55": "Apakah risiko etika menyebarkan sistem AI agentik dalam persekitaran berisiko tinggi?",
+   "dc3db67b58": "Bina alat dengan AI",
+   "f1e951f1d6": "Reka bentuk sistem RAG untuk carian fail.",
+   "1efa44f3dd": "Pernahkah anda bekerja dengan produk AI atau AI generatif sebelum ini?",
+   "5bb01594bf": "Reka bentuk dan laksanakan storan kunci-nilai dalam memori yang menyokong operasi set, transactional begin, commit, dan abort.",
+   "53c6571956": "Terangkan bagaimana KV Cache mempercepatkan inferens LLM.",
+   "c5b8eea02e": "Mengapakah penyusunan semula penting dalam paip RAG selepas pengambilan dokumen awal?",
+   "c1cef4dcd5": "Apakah pertukaran berat sebelah-varians?"
+  }
+ },
+ "vi": {
+  "ui": {
+   "site": "Ngân hàng Phỏng vấn AI",
+   "tagline": "Các câu hỏi phỏng vấn AI PM và AI engineer được báo cáo công khai, mỗi câu được liên kết với nguồn gốc, kèm theo cách tiếp cận trả lời do chúng tôi biên soạn.",
+   "search": "Tìm kiếm câu hỏi",
+   "searchPh": "Tìm kiếm, ví dụ: RAG, evals, KV cache",
+   "all": "Tất cả",
+   "company": "Công ty",
+   "role": "Vai trò",
+   "type": "Loại câu hỏi",
+   "difficulty": "Mức độ khó",
+   "clear": "Xóa bộ lọc",
+   "results": "{n} câu hỏi",
+   "noResults": "Không có câu hỏi nào khớp với bộ lọc này.",
+   "loadMore": "Hiển thị thêm",
+   "practice": "Luyện tập",
+   "practiceIntro": "Một câu hỏi ngẫu nhiên mỗi lần từ bộ lọc hiện tại của bạn. Hãy suy nghĩ kỹ, sau đó hiển thị cách tiếp cận.",
+   "reveal": "Hiển thị cách tiếp cận",
+   "next": "Câu hỏi tiếp theo",
+   "startPractice": "Bắt đầu luyện tập",
+   "companies": "Các công ty",
+   "companiesIntro": "Các câu hỏi được nhóm theo công ty mà nguồn cho biết đã hỏi.",
+   "unattributed": "Không ghi nguồn",
+   "questionsAt": "Câu hỏi được báo cáo tại {c}",
+   "approach": "Cách tiếp cận trả lời",
+   "approachOurs": "Được viết bởi Incidental AI. Đây là cách cấu trúc câu trả lời của bạn, không phải câu trả lời chính thức hoặc của mô hình.",
+   "framework": "Khung chung cho loại câu hỏi này",
+   "frameworkNote": "Chúng tôi chưa viết cách tiếp cận cụ thể cho câu hỏi này, vì vậy đây là khung chung cho loại câu hỏi.",
+   "source": "Nguồn",
+   "sourceDate": "Ngày nguồn",
+   "lastAsked": "Lần cuối được báo cáo hỏi",
+   "license": "Giấy phép",
+   "viewSource": "Mở bản gốc",
+   "fullPage": "Mở trang đầy đủ",
+   "close": "Đóng",
+   "copyLink": "Sao chép liên kết",
+   "copied": "Đã sao chép",
+   "originalWording": "Từ ngữ gốc",
+   "estDiff": "Ước tính bởi chúng tôi",
+   "srcDiff": "Từ nguồn",
+   "alsoIn": "Cũng được liệt kê trong",
+   "updated": "Dữ liệu được cập nhật",
+   "checked": "Kiểm tra lần cuối",
+   "sources": "Nguồn",
+   "sourcesIntro": "Mọi câu hỏi đều đến từ nguồn công khai bên dưới. Chúng tôi chỉ sao chép đoạn câu hỏi ngắn và liên kết ngược lại; câu trả lời không bao giờ được sao chép.",
+   "count": "Câu hỏi",
+   "status": "Trạng thái",
+   "ok": "OK",
+   "stale": "Lấy dữ liệu thất bại, đang hiển thị dữ liệu trước đó",
+   "about": "Giới thiệu",
+   "aboutText": "Được xây dựng bởi Incidental AI. Dữ liệu được đồng bộ từ nguồn thượng nguồn mỗi ngày bởi một tác vụ định kỳ. Nếu việc lấy dữ liệu thất bại, dữ liệu trước đó sẽ vẫn hiển thị và được đánh dấu tại đây.",
+   "home": "Câu hỏi",
+   "lang": "Ngôn ngữ",
+   "theme": "Chủ đề",
+   "light": "Sáng",
+   "dark": "Tối",
+   "skip": "Chuyển đến nội dung",
+   "back": "Quay lại tất cả câu hỏi",
+   "diff_easy": "Dễ",
+   "diff_medium": "Trung bình",
+   "diff_hard": "Khó",
+   "role_ai-pm": "Quản lý sản phẩm AI",
+   "role_ai-engineer": "Kỹ sư AI",
+   "role_ml-engineer": "Kỹ sư ML",
+   "role_data-science": "Nhà khoa học dữ liệu",
+   "type_product_sense": "Cảm nhận sản phẩm",
+   "type_llm_sysdesign": "Thiết kế hệ thống LLM",
+   "type_ml_fundamentals": "Nền tảng ML",
+   "type_coding": "Lập trình",
+   "type_behavioral": "Hành vi",
+   "type_case_metrics": "Case và metrics",
+   "type_prompt_eval": "Prompt và eval",
+   "hasApproach": "Có cách tiếp cận cụ thể",
+   "withApproachOnly": "Chỉ những câu hỏi có cách tiếp cận cụ thể",
+   "hiddenZh": "{n} câu hỏi chỉ được viết bằng tiếng Trung được hiển thị trên các trang tiếng Trung.",
+   "notFound": "Không tìm thấy trang",
+   "notFoundText": "Trang này không tồn tại. Quay lại ngân hàng câu hỏi."
+  },
+  "fw": {
+   "product_sense": [
+    "Làm rõ mục tiêu, người dùng và bối cảnh trước khi đề xuất bất kỳ điều gì.",
+    "Phân khúc người dùng và chọn một phân khúc có vấn đề rõ ràng, gây đau điểm.",
+    "Đưa ra một số giải pháp, sau đó ưu tiên theo tác động, nỗ lực và rủi ro, bao gồm nơi AI thực sự hỗ trợ.",
+    "Xác định các chỉ số thành công và guardrail, và nêu những gì bạn sẽ kiểm tra trước."
+   ],
+   "llm_sysdesign": [
+    "Xác định rõ yêu cầu: người dùng, quy mô, độ trễ, chi phí và mục tiêu chất lượng.",
+    "Vẽ luồng chính từ đầu đến cuối: client, API, orchestration, retrieval hoặc tools, model serving, storage.",
+    "Đi sâu vào phần khó nhất (thường là context, batching hoặc retrieval) và nêu rõ các trade-off.",
+    "Bao quát evaluation, monitoring, safety và xử lý lỗi."
+   ],
+   "ml_fundamentals": [
+    "Đưa ra định nghĩa chính xác trong một câu.",
+    "Giải thích trực giác, và chỉ dùng toán học ở mức cần thiết.",
+    "So sánh với một lựa chọn thay thế và nêu khi nào bạn chọn từng cái.",
+    "Thêm một pitfall thực tế hoặc ví dụ từ công việc thực tế."
+   ],
+   "coding": [
+    "Nhắc lại vấn đề và xác nhận input, output cùng các edge case.",
+    "Bắt đầu với giải pháp đúng đơn giản, sau đó cải thiện nó.",
+    "Thảo luận về độ phức tạp về thời gian và không gian.",
+    "Kiểm tra với các trường hợp bình thường, biên và lỗi."
+   ],
+   "behavioral": [
+    "Chọn một câu chuyện cụ thể, gần đây phù hợp với câu hỏi.",
+    "Sử dụng STAR: situation, task, action, result.",
+    "Tập trung vào quyết định của bản thân và đưa ra kết quả đo lường được.",
+    "Kết thúc bằng những gì bạn đã học hoặc sẽ làm khác đi."
+   ],
+   "case_metrics": [
+    "Làm rõ sản phẩm, mục tiêu và khung thời gian.",
+    "Chọn một north-star metric và các input metrics thúc đẩy nó.",
+    "Với thay đổi của một metric, kiểm tra vấn đề dữ liệu trước, sau đó phân khúc theo người dùng, nền tảng và thời gian.",
+    "Nêu giả thuyết, cách bạn sẽ kiểm tra và các guardrail metrics."
+   ],
+   "prompt_eval": [
+    "Xác định nhiệm vụ và output tốt trông như thế nào.",
+    "Xây dựng một tập eval nhỏ có nhãn trước khi thay đổi prompt hoặc mô hình.",
+    "Chọn metrics: kiểm tra tự động, điểm rubric bởi con người hoặc LLM judge đã hiệu chỉnh, và các tín hiệu online.",
+    "Lặp lại từng thay đổi một và giữ regression suite."
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "Làm rõ mục tiêu trước: throughput so với per-request latency (time to first token, tokens/s), kích thước mô hình, số GPU, hình dạng traffic.",
+    "Giải thích tại sao naive static batching lãng phí GPU: các request kết thúc ở độ dài khác nhau. Đề xuất continuous (in-flight) batching: một scheduler thêm và bỏ sequence ở mỗi decoding step.",
+    "Bao quát bộ nhớ: KV cache tăng theo độ dài sequence; sử dụng paged KV blocks, ngân sách max-tokens cho mỗi batch, và admission control / queueing với ưu tiên và timeout.",
+    "Kết thúc bằng trade-off và metrics: p50/p99 latency, GPU utilisation, tokens per second per GPU, fairness, và những gì bạn sẽ load-test trước."
+   ],
+   "7e0f46d0f5": [
+    "Xác định phạm vi: phần nào của ChatGPT (chat UI, conversation storage, model serving, streaming)? Thống nhất về người dùng, QPS và mục tiêu latency.",
+    "Phác thảo luồng: client → API gateway (auth, rate limits) → conversation service (history, context assembly) → inference fleet (batching, streaming tokens qua SSE/WebSocket).",
+    "Thảo luận về state: conversation store, context-window truncation hoặc summarisation, file/tool calls, safety filters trước và sau mô hình.",
+    "Kết thúc với scaling và failure modes: lập kế hoạch dung lượng GPU, queueing dưới tải, graceful degradation sang mô hình nhỏ hơn, observability và chi phí mỗi conversation."
+   ],
+   "13a1cecdc9": [
+    "Phân biệt offline và online evaluation, và liên kết cả hai với nhiệm vụ (classification, extraction, open-ended chat, RAG).",
+    "Offline: tập golden hold-out với task metrics (exact match, F1, pass@k), cộng với rubric scoring bởi con người hoặc LLM judge mà bạn hiệu chỉnh so với con người.",
+    "Online: user signals (thumbs, edits, retries, task completion), A/B tests, latency và chi phí mỗi request.",
+    "Đề cập đến các kiểm tra tập trung vào failure: hallucination rate, safety và refusal tests, regression suites chạy trên mọi thay đổi prompt hoặc mô hình."
+   ],
+   "b424f15c98": [
+    "Đưa ra định nghĩa rõ ràng: output trôi chảy nhưng không được hỗ trợ bởi input, retrieved context hoặc sự kiện thực tế.",
+    "Phân biệt các loại: intrinsic (mâu thuẫn với nguồn) so với extrinsic (thêm thông tin không được hỗ trợ); lỗi factual so với fabricated citations.",
+    "Giải thích nguyên nhân: mục tiêu huấn luyện next-token, khoảng trống hoặc nhiễu trong dữ liệu huấn luyện, decoding settings, grounding thiếu hoặc yếu.",
+    "Trình bày mitigation và measurement: retrieval grounding, trích dẫn nguồn, constrained output, abstaining khi không chắc, và faithfulness metrics hoặc human review."
+   ],
+   "ff8b44a0e6": [
+    "Xem prompt engineering như một vòng lặp lặp lại, dựa trên kiểm tra, không phải mẹo diễn đạt một lần.",
+    "Bắt đầu với task spec rõ ràng: role, inputs, constraints, output format (thường là JSON schema) và một vài ví dụ đại diện.",
+    "Xây dựng tập eval nhỏ trước khi tinh chỉnh; thay đổi từng thứ một (instructions, examples, decomposition, chain of thought, tool use) và đo lường.",
+    "Biết khi nào dừng prompting: chuyển sang retrieval, fine-tuning hoặc code khi khoảng cách là về kiến thức hoặc consistency, và version prompt như code."
+   ],
+   "1ed269bd91": [
+    "Làm rõ compaction nghĩa là gì: giữ conversation dưới giới hạn context trong khi bảo tồn những gì quan trọng (mục tiêu, quyết định, facts, open tasks).",
+    "Đề xuất policy: giữ system prompt và N lượt cuối verbatim; tóm tắt các lượt cũ vào running summary; pin key entities và tool results.",
+    "Triển khai với token counting, trigger threshold (ví dụ 80% của window), và idempotent summarise step; lưu originals để không mất gì.",
+    "Kiểm tra: unit tests cho boundary, cộng với eval hỏi về các lượt đầu trước và sau compaction."
+   ],
+   "8b7af4ba64": [
+    "Định nghĩa một dòng: RAG retrieves tài liệu bên ngoài liên quan tại query time và đưa chúng cho LLM làm context, để câu trả lời được grounded và cập nhật.",
+    "Indexing: load documents, chunk chúng, embed chunks, lưu vector (thường kết hợp keyword search).",
+    "Query time: embed query, retrieve top-k, tùy chọn re-rank, xây dựng prompt với citations, generate.",
+    "Kết thúc với trade-offs: chunk size, recall so với precision, latency, và cách bạn evaluate retrieval và answers riêng biệt."
+   ],
+   "04bc269692": [
+    "Định nghĩa context window: số token tối đa mà mô hình attend trong một lần gọi (prompt cộng output).",
+    "Lợi ích của window lớn hơn: nhiều tài liệu hơn, conversation dài hơn, ít retrieval hops hơn.",
+    "Chi phí: attention compute và KV-cache memory tăng theo độ dài, latency và giá cao hơn, và mô hình có thể bỏ sót facts ở giữa context dài.",
+    "Câu trả lời thực tế: chọn window theo use case và kết hợp với retrieval, summarisation cùng testing trên long-context evals."
+   ],
+   "3ae4b97d9d": [
+    "Hỏi latency nào quan trọng: time to first token hay tổng generation time, và ở batch size nào.",
+    "Các đòn bẩy ở mức model: quantisation, distillation hoặc mô hình nhỏ hơn, speculative decoding.",
+    "Các đòn bẩy serving: KV caching, continuous batching, optimised attention kernels, tensor parallelism, prompt caching cho shared prefixes.",
+    "Các đòn bẩy application: prompt và output ngắn hơn, streaming, caching câu trả lời thường gặp; đo lường từng thay đổi so với chất lượng."
+   ],
+   "273854d79f": [
+    "Làm rõ tại sao cần nhiều agent; một agent đơn lẻ với tools thường đơn giản hơn.",
+    "Chọn coordination pattern: orchestrator–worker, pipeline, hoặc debate/critic, và định nghĩa vai trò, tools và output contract của từng agent.",
+    "Xử lý shared state và giao tiếp: structured messages, shared task store, giới hạn lượt và budget để tránh loop.",
+    "Bao quát evaluation và safety: end-to-end task success, tracing từng bước của agent, human checkpoints cho hành động rủi ro."
+   ],
+   "8446611ca7": [
+    "Định nghĩa output Deep Research tốt là gì: chính xác, có nguồn tốt, đầy đủ cho câu hỏi, dễ đọc, được giao trong thời gian chấp nhận được.",
+    "Xây dựng task set từ real user queries qua nhiều lĩnh vực và mức độ khó, với reference answers hoặc rubrics do chuyên gia viết.",
+    "Chấm điểm theo nhiều trục: factual accuracy và citation validity (nguồn có hỗ trợ claim không), coverage, và synthesis quality, sử dụng expert graders cộng với calibrated LLM judge.",
+    "Thêm online signals (saves, follow-ups, report edits) và guardrail metrics (cost, latency, unsafe content), và theo dõi regression theo từng release."
+   ],
+   "e2a1d01219": [
+    "Làm rõ cách sử dụng: ai dùng score (recruiters, candidates) và quyết định nào chúng thúc đẩy.",
+    "Xác định criteria và ground truth: job-relevant rubrics, resume có nhãn từ recruiter có kinh nghiệm, sự đồng thuận giữa labellers.",
+    "Đánh giá mô hình về accuracy so với nhãn và về fairness: so sánh kết quả qua các nhóm, kiểm tra với counterfactual resumes chỉ thay đổi protected attributes.",
+    "Triển khai với guardrails: human review quyết định, explanations, monitoring drift, và tuân thủ quy định tuyển dụng."
+   ],
+   "41aed8da13": [
+    "Định nghĩa efficiency theo những gì doanh nghiệp quan tâm: cost per resolved task, latency, và engineering effort, không chỉ accuracy.",
+    "Đo lường quality và cost cùng nhau: answer accuracy hoặc task success song song với tokens, GPU hoặc API spend per request, và p95 latency.",
+    "Với RAG, thêm retrieval metrics (recall@k, context precision) để xem chi phí có đi vào context hữu ích không.",
+    "So sánh với baseline (quy trình con người hoặc hệ thống trước) và mô tả những gì bạn thay đổi dựa trên số liệu."
+   ],
+   "b0afd22d70": [
+    "Bắt đầu từ mục tiêu mô hình: capabilities và ngôn ngữ mà dữ liệu phải dạy, và rủi ro cần tránh.",
+    "Mô tả pipeline: sourcing (licensed, public, synthetic), deduplication, quality filtering, toxicity và PII removal, decontamination với eval sets.",
+    "Giải thích mix: domain weighting, ablations trên mô hình nhỏ để quyết định tỷ lệ, ghi chép provenance và licences.",
+    "Với vai trò PM, nêu metrics và trade-offs: downstream eval gains, cost per token của curation, legal risk, và tốc độ iteration."
+   ],
+   "5667c19b66": [
+    "Chọn hai hoặc ba ví dụ cụ thể có before và after rõ ràng, không phải danh sách tool.",
+    "Với mỗi ví dụ, dùng cấu trúc STAR ngắn: vấn đề, cách bạn dùng AI (tools, prompts, workflow), và kết quả đo lường được.",
+    "Thể hiện judgement: nơi AI không hiệu quả, cách bạn kiểm tra output, và giới hạn privacy hoặc quality bạn tôn trọng.",
+    "Kết thúc bằng những gì bạn sẽ triển khai cho đội ngũ và cách đo lường adoption."
+   ],
+   "650feb5e55": [
+    "Định nghĩa agentic AI: hệ thống lập kế hoạch và thực hiện hành động với tools, không chỉ generate text.",
+    "Nêu các rủi ro cụ thể: hành động sai hoặc không thể đảo ngược, prompt injection từ nội dung không tin cậy, over-reliance bởi người dùng, trách nhiệm không rõ ràng, bias trong quyết định hệ trọng.",
+    "Đề xuất mitigations: least-privilege tools, human approval cho bước quan trọng, sandboxing, audit logs, red-teaming, và staged rollout.",
+    "Liên hệ với lĩnh vực (healthcare, finance, hiring) và đề cập regulation cùng cách bạn đo lường residual risk."
+   ],
+   "dc3db67b58": [
+    "Xem như bài tập xây dựng có phạm vi: xác nhận người dùng, công việc cần làm, và khung thời gian trước khi coding.",
+    "Chọn architecture đơn giản nhất có hiệu quả: một model call với prompt rõ ràng và structured output, sau đó thêm retrieval hoặc tools chỉ khi cần.",
+    "Kể trade-offs trong lúc xây dựng: lựa chọn mô hình, latency, cost, error handling, và những gì bạn cố ý bỏ qua.",
+    "Cho thấy cách bạn sẽ test: vài case tự tạo, tập eval, và demo xử lý lỗi."
+   ],
+   "f1e951f1d6": [
+    "Làm rõ người dùng, loại file và quy mô, quyền truy cập, và nhu cầu freshness.",
+    "Ingestion: parse file (bao gồm PDF và bảng), chunk với metadata, embed, index; tôn trọng access control tại index và query time.",
+    "Retrieval: hybrid keyword plus vector search, re-ranking, sau đó generate câu trả lời với liên kết ngược đến file chính xác.",
+    "Đo lường: retrieval recall, answer accuracy với citations, latency, và user success (họ có mở đúng file không)."
+   ],
+   "1efa44f3dd": [
+    "Trả lời với một hoặc hai dự án cụ thể, không phải câu trả lời chung chung.",
+    "Nêu vai trò của bạn, vấn đề người dùng, và phần AI thực sự làm gì (model, data, prompts, evaluation).",
+    "Chia sẻ kết quả và bài học: metric đã thay đổi, và hạn chế bạn phát hiện và xử lý.",
+    "Nếu kinh nghiệm hạn chế, cho thấy side project hoặc cách bạn đã học, và liên hệ với vai trò này."
+   ],
+   "5bb01594bf": [
+    "Làm rõ semantics: nested transactions, get trả về gì bên trong transaction, lỗi trên commit hoặc rollback khi không có transaction mở.",
+    "Thiết kế: một base dict cộng stack các transaction layer; set ghi vào layer trên cùng; get kiểm tra từ trên xuống dưới; delete dùng tombstone marker.",
+    "Commit merge layer trên vào layer dưới (hoặc vào base); abort pop layer trên cùng.",
+    "Thảo luận độ phức tạp và test: O(depth) reads, memory per layer, và edge cases như nested commits và deleted keys."
+   ],
+   "53c6571956": [
+    "Giải thích autoregressive decoding: mỗi token mới attend vào tất cả keys và values của token trước.",
+    "Không có cache, những key và value đó được recompute mỗi bước; KV cache lưu chúng để mỗi bước chỉ compute token mới.",
+    "Điều này biến chi phí mỗi bước từ re-processing toàn prefix thành processing một token, giảm latency mạnh mẽ.",
+    "Đề cập chi phí: memory tăng theo batch size, sequence length và layers, dẫn đến nhu cầu paged KV, quantised KV và multi-query hoặc grouped-query attention."
+   ],
+   "c5b8eea02e": [
+    "First-stage retrieval (vector hoặc BM25) được tối ưu cho recall và tốc độ, nên top-k thường chứa near-misses.",
+    "Re-ranker (thường là cross-encoder) chấm điểm từng query–passage pair cùng lúc và chính xác hơn nhưng chậm hơn, nên chỉ chạy trên candidates.",
+    "Thứ tự tốt hơn nghĩa là các chunk liên quan nhất nằm trong context window hạn chế, cải thiện câu trả lời và giảm hallucination.",
+    "Đề cập trade-offs và measurement: latency thêm, chọn k, và metrics như nDCG hoặc answer accuracy có và không có re-ranking."
+   ],
+   "c1cef4dcd5": [
+    "Định nghĩa cả hai: bias là lỗi từ giả định quá đơn giản; variance là độ nhạy với mẫu huấn luyện cụ thể.",
+    "Liên hệ với under- và overfitting, và cách expected test error phân tích thành bias bình phương, variance và noise.",
+    "Đưa ra các đòn bẩy: model complexity, regularisation, thêm dữ liệu, ensembling (bagging giảm variance, boosting giảm bias).",
+    "Cho thấy cách chẩn đoán thực tế qua training so với validation curves."
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "Thiết kế hệ thống batching inference cho LLM",
+   "7e0f46d0f5": "Thiết kế ChatGPT",
+   "13a1cecdc9": "Bạn sử dụng phương pháp hoặc metrics nào để đánh giá hiệu suất LLM của mình?",
+   "b424f15c98": "Định nghĩa hallucinations trong LLM.",
+   "ff8b44a0e6": "Cách tiếp cận của bạn với prompt engineering là gì?",
+   "1ed269bd91": "Triển khai logic compaction cho chatbot.",
+   "8b7af4ba64": "Giải thích cách RAG hoạt động.",
+   "04bc269692": "Tác động của việc điều chỉnh kích thước context window của LLM là gì?",
+   "3ae4b97d9d": "Bạn sẽ giảm thời gian inference trong LLM như thế nào?",
+   "273854d79f": "Bạn xử lý sự hợp tác trong hệ thống multi-agent như thế nào?",
+   "8446611ca7": "Bạn sẽ xây dựng evals cho Deep Research như thế nào?",
+   "e2a1d01219": "Bạn sẽ thiết kế hệ thống đánh giá AI cho resume như thế nào?",
+   "41aed8da13": "Bạn đo lường hiệu quả của dự án LLM hoặc RAG mà bạn tham gia như thế nào?",
+   "b0afd22d70": "Bạn sẽ tiếp cận data curation cho pipeline huấn luyện LLM như thế nào?",
+   "5667c19b66": "Bạn đã áp dụng AI vào workflow của mình như thế nào? Hãy kể qua các ví dụ.",
+   "650feb5e55": "Các rủi ro đạo đức khi triển khai hệ thống agentic AI trong môi trường hệ trọng là gì?",
+   "dc3db67b58": "Xây dựng một công cụ với AI",
+   "f1e951f1d6": "Thiết kế hệ thống RAG cho tìm kiếm file.",
+   "1efa44f3dd": "Bạn đã từng làm việc với sản phẩm AI hoặc generative AI chưa?",
+   "5bb01594bf": "Thiết kế và triển khai một key-value store trong bộ nhớ hỗ trợ set, transactional begin, commit và abort.",
+   "53c6571956": "Giải thích cách KV Cache tăng tốc inference cho LLM.",
+   "c5b8eea02e": "Tại sao re-ranking quan trọng trong pipeline RAG sau khi retrieval tài liệu ban đầu?",
+   "c1cef4dcd5": "Trade-off bias-variance là gì?"
+  }
+ },
+ "fr": {
+  "ui": {
+   "site": "Banque d'entretiens en IA",
+   "tagline": "Questions d'entretien pour les postes de PM IA et d'ingénieur IA rapportées publiquement, chacune liée à sa source, avec des approches de réponse rédigées par nos soins.",
+   "search": "Rechercher des questions",
+   "searchPh": "Rechercher, par ex. RAG, evals, KV cache",
+   "all": "Tout",
+   "company": "Entreprise",
+   "role": "Rôle",
+   "type": "Type de question",
+   "difficulty": "Difficulté",
+   "clear": "Réinitialiser les filtres",
+   "results": "{n} questions",
+   "noResults": "Aucune question ne correspond à ces filtres.",
+   "loadMore": "Afficher plus",
+   "practice": "S'entraîner",
+   "practiceIntro": "Une question aléatoire à la fois parmi vos filtres actuels. Réfléchissez-y, puis révélez l'approche.",
+   "reveal": "Afficher l'approche",
+   "next": "Question suivante",
+   "startPractice": "Commencer l'entraînement",
+   "companies": "Entreprises",
+   "companiesIntro": "Questions regroupées par l'entreprise indiquée par la source comme les ayant posées.",
+   "unattributed": "Non attribuées",
+   "questionsAt": "Questions rapportées chez {c}",
+   "approach": "Approche de réponse",
+   "approachOurs": "Rédigé par Incidental AI. Il s'agit d'une façon de structurer votre réponse, et non d'une réponse officielle ou modèle.",
+   "framework": "Cadre général pour ce type de question",
+   "frameworkNote": "Nous n'avons pas encore rédigé d'approche spécifique pour cette question, voici donc notre cadre pour ce type de question.",
+   "source": "Source",
+   "sourceDate": "Date de la source",
+   "lastAsked": "Dernière fois rapportée",
+   "license": "Licence",
+   "viewSource": "Ouvrir l'original",
+   "fullPage": "Ouvrir la page complète",
+   "close": "Fermer",
+   "copyLink": "Copier le lien",
+   "copied": "Copié",
+   "originalWording": "Formulation originale",
+   "estDiff": "Estimée par nous",
+   "srcDiff": "Issue de la source",
+   "alsoIn": "Également listée dans",
+   "updated": "Données mises à jour",
+   "checked": "Dernière vérification",
+   "sources": "Sources",
+   "sourcesIntro": "Chaque question provient d'une source publique ci-dessous. Nous copions uniquement le texte court de la question et renvoyons vers la source ; les réponses ne sont jamais copiées.",
+   "count": "Questions",
+   "status": "Statut",
+   "ok": "OK",
+   "stale": "Échec de récupération, affichage des données précédentes",
+   "about": "À propos",
+   "aboutText": "Construit par Incidental AI. Les données sont synchronisées quotidiennement depuis l'amont par un travail planifié. En cas d'échec de récupération, les données précédentes restent en ligne et sont signalées ici.",
+   "home": "Questions",
+   "lang": "Langue",
+   "theme": "Thème",
+   "light": "Clair",
+   "dark": "Sombre",
+   "skip": "Aller au contenu",
+   "back": "Retour à toutes les questions",
+   "diff_easy": "Facile",
+   "diff_medium": "Moyen",
+   "diff_hard": "Difficile",
+   "role_ai-pm": "Responsable produit IA",
+   "role_ai-engineer": "Ingénieur IA",
+   "role_ml-engineer": "Ingénieur ML",
+   "role_data-science": "Data scientist",
+   "type_product_sense": "Sens du produit",
+   "type_llm_sysdesign": "Conception de système LLM",
+   "type_ml_fundamentals": "Fondamentaux du ML",
+   "type_coding": "Codage",
+   "type_behavioral": "Comportemental",
+   "type_case_metrics": "Cas et métriques",
+   "type_prompt_eval": "Prompts et évaluations",
+   "hasApproach": "Avec approche spécifique",
+   "withApproachOnly": "Uniquement les questions avec une approche spécifique",
+   "hiddenZh": "{n} questions rédigées uniquement en chinois sont affichées sur les pages chinoises.",
+   "notFound": "Page introuvable",
+   "notFoundText": "Cette page n'existe pas. Retournez à la banque de questions."
+  },
+  "fw": {
+   "product_sense": [
+    "Clarifier l'objectif, l'utilisateur et le contexte avant de proposer quoi que ce soit.",
+    "Segmenter les utilisateurs et choisir un segment présentant un problème clair et douloureux.",
+    "Brainstormer quelques solutions, puis les prioriser selon l'impact, l'effort et le risque, en indiquant où l'IA apporte une réelle valeur.",
+    "Définir les métriques de succès et les garde-fous, et indiquer ce que vous testeriez en premier."
+   ],
+   "llm_sysdesign": [
+    "Préciser les exigences : utilisateurs, échelle, latence, coût et objectifs de qualité.",
+    "Dessiner le parcours principal de bout en bout : clients, API, orchestration, récupération ou outils, servage du modèle, stockage.",
+    "Approfondir la partie la plus difficile (souvent le contexte, le batching ou la récupération) et énoncer les compromis.",
+    "Couvrir l'évaluation, la supervision, la sécurité et la gestion des échecs."
+   ],
+   "ml_fundamentals": [
+    "Donner une définition précise en une phrase.",
+    "Expliquer l'intuition, et les mathématiques uniquement dans la mesure nécessaire.",
+    "Comparer avec une alternative et indiquer quand choisir chacune.",
+    "Ajouter un piège pratique ou un exemple issu du travail réel."
+   ],
+   "coding": [
+    "Reformuler le problème et confirmer les entrées, sorties et cas limites.",
+    "Commencer par une solution simple et correcte, puis l'améliorer.",
+    "Discuter de la complexité en temps et en espace.",
+    "Tester avec des cas normaux, limites et d'échec."
+   ],
+   "behavioral": [
+    "Choisir une histoire spécifique et récente qui correspond à la question.",
+    "Utiliser STAR : situation, tâche, action, résultat.",
+    "Se concentrer sur vos propres décisions et donner un résultat mesurable.",
+    "Conclure par ce que vous avez appris ou feriez différemment."
+   ],
+   "case_metrics": [
+    "Clarifier le produit, l'objectif et le cadre temporel.",
+    "Choisir une métrique nord-étalon et les métriques d'entrée qui la pilotent.",
+    "Pour un changement de métrique, vérifier d'abord les problèmes de données, puis segmenter par utilisateur, plateforme et temps.",
+    "Énoncer une hypothèse, comment vous la testeriez, et les métriques de garde-fou."
+   ],
+   "prompt_eval": [
+    "Définir la tâche et à quoi ressemble une bonne sortie.",
+    "Construire un petit jeu d'évaluation étiqueté avant de modifier les prompts ou les modèles.",
+    "Choisir les métriques : vérifications automatiques, scores par grille humaine ou juge LLM calibré, et signaux en ligne.",
+    "Itérer un changement à la fois et conserver une suite de régression."
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "Clarifier d'abord l'objectif : débit versus latence par requête (temps jusqu'au premier token, tokens/s), taille du modèle, nombre de GPU, forme du trafic.",
+    "Expliquer pourquoi le batching statique naïf gaspille du GPU : les requêtes se terminent à des longueurs différentes. Proposer un batching continu (en vol) : un ordonnanceur ajoute et supprime des séquences à chaque étape de décodage.",
+    "Couvrir la mémoire : le KV cache croît avec la longueur de séquence ; utiliser des blocs KV paginés, un budget de tokens maximum par lot, et un contrôle d'admission/file d'attente avec priorités et délais.",
+    "Conclure par les compromis et métriques : latence p50/p99, utilisation du GPU, tokens par seconde et par GPU, équité, et ce que vous chargeriez en test en premier."
+   ],
+   "7e0f46d0f5": [
+    "Délimiter le périmètre : quelle partie de ChatGPT (interface de chat, stockage des conversations, servage du modèle, streaming) ? S'entendre sur les utilisateurs, le QPS et les objectifs de latence.",
+    "Esquisser le parcours : client → passerelle API (authentification, limites de débit) → service de conversation (historique, assemblage du contexte) → flotte d'inférence (batching, streaming des tokens via SSE/WebSocket).",
+    "Discuter de l'état : stockage des conversations, troncature ou résumé de la fenêtre de contexte, appels de fichiers/outils, filtres de sécurité avant et après le modèle.",
+    "Terminer par la mise à l'échelle et les modes de défaillance : planification de capacité GPU, file d'attente en charge, dégradation gracieuse vers des modèles plus petits, observabilité et coût par conversation."
+   ],
+   "13a1cecdc9": [
+    "Séparer l'évaluation hors ligne et en ligne, et relier les deux à la tâche (classification, extraction, chat ouvert, RAG).",
+    "Hors ligne : un jeu doré mis de côté avec des métriques de tâche (correspondance exacte, F1, pass@k), plus une notation par grille humaine ou juge LLM que vous calibrez par rapport aux humains.",
+    "En ligne : signaux utilisateur (pouces, modifications, nouvelles tentatives, achèvement de tâche), tests A/B, latence et coût par requête.",
+    "Mentionner les vérifications axées sur les échecs : taux d'hallucination, tests de sécurité et de refus, suites de régression exécutées à chaque changement de prompt ou de modèle."
+   ],
+   "b424f15c98": [
+    "Donner une définition claire : sortie fluide mais non étayée par l'entrée, le contexte récupéré ou les faits du monde réel.",
+    "Distinguer les types : intrinsèque (contredit la source) versus extrinsèque (ajoute des faits non étayés) ; erreurs factuelles versus citations fabriquées.",
+    "Expliquer les causes : objectif d'entraînement par token suivant, lacunes ou bruit dans les données d'entraînement, paramètres de décodage, ancrage manquant ou faible.",
+    "Montrer les mesures d'atténuation et de mesure : ancrage par récupération, citation des sources, sortie contrainte, abstention en cas d'incertitude, et métriques de fidélité ou revue humaine."
+   ],
+   "ff8b44a0e6": [
+    "Présenter l'ingénierie de prompt comme une boucle itérative et pilotée par les tests, et non comme des astuces de formulation ponctuelles.",
+    "Commencer par une spécification claire de la tâche : rôle, entrées, contraintes, format de sortie (souvent un schéma JSON) et quelques exemples représentatifs.",
+    "Construire un petit jeu d'évaluation avant d'ajuster ; changer une chose à la fois (instructions, exemples, décomposition, chaîne de pensée, utilisation d'outils) et mesurer.",
+    "Savoir quand arrêter le prompting : passer à la récupération, au fine-tuning ou au code lorsque l'écart concerne la connaissance ou la cohérence, et versionner les prompts comme du code."
+   ],
+   "1ed269bd91": [
+    "Clarifier ce que signifie la compaction : maintenir une conversation sous la limite de contexte tout en préservant l'essentiel (objectifs, décisions, faits, tâches ouvertes).",
+    "Proposer une politique : conserver le prompt système et les N derniers tours verbatim ; résumer les tours plus anciens dans un résumé courant ; épingler les entités clés et les résultats d'outils.",
+    "Implémenter avec un comptage de tokens, un seuil de déclenchement (par ex. 80 % de la fenêtre), et une étape de résumé idempotente ; stocker les originaux pour ne rien perdre.",
+    "Le tester : tests unitaires pour les limites, plus une évaluation qui pose des questions sur les premiers tours avant et après compaction."
+   ],
+   "8b7af4ba64": [
+    "Définition en une ligne : le RAG récupère des documents externes pertinents au moment de la requête et les fournit au LLM comme contexte, afin que les réponses soient ancrées et à jour.",
+    "Indexation : charger les documents, les découper, vectoriser les morceaux, stocker les vecteurs (souvent avec recherche par mots-clés également).",
+    "Au moment de la requête : vectoriser la requête, récupérer les top-k, éventuellement reranker, construire le prompt avec citations, générer.",
+    "Conclure par les compromis : taille des morceaux, rappel versus précision, latence, et comment évaluer séparément la récupération et les réponses."
+   ],
+   "04bc269692": [
+    "Définir la fenêtre de contexte : le nombre maximum de tokens auxquels le modèle prête attention en un seul appel (prompt plus sortie).",
+    "Avantages des fenêtres plus grandes : plus de documents, conversations plus longues, moins de sauts de récupération.",
+    "Coûts : le calcul d'attention et la mémoire du KV cache croissent avec la longueur, latence et prix plus élevés, et les modèles peuvent manquer des faits au milieu de contextes longs.",
+    "Réponse pratique : choisir la fenêtre selon le cas d'usage et combiner avec récupération, résumé et tests sur des évaluations de contexte long."
+   ],
+   "3ae4b97d9d": [
+    "Demander quelle latence importe : temps jusqu'au premier token ou temps total de génération, et à quelle taille de lot.",
+    "Leviers au niveau du modèle : quantification, distillation ou modèle plus petit, décodage spéculatif.",
+    "Leviers de servage : KV caching, batching continu, noyaux d'attention optimisés, parallélisme tensoriel, mise en cache des prompts pour les préfixes partagés.",
+    "Leviers applicatifs : prompts et sorties plus courts, streaming, mise en cache des réponses fréquentes ; mesurer chaque changement par rapport à la qualité."
+   ],
+   "273854d79f": [
+    "Clarifier pourquoi plusieurs agents sont nécessaires ; un seul agent avec outils est souvent plus simple.",
+    "Choisir un schéma de coordination : orchestrateur-travailleur, pipeline, ou débat/critique, et définir le rôle, les outils et le contrat de sortie de chaque agent.",
+    "Gérer l'état partagé et la communication : messages structurés, magasin de tâches partagé, limites sur les tours et le budget pour éviter les boucles.",
+    "Couvrir l'évaluation et la sécurité : succès de tâche de bout en bout, traçabilité des étapes de chaque agent, points de contrôle humains pour les actions risquées."
+   ],
+   "8446611ca7": [
+    "Définir ce qu'est une bonne sortie de Deep Research : correcte, bien sourcée, complète pour la question, lisible, délivrée dans un délai acceptable.",
+    "Construire un jeu de tâches à partir de vraies requêtes utilisateurs dans divers domaines et niveaux de difficulté, avec des réponses de référence ou grilles rédigées par des experts.",
+    "Noter selon plusieurs axes : exactitude factuelle et validité des citations (la source étaye-t-elle l'affirmation ?), couverture et qualité de synthèse, en utilisant des évaluateurs experts et un juge LLM calibré.",
+    "Ajouter des signaux en ligne (enregistrements, suivis, modifications de rapport) et des métriques de garde-fou (coût, latence, contenu dangereux), et suivre les régressions par version."
+   ],
+   "e2a1d01219": [
+    "Clarifier l'usage : qui utilise les scores (recruteurs, candidats) et quelle décision ils pilotent.",
+    "Définir les critères et la vérité terrain : grilles pertinentes pour l'emploi, CV étiquetés par des recruteurs expérimentés, accord entre étiqueteurs.",
+    "Évaluer le modèle sur la précision par rapport aux étiquettes et sur l'équité : comparer les résultats entre groupes, tester avec des CV contrefactuels ne modifiant que les attributs protégés.",
+    "Mettre en production avec des garde-fous : revue humaine des décisions, explications, suivi de la dérive, et conformité aux réglementations en matière d'embauche."
+   ],
+   "41aed8da13": [
+    "Définir l'efficacité en termes qui importent à l'entreprise : coût par tâche résolue, latence et effort d'ingénierie, et non seulement la précision.",
+    "Mesurer la qualité et le coût ensemble : précision des réponses ou succès de tâche en parallèle des tokens, du GPU ou des dépenses API par requête, et de la latence p95.",
+    "Pour le RAG, ajouter les métriques de récupération (recall@k, précision du contexte) pour voir si le coût va vers un contexte utile.",
+    "Comparer à une base (processus humain ou système précédent) et décrire ce que vous avez modifié en fonction des chiffres."
+   ],
+   "b0afd22d70": [
+    "Partir de l'objectif du modèle : quelles capacités et langues les données doivent enseigner, et quels risques éviter.",
+    "Décrire le pipeline : sourcing (licencié, public, synthétique), déduplication, filtrage de qualité, suppression de toxicité et de PII, décontamination par rapport aux jeux d'évaluation.",
+    "Expliquer le mélange : pondération par domaine, ablations sur petits modèles pour décider des ratios, documentation de la provenance et des licences.",
+    "En tant que PM, nommer les métriques et compromis : gains sur les évaluations en aval, coût par token de curation, risque juridique et vitesse d'itération."
+   ],
+   "5667c19b66": [
+    "Choisir deux ou trois exemples concrets avec un avant et un après clairs, et non une liste d'outils.",
+    "Pour chacun, utiliser une forme STAR courte : le problème, comment vous avez utilisé l'IA (outils, prompts, flux de travail), et le résultat mesurable.",
+    "Montrer du discernement : où l'IA n'a pas fonctionné, comment vous avez vérifié sa sortie, et les limites de confidentialité ou de qualité que vous avez respectées.",
+    "Terminer par ce que vous déploieriez auprès de votre équipe et comment vous mesureriez l'adoption."
+   ],
+   "650feb5e55": [
+    "Définir l'IA agentique : systèmes qui planifient et agissent avec des outils, et ne se contentent pas de générer du texte.",
+    "Nommer des risques concrets : actions erronées ou irréversibles, injection de prompt depuis du contenu non fiable, surconfiance des utilisateurs, responsabilité floue, biais dans les décisions à fort enjeu.",
+    "Proposer des mesures d'atténuation : outils à privilèges minimaux, approbation humaine pour les étapes importantes, sandboxing, journaux d'audit, red-teaming, et déploiement progressif.",
+    "Relier au domaine (santé, finance, embauche) et mentionner la réglementation et comment vous mesureriez le risque résiduel."
+   ],
+   "dc3db67b58": [
+    "Le traiter comme un exercice de construction délimité : confirmer l'utilisateur, le travail à accomplir et le délai avant de coder.",
+    "Choisir l'architecture la plus simple qui fonctionne : un appel de modèle avec un prompt clair et une sortie structurée, puis ajouter récupération ou outils seulement si nécessaire.",
+    "Narrer les compromis pendant la construction : choix du modèle, latence, coût, gestion des erreurs, et ce que vous laissez délibérément de côté.",
+    "Montrer comment vous le testeriez : quelques cas faits à la main, un jeu d'évaluation, et une démonstration de la gestion des échecs."
+   ],
+   "f1e951f1d6": [
+    "Clarifier les utilisateurs, types de fichiers et échelle, permissions, et besoins de fraîcheur.",
+    "Ingestion : analyser les fichiers (y compris PDF et tableaux), découper avec métadonnées, vectoriser, indexer ; respecter le contrôle d'accès à l'indexation et à la requête.",
+    "Récupération : recherche hybride par mots-clés et vectorielle, reranking, puis générer une réponse avec liens vers les fichiers exacts.",
+    "Mesurer : rappel de récupération, précision des réponses avec citations, latence, et succès utilisateur (ont-ils ouvert le bon fichier)."
+   ],
+   "1efa44f3dd": [
+    "Répondre avec un ou deux projets spécifiques, et non un oui général.",
+    "Indiquer votre rôle, le problème utilisateur, et ce que la partie IA a réellement fait (modèle, données, prompts, évaluation).",
+    "Partager un résultat et une leçon : une métrique qui a bougé, et une limitation que vous avez découverte et gérée.",
+    "Si votre expérience est limitée, montrer un projet personnel ou comment vous avez appris, et relier au poste."
+   ],
+   "5bb01594bf": [
+    "Clarifier la sémantique : transactions imbriquées, ce que get retourne à l'intérieur d'une transaction, erreur sur commit ou rollback sans transaction ouverte.",
+    "Conception : un dict de base plus une pile de couches de transaction ; set écrit dans la couche supérieure ; get vérifie les couches du haut vers le bas ; delete utilise un marqueur tombeau.",
+    "Commit fusionne la couche supérieure dans celle du dessous (ou dans la base) ; abort retire la couche supérieure.",
+    "Discuter de la complexité et des tests : lectures en O(profondeur), mémoire par couche, et cas limites tels que commits imbriqués et clés supprimées."
+   ],
+   "53c6571956": [
+    "Expliquer le décodage auto-régressif : chaque nouveau token prête attention aux clés et valeurs de tous les tokens précédents.",
+    "Sans cache, ces clés et valeurs sont recalculées à chaque étape ; le KV cache les stocke pour que chaque étape ne calcule que le nouveau token.",
+    "Cela transforme le coût par étape de retraitement de tout le préfixe en traitement d'un seul token, réduisant fortement la latence.",
+    "Mentionner le coût : la mémoire croît avec la taille du lot, la longueur de séquence et le nombre de couches, ce qui motive le KV paginé, le KV quantifié et l'attention multi-query ou grouped-query."
+   ],
+   "c5b8eea02e": [
+    "La récupération de première étape (vectorielle ou BM25) est optimisée pour le rappel et la vitesse, donc les top-k contiennent souvent des quasi-correspondances.",
+    "Un reranker (généralement un cross-encoder) note chaque paire requête-passage conjointement et est plus précis mais plus lent, il ne s'exécute donc que sur les candidats.",
+    "Un meilleur ordonnancement permet aux morceaux les plus pertinents de tenir dans la fenêtre de contexte limitée, améliorant les réponses et réduisant les hallucinations.",
+    "Mentionner les compromis et la mesure : latence ajoutée, choix de k, et métriques telles que nDCG ou précision des réponses avec et sans reranking."
+   ],
+   "c1cef4dcd5": [
+    "Définir les deux : le biais est l'erreur due à des hypothèses trop simples ; la variance est la sensibilité à l'échantillon d'entraînement particulier.",
+    "Relier au sous- et sur-apprentissage, et à la façon dont l'erreur de test attendue se décompose en biais au carré, variance et bruit.",
+    "Donner des leviers : complexité du modèle, régularisation, plus de données, ensembling (bagging réduit la variance, boosting réduit le biais).",
+    "Montrer comment le diagnostiquer en pratique avec les courbes d'entraînement versus validation."
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "Concevoir un système de batching pour l'inférence de LLM",
+   "7e0f46d0f5": "Concevoir ChatGPT",
+   "13a1cecdc9": "Quelles méthodes ou métriques utilisez-vous pour évaluer les performances de votre LLM ?",
+   "b424f15c98": "Définir les hallucinations dans les LLM.",
+   "ff8b44a0e6": "Quelle est votre approche de l'ingénierie de prompt ?",
+   "1ed269bd91": "Implémenter une logique de compaction pour chatbot.",
+   "8b7af4ba64": "Expliquer comment fonctionne le RAG.",
+   "04bc269692": "Quel est l'effet d'ajuster la taille de la fenêtre de contexte d'un LLM ?",
+   "3ae4b97d9d": "Comment réduiriez-vous les temps d'inférence des LLM ?",
+   "273854d79f": "Comment gérez-vous la collaboration dans un système multi-agents ?",
+   "8446611ca7": "Comment construiriez-vous des évaluations pour Deep Research ?",
+   "e2a1d01219": "Comment concevriez-vous un système d'évaluation IA pour les CV ?",
+   "41aed8da13": "Comment mesurez-vous l'efficacité d'un projet LLM ou RAG sur lequel vous avez travaillé ?",
+   "b0afd22d70": "Comment aborderiez-vous la curation de données pour un pipeline d'entraînement de LLM ?",
+   "5667c19b66": "Comment avez-vous adopté l'IA dans vos flux de travail ? Parcourez des exemples.",
+   "650feb5e55": "Quels sont les risques éthiques du déploiement de systèmes d'IA agentique dans des environnements à fort enjeu ?",
+   "dc3db67b58": "Construire un outil avec l'IA",
+   "f1e951f1d6": "Concevoir un système RAG pour la recherche de fichiers.",
+   "1efa44f3dd": "Avez-vous déjà travaillé avec des produits IA ou d'IA générative ?",
+   "5bb01594bf": "Concevoir et implémenter un magasin clé-valeur en mémoire qui prend en charge les opérations set, begin transaction, commit et abort.",
+   "53c6571956": "Expliquer comment le KV Cache accélère l'inférence des LLM.",
+   "c5b8eea02e": "Pourquoi le reranking est-il important dans le pipeline RAG après la récupération initiale des documents ?",
+   "c1cef4dcd5": "Qu'est-ce que le compromis biais-variance ?"
+  }
+ },
+ "es": {
+  "ui": {
+   "site": "Banco de Entrevistas de IA",
+   "tagline": "Preguntas de entrevistas para puestos de PM de IA e ingeniero de IA reportadas públicamente, cada una vinculada a su fuente, con enfoques de respuesta escritos por nosotros.",
+   "search": "Buscar preguntas",
+   "searchPh": "Buscar, p. ej. RAG, evals, KV cache",
+   "all": "Todo",
+   "company": "Empresa",
+   "role": "Rol",
+   "type": "Tipo de pregunta",
+   "difficulty": "Dificultad",
+   "clear": "Borrar filtros",
+   "results": "{n} preguntas",
+   "noResults": "Ninguna pregunta coincide con estos filtros.",
+   "loadMore": "Mostrar más",
+   "practice": "Practicar",
+   "practiceIntro": "Una pregunta aleatoria a la vez de tus filtros actuales. Piensa en ella, luego revela el enfoque.",
+   "reveal": "Mostrar enfoque",
+   "next": "Siguiente pregunta",
+   "startPractice": "Iniciar práctica",
+   "companies": "Empresas",
+   "companiesIntro": "Preguntas agrupadas por la empresa que la fuente indica que las preguntó.",
+   "unattributed": "Sin atribuir",
+   "questionsAt": "Preguntas reportadas en {c}",
+   "approach": "Enfoque de respuesta",
+   "approachOurs": "Escrito por Incidental AI. Es una forma de estructurar tu respuesta, no una respuesta oficial ni de un modelo.",
+   "framework": "Marco general para este tipo de pregunta",
+   "frameworkNote": "Aún no hemos escrito un enfoque específico para esta pregunta, por lo que aquí tienes nuestro marco para el tipo de pregunta.",
+   "source": "Fuente",
+   "sourceDate": "Fecha de la fuente",
+   "lastAsked": "Última vez reportada",
+   "license": "Licencia",
+   "viewSource": "Abrir el original",
+   "fullPage": "Abrir página completa",
+   "close": "Cerrar",
+   "copyLink": "Copiar enlace",
+   "copied": "Copiado",
+   "originalWording": "Redacción original",
+   "estDiff": "Estimada por nosotros",
+   "srcDiff": "De la fuente",
+   "alsoIn": "También listada en",
+   "updated": "Datos actualizados",
+   "checked": "Última verificación",
+   "sources": "Fuentes",
+   "sourcesIntro": "Cada pregunta proviene de una fuente pública que aparece a continuación. Solo copiamos el texto breve de la pregunta y enlazamos de vuelta; las respuestas nunca se copian.",
+   "count": "Preguntas",
+   "status": "Estado",
+   "ok": "OK",
+   "stale": "Error de obtención, mostrando datos anteriores",
+   "about": "Acerca de",
+   "aboutText": "Desarrollado por Incidental AI. Los datos se sincronizan diariamente desde la fuente mediante un trabajo programado. Si una obtención falla, los datos anteriores permanecen visibles y se marcan aquí.",
+   "home": "Preguntas",
+   "lang": "Idioma",
+   "theme": "Tema",
+   "light": "Claro",
+   "dark": "Oscuro",
+   "skip": "Saltar al contenido",
+   "back": "Volver a todas las preguntas",
+   "diff_easy": "Fácil",
+   "diff_medium": "Intermedio",
+   "diff_hard": "Difícil",
+   "role_ai-pm": "Product manager de IA",
+   "role_ai-engineer": "Ingeniero de IA",
+   "role_ml-engineer": "Ingeniero de ML",
+   "role_data-science": "Científico de datos",
+   "type_product_sense": "Sentido de producto",
+   "type_llm_sysdesign": "Diseño de sistemas LLM",
+   "type_ml_fundamentals": "Fundamentos de ML",
+   "type_coding": "Programación",
+   "type_behavioral": "Comportamental",
+   "type_case_metrics": "Casos y métricas",
+   "type_prompt_eval": "Prompts y evals",
+   "hasApproach": "Con enfoque específico",
+   "withApproachOnly": "Solo preguntas con enfoque específico",
+   "hiddenZh": "{n} preguntas escritas solo en chino se muestran en las páginas en chino.",
+   "notFound": "Página no encontrada",
+   "notFoundText": "Esta página no existe. Vuelve al banco de preguntas."
+  },
+  "fw": {
+   "product_sense": [
+    "Aclara el objetivo, el usuario y el contexto antes de proponer nada.",
+    "Segmenta a los usuarios y elige un segmento con un problema claro y doloroso.",
+    "Genera ideas de varias soluciones, luego prioriza por impacto, esfuerzo y riesgo, incluyendo dónde la IA realmente ayuda.",
+    "Define métricas de éxito y salvaguardas, y menciona qué probarías primero."
+   ],
+   "llm_sysdesign": [
+    "Define los requisitos: usuarios, escala, latencia, costo y objetivos de calidad.",
+    "Dibuja la ruta principal de extremo a extremo: clientes, API, orquestación, recuperación o herramientas, servicio de modelos, almacenamiento.",
+    "Profundiza en la parte más difícil (a menudo contexto, agrupación o recuperación) y menciona las compensaciones.",
+    "Cubre evaluación, monitoreo, seguridad y manejo de fallos."
+   ],
+   "ml_fundamentals": [
+    "Da una definición precisa en una frase.",
+    "Explica la intuición y la matemática solo lo necesario.",
+    "Compara con una alternativa y di cuándo elegirías cada una.",
+    "Agrega un obstáculo práctico o ejemplo de trabajo real."
+   ],
+   "coding": [
+    "Reformula el problema y confirma entradas, salidas y casos límite.",
+    "Comienza con una solución simple y correcta, luego mejórala.",
+    "Habla sobre la complejidad en tiempo y espacio.",
+    "Prueba con casos normales, límite y de fallo."
+   ],
+   "behavioral": [
+    "Elige una historia específica y reciente que se ajuste a la pregunta.",
+    "Usa STAR: situación, tarea, acción, resultado.",
+    "Enfócate en tus propias decisiones y da un resultado medible.",
+    "Cierra con lo que aprendiste o harías de forma diferente."
+   ],
+   "case_metrics": [
+    "Aclara el producto, el objetivo y el marco temporal.",
+    "Elige una métrica norte y las métricas de entrada que la impulsan.",
+    "Ante un cambio en una métrica, revisa primero problemas de datos, luego segmenta por usuario, plataforma y tiempo.",
+    "Expresa una hipótesis, cómo la probarías y las métricas de salvaguarda."
+   ],
+   "prompt_eval": [
+    "Define la tarea y qué aspecto debe tener una buena salida.",
+    "Construye un pequeño conjunto de evaluación etiquetado antes de cambiar prompts o modelos.",
+    "Elige métricas: comprobaciones automáticas, puntuaciones de rúbrica por humanos o un juez LLM calibrado, y señales en línea.",
+    "Itera un cambio a la vez y mantén un conjunto de regresión."
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "Aclara primero el objetivo: rendimiento versus latencia por solicitud (tiempo hasta el primer token, tokens/s), tamaño del modelo, cantidad de GPU, forma del tráfico.",
+    "Explica por qué la agrupación estática ingenua desperdicia GPU: las solicitudes terminan en longitudes diferentes. Propón agrupación continua (en vuelo): un planificador agrega y elimina secuencias en cada paso de decodificación.",
+    "Cubre la memoria: el KV cache crece con la longitud de la secuencia; usa bloques KV paginados, un presupuesto máximo de tokens por lote y control de admisión o cola con prioridades y tiempos de espera.",
+    "Cierra con compensaciones y métricas: latencia p50/p99, utilización de GPU, tokens por segundo por GPU, equidad y qué cargarías primero en pruebas."
+   ],
+   "7e0f46d0f5": [
+    "Define el alcance: ¿qué parte de ChatGPT (interfaz de chat, almacenamiento de conversaciones, servicio de modelos, streaming)? Acuerda usuarios, QPS y objetivos de latencia.",
+    "Esboza la ruta: cliente → puerta de enlace API (autenticación, límites de tasa) → servicio de conversaciones (historial, ensamblaje de contexto) → flota de inferencia (agrupación, envío de tokens por streaming mediante SSE/WebSocket).",
+    "Discute el estado: almacén de conversaciones, truncamiento o resumen de ventana de contexto, llamadas a archivos o herramientas, filtros de seguridad antes y después del modelo.",
+    "Termina con escalado y modos de fallo: planificación de capacidad de GPU, cola bajo carga, degradación elegante a modelos más pequeños, observabilidad y costo por conversación."
+   ],
+   "13a1cecdc9": [
+    "Separa la evaluación offline y online, y vincula ambas a la tarea (clasificación, extracción, chat abierto, RAG).",
+    "Offline: un conjunto dorado reservado con métricas de tarea (coincidencia exacta, F1, pass@k), más puntuación de rúbrica por humanos o un juez LLM que calibres contra humanos.",
+    "Online: señales de usuario (pulgares, ediciones, reintentos, finalización de tarea), pruebas A/B, latencia y costo por solicitud.",
+    "Menciona comprobaciones centradas en fallos: tasa de alucinación, pruebas de seguridad y rechazo, conjuntos de regresión ejecutados en cada cambio de prompt o modelo."
+   ],
+   "b424f15c98": [
+    "Da una definición clara: salida que es fluida pero no está respaldada por la entrada, el contexto recuperado o hechos del mundo real.",
+    "Distingue tipos: intrínseca (contradice la fuente) versus extrínseca (agrega hechos no respaldados); errores factuales versus citas fabricadas.",
+    "Explica causas: objetivo de entrenamiento de siguiente token, brechas o ruido en los datos de entrenamiento, ajustes de decodificación, anclaje ausente o débil.",
+    "Muestra mitigación y medición: anclaje mediante recuperación, citar fuentes, salida restringida, abstenerse cuando no se está seguro, y métricas de fidelidad o revisión humana."
+   ],
+   "ff8b44a0e6": [
+    "Enmarca la ingeniería de prompts como un bucle iterativo impulsado por pruebas, no como trucos de redacción únicos.",
+    "Comienza con una especificación clara de la tarea: rol, entradas, restricciones, formato de salida (a menudo esquema JSON) y algunos ejemplos representativos.",
+    "Construye un pequeño conjunto de evaluación antes de ajustar; cambia una cosa a la vez (instrucciones, ejemplos, descomposición, cadena de pensamiento, uso de herramientas) y mide.",
+    "Sabe cuándo dejar de hacer prompting: pasa a recuperación, ajuste fino o código cuando la brecha es de conocimiento o consistencia, y versiona los prompts como código."
+   ],
+   "1ed269bd91": [
+    "Aclara qué significa compactación: mantener una conversación por debajo del límite de contexto mientras se preserva lo importante (objetivos, decisiones, hechos, tareas abiertas).",
+    "Propón una política: mantener el prompt del sistema y las últimas N interacciones literalmente; resumir interacciones anteriores en un resumen en ejecución; fijar entidades clave y resultados de herramientas.",
+    "Implementa con conteo de tokens, un umbral de activación (p. ej. 80 % de la ventana) y un paso de resumen idempotente; almacena los originales para que nada se pierda.",
+    "Pruébalo: pruebas unitarias para límites, más una evaluación que haga preguntas sobre interacciones tempranas antes y después de la compactación."
+   ],
+   "8b7af4ba64": [
+    "Definición en una línea: RAG recupera documentos externos relevantes en el momento de la consulta y se los da al LLM como contexto, para que las respuestas estén fundamentadas y actualizadas.",
+    "Indexación: cargar documentos, dividirlos en fragmentos, incrustar fragmentos, almacenar vectores (a menudo también con búsqueda por palabras clave).",
+    "Momento de la consulta: incrustar la consulta, recuperar los top-k, opcionalmente reordenar, construir el prompt con citas, generar.",
+    "Cierra con compensaciones: tamaño de fragmento, recall versus precisión, latencia, y cómo evalúas la recuperación y las respuestas por separado."
+   ],
+   "04bc269692": [
+    "Define la ventana de contexto: los tokens máximos a los que el modelo atiende en una llamada (prompt más salida).",
+    "Beneficios de ventanas más grandes: más documentos, conversaciones más largas, menos saltos de recuperación.",
+    "Costos: el cómputo de atención y la memoria del KV-cache crecen con la longitud, mayor latencia y precio, y los modelos pueden pasar por alto hechos en el medio de contextos largos.",
+    "Respuesta práctica: elige la ventana según el caso de uso y combínala con recuperación, resumen y pruebas en evaluaciones de contexto largo."
+   ],
+   "3ae4b97d9d": [
+    "Pregunta qué latencia importa: tiempo hasta el primer token o tiempo total de generación, y con qué tamaño de lote.",
+    "Palancas a nivel de modelo: cuantización, destilación o un modelo más pequeño, decodificación especulativa.",
+    "Palancas de servicio: KV caching, agrupación continua, kernels de atención optimizados, paralelismo de tensores, caché de prompts para prefijos compartidos.",
+    "Palancas de aplicación: prompts y salidas más cortos, streaming, caché de respuestas frecuentes; mide cada cambio frente a la calidad."
+   ],
+   "273854d79f": [
+    "Aclara por qué se necesitan varios agentes; un solo agente con herramientas suele ser más simple.",
+    "Elige un patrón de coordinación: orquestador-trabajador, pipeline o debate/crítico, y define el rol, herramientas y contrato de salida de cada agente.",
+    "Maneja estado compartido y comunicación: mensajes estructurados, un almacén de tareas compartido, límites en turnos y presupuesto para evitar bucles.",
+    "Cubre evaluación y seguridad: éxito de tarea de extremo a extremo, trazabilidad de los pasos de cada agente, puntos de control humanos para acciones de riesgo."
+   ],
+   "8446611ca7": [
+    "Define qué es una buena salida de Deep Research: correcta, bien fundamentada, completa para la pregunta, legible y entregada en un tiempo aceptable.",
+    "Construye un conjunto de tareas a partir de consultas reales de usuarios en distintos dominios y niveles de dificultad, con respuestas de referencia o rúbricas escritas por expertos.",
+    "Evalúa en varios ejes: precisión factual y validez de citas (¿la fuente respalda la afirmación?), cobertura y calidad de síntesis, usando evaluadores expertos más un juez LLM calibrado.",
+    "Agrega señales en línea (guardados, seguimientos, ediciones de informe) y métricas de salvaguarda (costo, latencia, contenido inseguro), y rastrea regresiones por versión."
+   ],
+   "e2a1d01219": [
+    "Aclara el uso: quién usa las puntuaciones (reclutadores, candidatos) y qué decisión impulsan.",
+    "Define criterios y verdad de referencia: rúbricas relevantes para el puesto, currículos etiquetados por reclutadores experimentados, acuerdo entre etiquetadores.",
+    "Evalúa el modelo en precisión frente a las etiquetas y en equidad: compara resultados entre grupos, prueba con currículos contrafactuales que cambien solo atributos protegidos.",
+    "Lanza con salvaguardas: revisión humana de decisiones, explicaciones, monitoreo de deriva y cumplimiento de regulaciones de contratación."
+   ],
+   "41aed8da13": [
+    "Define eficiencia en términos que le importan al negocio: costo por tarea resuelta, latencia y esfuerzo de ingeniería, no solo precisión.",
+    "Mide calidad y costo juntos: precisión de respuesta o éxito de tarea junto con tokens, gasto en GPU o API por solicitud y latencia p95.",
+    "Para RAG, agrega métricas de recuperación (recall@k, precisión de contexto) para ver si el costo va a contexto útil.",
+    "Compara contra una línea base (proceso humano o sistema anterior) y describe qué cambiaste según los números."
+   ],
+   "b0afd22d70": [
+    "Parte del objetivo del modelo: qué capacidades e idiomas deben enseñar los datos y qué riesgos evitar.",
+    "Describe el pipeline: obtención (con licencia, pública, sintética), deduplicación, filtrado de calidad, eliminación de toxicidad y PII, descontaminación contra conjuntos de evaluación.",
+    "Explica la mezcla: ponderación por dominio, ablaciones en modelos pequeños para decidir proporciones, documentación de procedencia y licencias.",
+    "Como PM, nombra las métricas y compensaciones: ganancias en evaluaciones posteriores, costo por token de curación, riesgo legal y velocidad de iteración."
+   ],
+   "5667c19b66": [
+    "Elige dos o tres ejemplos concretos con un claro antes y después, no una lista de herramientas.",
+    "Para cada uno, usa una forma STAR breve: el problema, cómo usaste IA (herramientas, prompts, flujo de trabajo) y el resultado medible.",
+    "Muestra juicio: dónde la IA no funcionó, cómo verificaste su salida y límites de privacidad o calidad que respetaste.",
+    "Termina con lo que implementarías en tu equipo y cómo medirías la adopción."
+   ],
+   "650feb5e55": [
+    "Define IA agentica: sistemas que planifican y toman acciones con herramientas, no solo generan texto.",
+    "Nombra riesgos concretos: acciones erróneas o irreversibles, inyección de prompts desde contenido no confiable, dependencia excesiva de usuarios, responsabilidad poco clara, sesgo en decisiones de alto riesgo.",
+    "Propón mitigaciones: herramientas con privilegio mínimo, aprobación humana para pasos importantes, sandboxing, registros de auditoría, red teaming y despliegue gradual.",
+    "Vincúlalo al dominio (sanidad, finanzas, contratación) y menciona la regulación y cómo medirías el riesgo residual."
+   ],
+   "dc3db67b58": [
+    "Trátalo como un ejercicio de construcción acotado: confirma el usuario, el trabajo a realizar y el límite de tiempo antes de codificar.",
+    "Elige la arquitectura más simple que funcione: una llamada a modelo con un prompt claro y salida estructurada, luego agrega recuperación o herramientas solo si es necesario.",
+    "Narrationa las compensaciones mientras construyes: elección de modelo, latencia, costo, manejo de errores y qué estás dejando deliberadamente fuera.",
+    "Muestra cómo lo probarías: algunos casos hechos a mano, un conjunto de evaluación y una demostración de manejo de fallos."
+   ],
+   "f1e951f1d6": [
+    "Aclara usuarios, tipos de archivo y escala, permisos y necesidades de frescura.",
+    "Ingesta: analiza archivos (incluidos PDF y tablas), divide en fragmentos con metadatos, incrusta, indexa; respeta el control de acceso en el momento de indexación y consulta.",
+    "Recuperación: búsqueda híbrida por palabras clave más vectorial, reordenamiento, luego genera una respuesta con enlaces de vuelta a los archivos exactos.",
+    "Mide: recall de recuperación, precisión de respuesta con citas, latencia y éxito del usuario (¿abrió el archivo correcto?)."
+   ],
+   "1efa44f3dd": [
+    "Responde con uno o dos proyectos específicos, no un sí general.",
+    "Indica tu rol, el problema del usuario y qué hizo realmente la parte de IA (modelo, datos, prompts, evaluación).",
+    "Comparte un resultado y una lección: una métrica que se movió y una limitación que descubriste y manejaste.",
+    "Si tu experiencia es limitada, muestra un proyecto personal o cómo has aprendido y conéctalo a este rol."
+   ],
+   "5bb01594bf": [
+    "Aclara la semántica: transacciones anidadas, qué devuelve get dentro de una transacción, error en commit o rollback sin transacción abierta.",
+    "Diseño: un diccionario base más una pila de capas de transacción; set escribe en la capa superior; get revisa las capas de arriba abajo; deletes usan un marcador de tumba.",
+    "Commit fusiona la capa superior en la inferior (o en la base); abort saca la capa superior.",
+    "Discute complejidad y pruebas: lecturas O(profundidad), memoria por capa y casos límite como commits anidados y claves eliminadas."
+   ],
+   "53c6571956": [
+    "Explica la decodificación autorregresiva: cada nuevo token atiende a las claves y valores de todos los tokens anteriores.",
+    "Sin caché, esas claves y valores se recalculan en cada paso; el KV cache los almacena para que cada paso solo calcule el nuevo token.",
+    "Esto convierte el costo por paso de reprocesar todo el prefijo en procesar un solo token, reduciendo drásticamente la latencia.",
+    "Menciona el costo: la memoria crece con el tamaño del lote, la longitud de la secuencia y las capas, lo que motiva KV paginado, KV cuantizado y atención multi-query o grouped-query."
+   ],
+   "c5b8eea02e": [
+    "La recuperación de primera etapa (vectorial o BM25) se ajusta para recall y velocidad, por lo que los top-k suelen contener casi aciertos.",
+    "Un re-ranker (normalmente un cross-encoder) puntúa cada par consulta-pasaje de forma conjunta y es más preciso pero más lento, por lo que solo se ejecuta sobre los candidatos.",
+    "Un mejor ordenamiento significa que los fragmentos más relevantes caben en la ventana de contexto limitada, mejorando las respuestas y reduciendo la alucinación.",
+    "Menciona compensaciones y medición: latencia añadida, elección de k y métricas como nDCG o precisión de respuesta con y sin re-ranking."
+   ],
+   "c1cef4dcd5": [
+    "Define ambos: el sesgo es error por suposiciones demasiado simples; la varianza es sensibilidad a la muestra de entrenamiento concreta.",
+    "Vincúlalo a subajuste y sobreajuste, y a cómo el error esperado de prueba se descompone en sesgo al cuadrado, varianza y ruido.",
+    "Da palancas: complejidad del modelo, regularización, más datos, ensamblado (bagging reduce varianza, boosting reduce sesgo).",
+    "Muestra cómo diagnosticarlo en la práctica con curvas de entrenamiento versus validación."
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "Diseña un sistema de agrupación para inferencia de LLM",
+   "7e0f46d0f5": "Diseña ChatGPT",
+   "13a1cecdc9": "¿Qué métodos o métricas usas para evaluar el rendimiento de tu LLM?",
+   "b424f15c98": "Define las alucinaciones en los LLM.",
+   "ff8b44a0e6": "¿Cuál es tu enfoque para la ingeniería de prompts?",
+   "1ed269bd91": "Implementa lógica de compactación de chatbot.",
+   "8b7af4ba64": "Explica cómo funciona RAG.",
+   "04bc269692": "¿Cuál es el efecto de ajustar el tamaño de la ventana de contexto de un LLM?",
+   "3ae4b97d9d": "¿Cómo reducirías los tiempos de inferencia en LLM?",
+   "273854d79f": "¿Cómo manejas la colaboración en sistemas multiagente?",
+   "8446611ca7": "¿Cómo construirías evaluaciones para Deep Research?",
+   "e2a1d01219": "¿Cómo diseñarías un sistema de evaluación de IA para currículos?",
+   "41aed8da13": "¿Cómo mides si un proyecto de LLM o RAG en el que trabajaste es eficiente?",
+   "b0afd22d70": "¿Cómo abordarías la curación de datos para un pipeline de entrenamiento de LLM?",
+   "5667c19b66": "¿Cómo has adoptado la IA en tus flujos de trabajo? Recorre ejemplos.",
+   "650feb5e55": "¿Cuáles son los riesgos éticos de desplegar sistemas de IA agentica en entornos de alto riesgo?",
+   "dc3db67b58": "Construye una herramienta con IA",
+   "f1e951f1d6": "Diseña un sistema RAG para búsqueda de archivos.",
+   "1efa44f3dd": "¿Has trabajado antes con productos de IA o IA generativa?",
+   "5bb01594bf": "Diseña e implementa un almacén clave-valor en memoria que admita operaciones set, begin transaccional, commit y abort.",
+   "53c6571956": "Explica cómo el KV Cache acelera la inferencia de LLM.",
+   "c5b8eea02e": "¿Por qué es importante el re-ranking en el pipeline de RAG después de la recuperación inicial de documentos?",
+   "c1cef4dcd5": "¿Qué es la compensación sesgo-varianza?"
+  }
+ },
+ "de": {
+  "ui": {
+   "site": "AI Interview Bank",
+   "tagline": "Öffentlich gemeldete Interviewfragen für AI-Product-Manager und AI-Engineer, jeweils mit Quelle und von uns verfassten Antwortansätzen.",
+   "search": "Fragen suchen",
+   "searchPh": "Suchen, z. B. RAG, evals, KV cache",
+   "all": "Alle",
+   "company": "Unternehmen",
+   "role": "Rolle",
+   "type": "Fragentyp",
+   "difficulty": "Schwierigkeitsgrad",
+   "clear": "Filter zurücksetzen",
+   "results": "{n} Fragen",
+   "noResults": "Keine Fragen entsprechen diesen Filtern.",
+   "loadMore": "Mehr anzeigen",
+   "practice": "Üben",
+   "practiceIntro": "Jeweils eine zufällige Frage aus Ihren aktuellen Filtern. Denken Sie in Ruhe darüber nach, dann lassen Sie sich den Lösungsansatz anzeigen.",
+   "reveal": "Lösungsansatz anzeigen",
+   "next": "Nächste Frage",
+   "startPractice": "Übung starten",
+   "companies": "Unternehmen",
+   "companiesIntro": "Fragen gruppiert nach dem Unternehmen, bei dem sie laut Quelle gestellt wurden.",
+   "unattributed": "Nicht zugeordnet",
+   "questionsAt": "Fragen, die bei {c} gemeldet wurden",
+   "approach": "Lösungsansatz",
+   "approachOurs": "Verfasst von Incidental AI. Es handelt sich um eine Strukturierungshilfe für Ihre Antwort, nicht um eine offizielle oder modellbasierte Musterlösung.",
+   "framework": "Allgemeines Framework für diesen Fragentyp",
+   "frameworkNote": "Für diese Frage haben wir noch keinen spezifischen Lösungsansatz verfasst. Hier ist unser Framework für den entsprechenden Fragentyp.",
+   "source": "Quelle",
+   "sourceDate": "Datum der Quelle",
+   "lastAsked": "Zuletzt gemeldet gestellt",
+   "license": "Lizenz",
+   "viewSource": "Original öffnen",
+   "fullPage": "Vollständige Seite öffnen",
+   "close": "Schließen",
+   "copyLink": "Link kopieren",
+   "copied": "Kopiert",
+   "originalWording": "Originalwortlaut",
+   "estDiff": "Von uns geschätzt",
+   "srcDiff": "Laut Quelle",
+   "alsoIn": "Auch gelistet unter",
+   "updated": "Daten aktualisiert",
+   "checked": "Zuletzt geprüft",
+   "sources": "Quellen",
+   "sourcesIntro": "Jede Frage stammt aus einer der unten aufgeführten öffentlichen Quellen. Wir kopieren nur den kurzen Fragentext und verlinken zurück; Antworten werden niemals kopiert.",
+   "count": "Fragen",
+   "status": "Status",
+   "ok": "OK",
+   "stale": "Abruf fehlgeschlagen, vorherige Daten werden angezeigt",
+   "about": "Über uns",
+   "aboutText": "Erstellt von Incidental AI. Die Daten werden täglich per geplantem Job aus den Quellen synchronisiert. Bei einem fehlgeschlagenen Abruf bleiben die vorherigen Daten erhalten und werden hier entsprechend gekennzeichnet.",
+   "home": "Fragen",
+   "lang": "Sprache",
+   "theme": "Design",
+   "light": "Hell",
+   "dark": "Dunkel",
+   "skip": "Zum Inhalt springen",
+   "back": "Zurück zur Fragenübersicht",
+   "diff_easy": "Leicht",
+   "diff_medium": "Mittel",
+   "diff_hard": "Schwer",
+   "role_ai-pm": "AI Product Manager",
+   "role_ai-engineer": "AI Engineer",
+   "role_ml-engineer": "ML Engineer",
+   "role_data-science": "Data Scientist",
+   "type_product_sense": "Product Sense",
+   "type_llm_sysdesign": "LLM System Design",
+   "type_ml_fundamentals": "ML Fundamentals",
+   "type_coding": "Coding",
+   "type_behavioral": "Verhaltensfragen",
+   "type_case_metrics": "Fälle und Metriken",
+   "type_prompt_eval": "Prompts und Evals",
+   "hasApproach": "Mit spezifischem Lösungsansatz",
+   "withApproachOnly": "Nur Fragen mit spezifischem Lösungsansatz",
+   "hiddenZh": "{n} nur auf Chinesisch verfasste Fragen werden auf den chinesischen Seiten angezeigt.",
+   "notFound": "Seite nicht gefunden",
+   "notFoundText": "Diese Seite existiert nicht. Zurück zur Interview-Bank."
+  },
+  "fw": {
+   "product_sense": [
+    "Klärung des Ziels, der Nutzer und des Kontexts, bevor Sie Vorschläge machen.",
+    "Nutzer segmentieren und ein Segment mit einem klaren, schmerzhaften Problem auswählen.",
+    "Einige Lösungen brainstormen, dann nach Impact, Aufwand und Risiko priorisieren – inklusive der Frage, wo KI tatsächlich einen Mehrwert schafft.",
+    "Erfolgsmetriken und Guardrails definieren und angeben, was Sie zuerst testen würden."
+   ],
+   "llm_sysdesign": [
+    "Anforderungen festlegen: Nutzer, Skalierung, Latenz, Kosten- und Qualitätsziele.",
+    "Den Hauptpfad von Ende zu Ende skizzieren: Clients, API, Orchestrierung, Retrieval oder Tools, Model Serving, Speicher.",
+    "Auf den schwierigsten Teil eingehen (häufig Kontext, Batching oder Retrieval) und Trade-offs benennen.",
+    "Evaluation, Monitoring, Sicherheit und Fehlerbehandlung abdecken."
+   ],
+   "ml_fundamentals": [
+    "Eine präzise Ein-Satz-Definition geben.",
+    "Die Intuition erklären und Mathematik nur so weit wie nötig.",
+    "Mit einer Alternative vergleichen und angeben, wann Sie welche wählen würden.",
+    "Eine praktische Fallgrube oder ein Beispiel aus der realen Arbeit hinzufügen."
+   ],
+   "coding": [
+    "Das Problem zusammenfassen und Inputs, Outputs sowie Edge Cases bestätigen.",
+    "Mit einer einfachen, korrekten Lösung beginnen und diese dann verbessern.",
+    "Über Zeit- und Speicherkomplexität sprechen.",
+    "Mit normalen, Edge- und Fehlerfällen testen."
+   ],
+   "behavioral": [
+    "Eine konkrete, aktuelle Geschichte wählen, die zur Frage passt.",
+    "STAR verwenden: Situation, Task, Action, Result.",
+    "Den Fokus auf die eigenen Entscheidungen legen und ein messbares Ergebnis nennen.",
+    "Mit der Erkenntnis oder dem, was Sie anders machen würden, abschließen."
+   ],
+   "case_metrics": [
+    "Das Produkt, das Ziel und den Zeitrahmen klären.",
+    "Eine North-Star-Metrik und die treibenden Input-Metriken auswählen.",
+    "Bei einer Veränderung einer Metrik zuerst Datenprobleme prüfen, dann nach Nutzer, Plattform und Zeit segmentieren.",
+    "Eine Hypothese nennen, wie Sie diese testen würden, sowie die Guardrail-Metriken."
+   ],
+   "prompt_eval": [
+    "Die Aufgabe und das gewünschte Output-Profil definieren.",
+    "Vor Änderungen an Prompts oder Modellen ein kleines gelabeltes Eval-Set erstellen.",
+    "Metriken auswählen: automatische Prüfungen, Rubric-Scores durch Menschen oder einen kalibrierten LLM-Judge sowie Online-Signale.",
+    "Jeweils nur eine Änderung iterieren und eine Regressions-Suite pflegen."
+   ]
+  },
+  "cu": {
+   "c85bc2d695": [
+    "Zuerst das Ziel klären: Throughput vs. Latenz pro Anfrage (Time to First Token, Tokens/s), Modellgröße, GPU-Anzahl, Traffic-Profil.",
+    "Erklären, warum naives statisches Batching GPU-Ressourcen verschwendet: Anfragen enden bei unterschiedlichen Längen. Kontinuierliches (In-Flight) Batching vorschlagen: Ein Scheduler fügt und entfernt Sequenzen bei jedem Decoding-Schritt hinzu bzw. entfernt sie.",
+    "Auf den Speicher eingehen: Der KV Cache wächst mit der Sequenzlänge; paged KV-Blöcke, ein Max-Tokens-Budget pro Batch sowie Admission Control und Queueing mit Prioritäten und Timeouts verwenden.",
+    "Mit Trade-offs und Metriken abschließen: p50/p99-Latenz, GPU-Auslastung, Tokens pro Sekunde pro GPU, Fairness und was Sie zuerst load-testen würden."
+   ],
+   "7e0f46d0f5": [
+    "Den Umfang abstecken: Welcher Teil von ChatGPT (Chat-UI, Gesprächsspeicher, Model Serving, Streaming)? Sich auf Nutzer, QPS und Latenzziele einigen.",
+    "Den Pfad skizzieren: Client → API-Gateway (Auth, Rate Limits) → Conversation Service (Historie, Context Assembly) → Inference Fleet (Batching, Streaming von Tokens via SSE/WebSocket).",
+    "Zum Zustand diskutieren: Conversation Store, Context-Window-Truncation oder Zusammenfassung, Datei-/Tool-Calls, Safety-Filter vor und nach dem Modell.",
+    "Mit Skalierung und Fehlermodi abschließen: GPU-Kapazitätsplanung, Queueing unter Last, graceful Degradation auf kleinere Modelle, Observability und Kosten pro Gespräch."
+   ],
+   "13a1cecdc9": [
+    "Offline- und Online-Evaluation trennen und beide mit der Aufgabe verknüpfen (Klassifikation, Extraktion, offenes Chat, RAG).",
+    "Offline: ein held-out Golden Set mit aufgabenbezogenen Metriken (Exact Match, F1, pass@k) sowie Rubric-Scoring durch Menschen oder einen LLM-Judge, den Sie gegen menschliche Bewertungen kalibrieren.",
+    "Online: Nutzersignale (Daumen, Edits, Retries, Aufgabenerledigung), A/B-Tests, Latenz und Kosten pro Anfrage.",
+    "Fehlerfokussierte Prüfungen erwähnen: Halluzinationsrate, Safety- und Refusal-Tests, Regressions-Suiten bei jeder Prompt- oder Modelländerung."
+   ],
+   "b424f15c98": [
+    "Eine klare Definition geben: fluent Output, der nicht durch die Eingabe, den abgerufenen Kontext oder reale Fakten gestützt wird.",
+    "Typen unterscheiden: intrinsic (widerspricht der Quelle) vs. extrinsic (fügt ungestützte Fakten hinzu); faktische Fehler vs. erfundene Zitationen.",
+    "Ursachen erklären: Next-Token-Trainingsziel, Lücken oder Rauschen in den Trainingsdaten, Decoding-Einstellungen, fehlende oder schwache Grounding.",
+    "Mitigation und Messung aufzeigen: Retrieval-Grounding, Quellenangaben, constrained Output, Abstinenz bei Unsicherheit sowie Faithfulness-Metriken oder menschliche Überprüfung."
+   ],
+   "ff8b44a0e6": [
+    "Prompt Engineering als iterativen, testgetriebenen Kreislauf darstellen, nicht als einmalige Formulierungstricks.",
+    "Mit einer klaren Aufgabenbeschreibung beginnen: Rolle, Eingaben, Einschränkungen, Ausgabeformat (oft JSON-Schema) und einige repräsentative Beispiele.",
+    "Vor dem Tuning ein kleines Eval-Set aufbauen; jeweils nur eine Sache ändern (Anweisungen, Beispiele, Decomposition, Chain of Thought, Tool Use) und messen.",
+    "Wissen, wann man mit Prompting aufhört: Bei Wissens- oder Konsistenzlücken zu Retrieval, Fine-Tuning oder Code wechseln und Prompts wie Code versionieren."
+   ],
+   "1ed269bd91": [
+    "Klären, was Compaction bedeutet: ein Gespräch unter dem Kontextlimit halten, während das Wichtige (Ziele, Entscheidungen, Fakten, offene Aufgaben) erhalten bleibt.",
+    "Eine Policy vorschlagen: System-Prompt und letzte N Turns wörtlich behalten; ältere Turns in eine laufende Zusammenfassung überführen; wichtige Entitäten und Tool-Ergebnisse pinnen.",
+    "Mit Token-Zählung, einem Trigger-Schwellwert (z. B. 80 % des Fensters) und einem idempotenten Summarise-Schritt implementieren; Originale speichern, damit nichts verloren geht.",
+    "Testen: Unit-Tests für Grenzfälle sowie ein Eval, das Fragen zu frühen Turns vor und nach der Compaction stellt."
+   ],
+   "8b7af4ba64": [
+    "Kurze Definition: RAG ruft zur Query-Zeit relevante externe Dokumente ab und gibt sie dem LLM als Kontext, damit Antworten fundiert und aktuell sind.",
+    "Indexing: Dokumente laden, in Chunks teilen, Chunks embedden, Vektoren speichern (oft ergänzt durch Keyword-Suche).",
+    "Zur Query-Zeit: Query embedden, Top-k abrufen, optional re-ranken, Prompt mit Zitationen aufbauen und generieren.",
+    "Mit Trade-offs abschließen: Chunk-Größe, Recall vs. Precision, Latenz sowie separate Evaluation von Retrieval und Antworten."
+   ],
+   "04bc269692": [
+    "Das Context Window definieren: die maximale Token-Anzahl, die das Modell in einem Aufruf beachtet (Prompt plus Ausgabe).",
+    "Vorteile größerer Fenster: mehr Dokumente, längere Gespräche, weniger Retrieval-Hops.",
+    "Kosten: Attention-Compute und KV-Cache-Speicher wachsen mit der Länge, höhere Latenz und Preise sowie die Gefahr, dass Modelle Fakten in der Mitte langer Kontexte übersehen.",
+    "Praktische Antwort: Fenster je nach Anwendungsfall wählen und mit Retrieval, Zusammenfassung sowie Tests auf Long-Context-Evals kombinieren."
+   ],
+   "3ae4b97d9d": [
+    "Klären, welche Latenz relevant ist: Time to First Token oder gesamte Generierungszeit und bei welcher Batch-Größe.",
+    "Hebel auf Modellebene: Quantisierung, Distillation oder kleineres Modell, Speculative Decoding.",
+    "Hebel beim Serving: KV Caching, Continuous Batching, optimierte Attention-Kernels, Tensor Parallelism, Prompt Caching für gemeinsame Präfixe.",
+    "Hebel auf Anwendungsebene: kürzere Prompts und Ausgaben, Streaming, Caching häufiger Antworten; jede Änderung gegen die Qualität messen."
+   ],
+   "273854d79f": [
+    "Klären, warum mehrere Agents überhaupt benötigt werden; oft ist ein einzelner Agent mit Tools einfacher.",
+    "Ein Koordinationsmuster wählen: Orchestrator–Worker, Pipeline oder Debate/Critic und Rolle, Tools sowie Output-Vertrag jedes Agents definieren.",
+    "Gemeinsamen Zustand und Kommunikation behandeln: strukturierte Nachrichten, gemeinsamer Task-Store, Limits für Turns und Budget, um Schleifen zu vermeiden.",
+    "Evaluation und Sicherheit abdecken: End-to-End-Task-Erfolg, Tracing der Schritte jedes Agents, menschliche Checkpoints für risikoreiche Aktionen."
+   ],
+   "8446611ca7": [
+    "Definieren, was gute Deep-Research-Ergebnisse ausmacht: korrekt, gut belegt, vollständig zur Frage, lesbar und in akzeptabler Zeit geliefert.",
+    "Ein Task-Set aus realen Nutzeranfragen über verschiedene Domänen und Schwierigkeitsgrade aufbauen, mit von Experten verfassten Referenzantworten oder Rubrics.",
+    "Auf mehreren Achsen bewerten: faktische Genauigkeit und Gültigkeit der Zitationen (stützt die Quelle die Aussage?), Abdeckung und Synthesequalität – mit Experten und einem kalibrierten LLM-Judge.",
+    "Online-Signale (Speichern, Follow-ups, Report-Edits) und Guardrail-Metriken (Kosten, Latenz, unsichere Inhalte) hinzufügen und Regressionen pro Release tracken."
+   ],
+   "e2a1d01219": [
+    "Den Nutzen klären: Wer nutzt die Scores (Recruiter, Kandidaten) und welche Entscheidung sie beeinflussen.",
+    "Kriterien und Ground Truth definieren: job-relevante Rubrics, gelabelte Lebensläufe erfahrener Recruiter, Übereinstimmung zwischen Bewertern.",
+    "Das Modell auf Genauigkeit gegenüber den Labels und auf Fairness evaluieren: Ergebnisse über Gruppen vergleichen, Counterfactual-Resumes testen, die nur geschützte Attribute ändern.",
+    "Mit Guardrails ausliefern: menschliche Überprüfung von Entscheidungen, Erklärungen, Monitoring von Drift und Einhaltung von Einstellungsregulierungen."
+   ],
+   "41aed8da13": [
+    "Effizienz in Begriffen definieren, die das Unternehmen interessieren: Kosten pro gelöster Aufgabe, Latenz und Engineering-Aufwand – nicht nur Genauigkeit.",
+    "Qualität und Kosten gemeinsam messen: Antwortgenauigkeit oder Task-Erfolg zusammen mit Tokens, GPU- oder API-Ausgaben pro Anfrage und p95-Latenz.",
+    "Bei RAG zusätzlich Retrieval-Metriken (recall@k, Context Precision) hinzufügen, um zu sehen, ob Kosten in nützlichen Kontext fließen.",
+    "Mit einem Baseline (menschlicher Prozess oder vorheriges System) vergleichen und beschreiben, was Sie auf Basis der Zahlen geändert haben."
+   ],
+   "b0afd22d70": [
+    "Vom Modellziel ausgehen: welche Fähigkeiten und Sprachen die Daten vermitteln müssen und welche Risiken vermieden werden sollen.",
+    "Die Pipeline beschreiben: Sourcing (lizenziert, öffentlich, synthetisch), Deduplizierung, Qualitätsfilterung, Entfernung von Toxizität und PII, Dekontamination gegenüber Eval-Sets.",
+    "Die Mischung erklären: Domain-Gewichtung, Ablationen auf kleinen Modellen zur Entscheidung von Verhältnissen, Dokumentation von Herkunft und Lizenzen.",
+    "Als PM die Metriken und Trade-offs nennen: Gewinne bei Downstream-Evals, Kosten pro Token der Kuratierung, rechtliches Risiko und Iterationsgeschwindigkeit."
+   ],
+   "5667c19b66": [
+    "Zwei oder drei konkrete Beispiele mit klarem Vorher und Nachher wählen, keine bloße Tool-Liste.",
+    "Für jedes eine kurze STAR-Struktur verwenden: das Problem, wie Sie KI eingesetzt haben (Tools, Prompts, Workflow) und das messbare Ergebnis.",
+    "Urteilsvermögen zeigen: wo KI nicht funktioniert hat, wie Sie die Ausgabe geprüft haben und welche Privacy- oder Qualitätsgrenzen Sie respektiert haben.",
+    "Mit der geplanten Rollout-Strategie für das Team und der Messung der Adoption abschließen."
+   ],
+   "650feb5e55": [
+    "Agentic AI definieren: Systeme, die planen und mit Tools handeln, nicht nur Text generieren.",
+    "Konkrete Risiken nennen: falsche oder irreversible Handlungen, Prompt Injection durch nicht vertrauenswürdige Inhalte, Übervertrauen der Nutzer, unklare Verantwortlichkeit, Bias bei hochrisikoreichen Entscheidungen.",
+    "Mitigation-Maßnahmen vorschlagen: Least-Privilege-Tools, menschliche Freigabe für folgenreiche Schritte, Sandboxing, Audit Logs, Red Teaming und gestufte Einführung.",
+    "Zum jeweiligen Bereich (Gesundheitswesen, Finanzen, Recruiting) in Bezug setzen und Regulierung sowie Messung des verbleibenden Risikos erwähnen."
+   ],
+   "dc3db67b58": [
+    "Als begrenzte Build-Übung behandeln: Nutzer, Job-to-be-done und Zeitrahmen vor dem Coden bestätigen.",
+    "Die einfachste Architektur wählen, die funktioniert: ein einzelner Model-Call mit klarem Prompt und strukturiertem Output, dann Retrieval oder Tools nur bei Bedarf hinzufügen.",
+    "Während des Bauens Trade-offs erläutern: Modellauswahl, Latenz, Kosten, Fehlerbehandlung und was bewusst weggelassen wird.",
+    "Zeigen, wie Sie es testen würden: einige handerstellte Fälle, ein Eval-Set und eine Demo der Fehlerbehandlung."
+   ],
+   "f1e951f1d6": [
+    "Nutzer, Dateitypen, Skalierung, Berechtigungen und Aktualitätsanforderungen klären.",
+    "Ingestion: Dateien parsen (einschließlich PDFs und Tabellen), mit Metadaten chunken, embedden, indexieren; Zugriffskontrolle sowohl beim Indexieren als auch bei der Abfrage respektieren.",
+    "Retrieval: hybride Keyword- plus Vektorsuche, Re-Ranking, dann eine Antwort mit Links zurück zu den exakten Dateien generieren.",
+    "Messen: Retrieval-Recall, Antwortgenauigkeit mit Zitationen, Latenz und Nutzererfolg (haben sie die richtige Datei geöffnet?)."
+   ],
+   "1efa44f3dd": [
+    "Mit ein oder zwei konkreten Projekten antworten, nicht mit einem allgemeinen Ja.",
+    "Ihre Rolle, das Nutzerproblem und den tatsächlichen Beitrag der KI nennen (Modell, Daten, Prompts, Evaluation).",
+    "Ein Ergebnis und eine Erkenntnis teilen: eine bewegte Metrik und eine entdeckte Limitation, die Sie gehandhabt haben.",
+    "Bei begrenzter Berufserfahrung ein Side-Projekt oder den Lernweg aufzeigen und mit dieser Rolle verknüpfen."
+   ],
+   "5bb01594bf": [
+    "Die Semantik klären: verschachtelte Transaktionen, was get innerhalb einer Transaktion zurückgibt, Fehler bei Commit oder Rollback ohne offene Transaktion.",
+    "Design: ein Basis-Dict plus einen Stack von Transaktions-Layern; set schreibt in die oberste Schicht; get prüft die Schichten von oben nach unten; deletes verwenden einen Tombstone-Marker.",
+    "Commit führt die oberste Schicht in die darunterliegende (oder in die Basis) zusammen; abort entfernt die oberste Schicht.",
+    "Komplexität und Tests diskutieren: O(Tiefe)-Lesezugriffe, Speicher pro Layer sowie Edge Cases wie verschachtelte Commits und gelöschte Keys."
+   ],
+   "53c6571956": [
+    "Autoregressive Decoding erklären: jedes neue Token beachtet die Keys und Values aller vorherigen Tokens.",
+    "Ohne Cache werden diese Keys und Values bei jedem Schritt neu berechnet; der KV Cache speichert sie, sodass jeder Schritt nur das neue Token berechnet.",
+    "Dadurch reduziert sich der Aufwand pro Schritt von der Neuverarbeitung des gesamten Präfixes auf die Verarbeitung eines einzelnen Tokens – die Latenz sinkt deutlich.",
+    "Die Kosten erwähnen: Speicher wächst mit Batch-Größe, Sequenzlänge und Anzahl der Layer. Dies motiviert paged KV, quantisierten KV sowie Multi-Query- oder Grouped-Query-Attention."
+   ],
+   "c5b8eea02e": [
+    "First-Stage-Retrieval (Vektor oder BM25) ist auf Recall und Geschwindigkeit optimiert, daher enthält das Top-k häufig Nahtreffer.",
+    "Ein Re-Ranker (meist ein Cross-Encoder) bewertet jedes Query–Passage-Paar gemeinsam, ist genauer, aber langsamer und läuft daher nur auf den Kandidaten.",
+    "Bessere Reihenfolge bedeutet, dass die relevantesten Chunks in das begrenzte Context Window passen, was die Antwortqualität verbessert und Halluzinationen reduziert.",
+    "Trade-offs und Messung erwähnen: zusätzliche Latenz, Wahl von k sowie Metriken wie nDCG oder Antwortgenauigkeit mit und ohne Re-Ranking."
+   ],
+   "c1cef4dcd5": [
+    "Beide Begriffe definieren: Bias ist der Fehler durch zu einfache Annahmen; Variance ist die Empfindlichkeit gegenüber der konkreten Trainingsstichprobe.",
+    "Mit Under- und Overfitting sowie der Zerlegung des erwarteten Testfehlers in Bias², Variance und Noise verknüpfen.",
+    "Hebel nennen: Modellkomplexität, Regularisierung, mehr Daten, Ensembling (Bagging reduziert Variance, Boosting reduziert Bias).",
+    "Zeigen, wie Sie es in der Praxis mit Trainings- vs. Validierungskurven diagnostizieren."
+   ]
+  },
+  "stem": {
+   "c85bc2d695": "Design eines LLM-Inference-Batching-Systems",
+   "7e0f46d0f5": "Design von ChatGPT",
+   "13a1cecdc9": "Welche Methoden oder Metriken verwenden Sie, um die Leistung Ihres LLM zu bewerten?",
+   "b424f15c98": "Definieren Sie Halluzinationen in LLMs.",
+   "ff8b44a0e6": "Wie gehen Sie bei Prompt Engineering vor?",
+   "1ed269bd91": "Implementierung einer Chatbot-Compaction-Logik.",
+   "8b7af4ba64": "Erklären Sie, wie RAG funktioniert.",
+   "04bc269692": "Welche Auswirkungen hat die Anpassung der Context-Window-Größe eines LLM?",
+   "3ae4b97d9d": "Wie würden Sie die Inference-Zeiten bei LLMs reduzieren?",
+   "273854d79f": "Wie stellen Sie die Zusammenarbeit in Multi-Agent-Systemen sicher?",
+   "8446611ca7": "Wie würden Sie Evals für Deep Research aufbauen?",
+   "e2a1d01219": "Wie würden Sie ein KI-Bewertungssystem für Lebensläufe gestalten?",
+   "41aed8da13": "Wie messen Sie, ob ein LLM- oder RAG-Projekt, an dem Sie gearbeitet haben, effizient ist?",
+   "b0afd22d70": "Wie würden Sie die Datencuration für eine LLM-Training-Pipeline angehen?",
+   "5667c19b66": "Wie haben Sie KI in Ihre Arbeitsabläufe integriert? Gehen Sie anhand von Beispielen durch.",
+   "650feb5e55": "Welche ethischen Risiken birgt der Einsatz agentischer KI-Systeme in hochrisikoreichen Umgebungen?",
+   "dc3db67b58": "Ein Tool mit KI bauen",
+   "f1e951f1d6": "Design eines RAG-Systems für die Dateisuche.",
+   "1efa44f3dd": "Haben Sie bereits mit KI- oder Generative-AI-Produkten gearbeitet?",
+   "5bb01594bf": "Design und Implementierung eines In-Memory-Key-Value-Stores mit Unterstützung für set, transactional begin, commit und abort.",
+   "53c6571956": "Erklären Sie, wie der KV Cache die LLM-Inference beschleunigt.",
+   "c5b8eea02e": "Warum ist Re-Ranking im RAG-Pipeline nach der initialen Dokumentenabfrage wichtig?",
+   "c1cef4dcd5": "Was ist der Bias-Variance-Trade-off?"
+  }
+ }
+}
