@@ -75,7 +75,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <p><a href="${href(loc, 'sources/')}">${esc(t.sources)}</a> · <a href="https://github.com/SiinXu/ai-interview-bank">GitHub</a> · © Incidental AI</p>
 </div></footer>
 <script>window.IB=${JSON.stringify({ loc, base: BASE, pre: pre(loc), data: `${BASE}${pre(loc)}/data.json?v=${ver}` })};</script>
-<script defer src="https://stats.incidental.site/events.js" data-site="interview"></script>
+<script async src="https://stats.incidental.site/events.js" data-site="interview"></script>
 <script src="${BASE}/assets/app.js?v=${ver}" defer></script>
 </body></html>`;
 }
