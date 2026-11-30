@@ -36,7 +36,7 @@
 | 🔎 **Filters and search** | Company, role (AI PM, AI engineer, ML engineer, data scientist), type (product sense, LLM system design, ML fundamentals, coding, behavioural, cases & metrics, prompts & evals) and difficulty. Filters live in the URL, so a filtered view can be shared. |
 | 🃏 **Practice mode** | Draw a random card, think it through, then reveal the approach. |
 | 🏢 **Company pages** | One page per company with every question attributed to it. |
-| 🌐 **10 languages** | 简体中文 (default), 繁體中文, English, 日本語, 한국어, Bahasa Melayu, Tiếng Việt, Français, Español, Deutsch. Upstream questions stay in their original language. |
+| 🌐 **10 languages** | Simplified Chinese (default), Traditional Chinese, English, Japanese, Korean, Malay, Vietnamese, French, Spanish and German. Upstream questions stay in their original language. |
 | 🪟 **Shareable previews** | Click anywhere on a card to open a centred modal on desktop or a bottom sheet on mobile. The URL (`?q_id=`) can be shared; Esc, Back and the backdrop close it. |
 | 🌙 **Light and dark** | Flashcard look: cream cards, pencil grey, lemon highlights, handwritten headings. |
 
