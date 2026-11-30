@@ -185,6 +185,7 @@ for (const q of all) {
   byStem.set(k, q); out.push(q);
 }
 for (const q of out) if (!q.roles.length) q.roles = ['ai-engineer'];
+const SO = Object.keys(runs); out.sort((a, b) => SO.indexOf(a.source) - SO.indexOf(b.source) || a.id.localeCompare(b.id)); prev.questions.sort((a, b) => SO.indexOf(a.source) - SO.indexOf(b.source) || a.id.localeCompare(b.id));
 const changed = JSON.stringify(out) !== JSON.stringify(prev.questions);
 const meta = { lastChange: changed ? now : (prevMeta.lastChange || now), total: out.length, counts: Object.fromEntries(Object.entries(status.sources).map(([k, v]) => [k, v.count])) };
 if (changed) fs.writeFileSync(OUT, JSON.stringify({ questions: out }));
