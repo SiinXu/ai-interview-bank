@@ -13,6 +13,6 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sync"] }],
   // Per-IP limit for the live JSON endpoints (anti-scraping, no CAPTCHA).
   "ratelimits": [{ "name": "RL", "namespace_id": "4433", "simple": { "limit": 60, "period": 60 } }],
-  "triggers": { "crons": ["*/5 * * * *"] },
+  "triggers": { "crons": ["17 * * * *"] },
   "observability": { "enabled": true, "head_sampling_rate": 1 }
 }

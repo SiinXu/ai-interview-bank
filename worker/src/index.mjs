@@ -4,6 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { EXP_JOBS, expJob, finalizeRows, RUNS, mergeAll } from '../../scripts/core.mjs';
 import SOURCES from '../../data/sources.json';
 import SEED from '../../data/questions.json';
+import META from '../../data/meta.json';
 
 const ENABLED = new Set(SOURCES.filter(s => s.enabled !== false).map(s => s.id));
 const STEPS = [...EXP_JOBS.map((j, i) => ({ k: 'exp', i })), { k: 'src', sid: 'exponent' },
@@ -51,10 +52,12 @@ export class Sync extends DurableObject {
         const out = mergeAll(by).map(SLIM);
         const prev = await this.ctx.storage.get('live');
         const changed = !prev || JSON.stringify(prev.questions) !== JSON.stringify(out);
-        const lastChange = changed ? job.now : prev.lastChange;
+        // Unchanged vs the bundled seed -> keep the seed's real first-seen time instead of this run's time.
+        const sameAsSeed = JSON.stringify(out) === JSON.stringify(SEED.questions.filter(q => ENABLED.has(q.source)).map(SLIM));
+        const lastChange = sameAsSeed && META.lastChange ? META.lastChange : changed ? job.now : prev.lastChange;
         const failed = Object.values(job.res).filter(r => !r.ok).length;
         const status = { lastRun: job.now, finishedAt: new Date().toISOString(), runner: 'cloudflare-worker-cron', trigger: job.trigger, lastChange, total: out.length, failed, sources: job.res };
-        if (changed) await this.ctx.storage.put('live', { lastChange, questions: out });
+        if (changed || prev.lastChange !== lastChange) await this.ctx.storage.put('live', { lastChange, questions: out });
         await this.ctx.storage.put('status', status);
         const runs = (await this.ctx.storage.get('runs')) || []; runs.unshift({ trigger: job.trigger, lastRun: job.now, finishedAt: status.finishedAt, total: out.length, failed, changed }); await this.ctx.storage.put('runs', runs.slice(0, 48));
         job.running = false; await this.ctx.storage.put('job', job); await this.ctx.storage.delete('exp');
