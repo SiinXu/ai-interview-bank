@@ -1,7 +1,9 @@
 name: sync-and-deploy
 on:
+  # Primary hourly sync is the Cloudflare Worker cron (worker/, serves /status.json + /live/questions.json).
+  # This daily schedule is only a backup that refreshes the static pages (full /q/ pages, sitemap); GitHub may skip it.
   schedule:
-    - cron: '17 * * * *'   # hourly (UTC)
+    - cron: '41 9 * * *'
   workflow_dispatch:
   push:
     branches: [main]

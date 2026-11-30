@@ -1,0 +1,18 @@
+{
+  // Primary hourly sync for interview.incidental.site (no GitHub schedule dependency, no AI calls).
+  // Cron -> Durable Object "Sync" -> one fetch job per alarm (Exponent query groups, then each GitHub source) -> publish.
+  // The route serves /status.json and /live/questions.json from the DO; every other path passes through to GitHub Pages.
+  "$schema": "../../ai-style-library/node_modules/wrangler/config-schema.json",
+  "name": "interview-sync",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "interview.incidental.site/*", "zone_name": "incidental.site" }],
+  "durable_objects": { "bindings": [{ "name": "SYNC", "class_name": "Sync" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sync"] }],
+  // Per-IP limit for the live JSON endpoints (anti-scraping, no CAPTCHA).
+  "ratelimits": [{ "name": "RL", "namespace_id": "4433", "simple": { "limit": 60, "period": 60 } }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true, "head_sampling_rate": 1 }
+}
