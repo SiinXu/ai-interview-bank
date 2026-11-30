@@ -1,7 +1,7 @@
 import sys, asyncio
 from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8931/ai-interview-bank'
-OUT = '/workspace/interview-notes/shots/'
+OUT = '/workspace/interview-site-shots/'
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
