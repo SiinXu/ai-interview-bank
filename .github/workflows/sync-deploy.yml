@@ -13,8 +13,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  # Preview on github.io. When interview.incidental.site is bound: set repo variables BASE_PATH='' (empty), SITE_ORIGIN=https://interview.incidental.site, CNAME=interview.incidental.site
-  BASE_PATH: ${{ vars.BASE_PATH != null && vars.BASE_PATH || '/ai-interview-bank' }}
+  # Preview on github.io. When interview.incidental.site is bound: set repo variables SITE_ORIGIN=https://interview.incidental.site, CNAME=interview.incidental.site
+  BASE_PATH: ${{ vars.CNAME == '' && '/ai-interview-bank' || '' }}
   SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://siinxu.github.io/ai-interview-bank' }}
   CNAME: ${{ vars.CNAME || '' }}
 jobs:

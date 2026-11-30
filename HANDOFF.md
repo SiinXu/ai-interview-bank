@@ -23,6 +23,6 @@ Updated 2026-11-29 22:58 ET.
 
 ## Bind interview.incidental.site (after 总管 OK)
 1. DNS (incidental.site zone on Cloudflare): CNAME `interview` → `siinxu.github.io` (start DNS-only so GitHub can issue the cert; then proxied if wanted for bot rules).
-2. Repo variables: `BASE_PATH` = empty string, `SITE_ORIGIN` = https://interview.incidental.site, `CNAME` = interview.incidental.site. Re-run sync-and-deploy.
+2. Repo variables (setting CNAME switches BASE_PATH to root): `SITE_ORIGIN` = https://interview.incidental.site, `CNAME` = interview.incidental.site. Re-run sync-and-deploy.
 3. `gh api -X PUT repos/SiinXu/ai-interview-bank/pages -f cname=interview.incidental.site`, wait for cert, then `-F https_enforced=true`.
 4. Verify 200 + hreflang/canonical on the new origin; enable Cloudflare Bot Fight Mode / Block AI Scrapers.
