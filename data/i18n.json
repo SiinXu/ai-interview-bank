@@ -75,7 +75,18 @@
    "withApproachOnly": "Only questions with a specific approach",
    "hiddenZh": "{n} questions written only in Chinese are shown on the Chinese pages.",
    "notFound": "Page not found",
-   "notFoundText": "This page does not exist. Go back to the question bank."
+   "notFoundText": "This page does not exist. Go back to the question bank.",
+   "featured": "Featured: questions with a specific approach",
+   "featuredSub": "Start here. Each one has an answer approach written by us.",
+   "byType": "Practise by question type",
+   "topCos": "Top companies",
+   "seeAll": "See all",
+   "allQ": "All questions",
+   "st_q": "public questions",
+   "st_co": "companies",
+   "st_ap": "specific approaches",
+   "st_src": "public sources",
+   "browse": "Browse the bank"
   },
   "fw": {
    "product_sense": [
@@ -363,7 +374,18 @@
    "withApproachOnly": "只看有专门思路的题",
    "hiddenZh": "",
    "notFound": "页面不存在",
-   "notFoundText": "这个页面不存在，返回题库。"
+   "notFoundText": "这个页面不存在，返回题库。",
+   "featured": "精选：有专门思路的题",
+   "featuredSub": "先从这些题开始，每道都有本站撰写的答题思路。",
+   "byType": "按题型练",
+   "topCos": "热门公司",
+   "seeAll": "查看全部",
+   "allQ": "全部题目",
+   "st_q": "道公开题目",
+   "st_co": "家公司",
+   "st_ap": "道专门思路",
+   "st_src": "个公开来源",
+   "browse": "浏览题库"
   },
   "fw": {
    "product_sense": [
@@ -657,7 +679,18 @@
    "withApproachOnly": "只看有專門思路的題",
    "hiddenZh": "",
    "notFound": "頁面不存在",
-   "notFoundText": "這個頁面不存在，返回題庫。"
+   "notFoundText": "這個頁面不存在，返回題庫。",
+   "featured": "精選：有專門思路的題",
+   "featuredSub": "先從這些題開始，每道都有本站撰寫的答題思路。",
+   "byType": "按題型練",
+   "topCos": "熱門公司",
+   "seeAll": "檢視全部",
+   "allQ": "全部題目",
+   "st_q": "道公開題目",
+   "st_co": "家公司",
+   "st_ap": "道專門思路",
+   "st_src": "個公開來源",
+   "browse": "瀏覽題庫"
   },
   "fw": {
    "product_sense": [
@@ -951,7 +984,18 @@
    "withApproachOnly": "具体的なアプローチがある質問のみ",
    "hiddenZh": "中国語のみで記載された{n}件の質問は、中国語ページで表示されています。",
    "notFound": "ページが見つかりません",
-   "notFoundText": "このページは存在しません。質問バンクに戻ってください。"
+   "notFoundText": "このページは存在しません。質問バンクに戻ってください。",
+   "featured": "注目：個別の回答アプローチ付きの質問",
+   "featuredSub": "まずはここから。どれも当サイトが書いた回答アプローチ付きです。",
+   "byType": "質問タイプ別に練習",
+   "topCos": "主な企業",
+   "seeAll": "すべて見る",
+   "allQ": "すべての質問",
+   "st_q": "件の公開質問",
+   "st_co": "社",
+   "st_ap": "件の個別アプローチ",
+   "st_src": "件の公開ソース",
+   "browse": "質問バンクを見る"
   },
   "fw": {
    "product_sense": [
@@ -1239,7 +1283,18 @@
    "withApproachOnly": "구체적인 접근법이 있는 질문만",
    "hiddenZh": "중국어로만 작성된 {n}개 질문은 중국어 페이지에서 볼 수 있습니다.",
    "notFound": "페이지를 찾을 수 없습니다",
-   "notFoundText": "존재하지 않는 페이지입니다. 질문 은행으로 돌아가세요."
+   "notFoundText": "존재하지 않는 페이지입니다. 질문 은행으로 돌아가세요.",
+   "featured": "추천: 개별 답변 접근법이 있는 질문",
+   "featuredSub": "여기서 시작하세요. 모두 저희가 쓴 답변 접근법이 있습니다.",
+   "byType": "질문 유형별 연습",
+   "topCos": "주요 기업",
+   "seeAll": "전체 보기",
+   "allQ": "전체 질문",
+   "st_q": "개 공개 질문",
+   "st_co": "개 기업",
+   "st_ap": "개 개별 접근법",
+   "st_src": "개 공개 출처",
+   "browse": "질문 은행 둘러보기"
   },
   "fw": {
    "product_sense": [
@@ -1527,7 +1582,18 @@
    "withApproachOnly": "Hanya soalan dengan pendekatan khusus",
    "hiddenZh": "{n} soalan yang ditulis hanya dalam bahasa Cina ditunjukkan pada halaman bahasa Cina.",
    "notFound": "Halaman tidak ditemui",
-   "notFoundText": "Halaman ini tidak wujud. Kembali ke bank soalan."
+   "notFoundText": "Halaman ini tidak wujud. Kembali ke bank soalan.",
+   "featured": "Pilihan: soalan dengan pendekatan khusus",
+   "featuredSub": "Mula di sini. Setiap satu ada pendekatan jawapan yang kami tulis.",
+   "byType": "Berlatih mengikut jenis soalan",
+   "topCos": "Syarikat utama",
+   "seeAll": "Lihat semua",
+   "allQ": "Semua soalan",
+   "st_q": "soalan awam",
+   "st_co": "syarikat",
+   "st_ap": "pendekatan khusus",
+   "st_src": "sumber awam",
+   "browse": "Layari bank soalan"
   },
   "fw": {
    "product_sense": [
@@ -1815,7 +1881,18 @@
    "withApproachOnly": "Chỉ những câu hỏi có cách tiếp cận cụ thể",
    "hiddenZh": "{n} câu hỏi chỉ được viết bằng tiếng Trung được hiển thị trên các trang tiếng Trung.",
    "notFound": "Không tìm thấy trang",
-   "notFoundText": "Trang này không tồn tại. Quay lại ngân hàng câu hỏi."
+   "notFoundText": "Trang này không tồn tại. Quay lại ngân hàng câu hỏi.",
+   "featured": "Nổi bật: câu hỏi có hướng trả lời riêng",
+   "featuredSub": "Bắt đầu từ đây. Mỗi câu đều có hướng trả lời do chúng tôi viết.",
+   "byType": "Luyện theo loại câu hỏi",
+   "topCos": "Công ty nổi bật",
+   "seeAll": "Xem tất cả",
+   "allQ": "Tất cả câu hỏi",
+   "st_q": "câu hỏi công khai",
+   "st_co": "công ty",
+   "st_ap": "hướng trả lời riêng",
+   "st_src": "nguồn công khai",
+   "browse": "Xem ngân hàng câu hỏi"
   },
   "fw": {
    "product_sense": [
@@ -2103,7 +2180,18 @@
    "withApproachOnly": "Uniquement les questions avec une approche spécifique",
    "hiddenZh": "{n} questions rédigées uniquement en chinois sont affichées sur les pages chinoises.",
    "notFound": "Page introuvable",
-   "notFoundText": "Cette page n'existe pas. Retournez à la banque de questions."
+   "notFoundText": "Cette page n'existe pas. Retournez à la banque de questions.",
+   "featured": "À la une : questions avec une approche dédiée",
+   "featuredSub": "Commencez ici. Chacune a une approche de réponse rédigée par nous.",
+   "byType": "S'entraîner par type de question",
+   "topCos": "Entreprises principales",
+   "seeAll": "Tout voir",
+   "allQ": "Toutes les questions",
+   "st_q": "questions publiques",
+   "st_co": "entreprises",
+   "st_ap": "approches dédiées",
+   "st_src": "sources publiques",
+   "browse": "Parcourir la banque"
   },
   "fw": {
    "product_sense": [
@@ -2391,7 +2479,18 @@
    "withApproachOnly": "Solo preguntas con enfoque específico",
    "hiddenZh": "{n} preguntas escritas solo en chino se muestran en las páginas en chino.",
    "notFound": "Página no encontrada",
-   "notFoundText": "Esta página no existe. Vuelve al banco de preguntas."
+   "notFoundText": "Esta página no existe. Vuelve al banco de preguntas.",
+   "featured": "Destacadas: preguntas con enfoque propio",
+   "featuredSub": "Empieza aquí. Cada una tiene un enfoque de respuesta escrito por nosotros.",
+   "byType": "Practica por tipo de pregunta",
+   "topCos": "Empresas destacadas",
+   "seeAll": "Ver todo",
+   "allQ": "Todas las preguntas",
+   "st_q": "preguntas públicas",
+   "st_co": "empresas",
+   "st_ap": "enfoques propios",
+   "st_src": "fuentes públicas",
+   "browse": "Explorar el banco"
   },
   "fw": {
    "product_sense": [
@@ -2679,7 +2778,18 @@
    "withApproachOnly": "Nur Fragen mit spezifischem Lösungsansatz",
    "hiddenZh": "{n} nur auf Chinesisch verfasste Fragen werden auf den chinesischen Seiten angezeigt.",
    "notFound": "Seite nicht gefunden",
-   "notFoundText": "Diese Seite existiert nicht. Zurück zur Interview-Bank."
+   "notFoundText": "Diese Seite existiert nicht. Zurück zur Interview-Bank.",
+   "featured": "Empfohlen: Fragen mit eigenem Lösungsansatz",
+   "featuredSub": "Starte hier. Zu jeder gibt es einen von uns geschriebenen Lösungsansatz.",
+   "byType": "Nach Fragetyp üben",
+   "topCos": "Top-Unternehmen",
+   "seeAll": "Alle ansehen",
+   "allQ": "Alle Fragen",
+   "st_q": "öffentliche Fragen",
+   "st_co": "Unternehmen",
+   "st_ap": "eigene Ansätze",
+   "st_src": "öffentliche Quellen",
+   "browse": "Fragenbank ansehen"
   },
   "fw": {
    "product_sense": [

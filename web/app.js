@@ -19,6 +19,11 @@
   const paintUpd = st => { if (!upd) return; const t = upd.querySelectorAll('time'); if (st) { t[0].dateTime = st.lastRun; t[1].dateTime = st.lastChange; }
     t.forEach(x => { if (isNaN(new Date(x.dateTime))) return; x.title = x.textContent; x.textContent = rel(x.dateTime); }); };
   fetch(`${IB.base}/status.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).then(paintUpd).catch(() => paintUpd());
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.querySelectorAll('time.rel').forEach(x => { if (!isNaN(new Date(x.dateTime))) { x.title = x.textContent; x.textContent = rel(x.dateTime); } });
+  const io = 'IntersectionObserver' in window && !rm ? new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target);
+    en.target.querySelectorAll('.num[data-n]').forEach(n => { const N = +n.dataset.n, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 900); n.textContent = Math.round(N * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+  d.querySelectorAll('.reveal, .stats').forEach(el => io ? io.observe(el) : el.classList.add('in'));
   const view = d.querySelector('[data-view]'); if (!view) return;
   let DATA = null, FRAG = null;
   const load = () => DATA ? Promise.resolve(DATA) : fetch(IB.data).then(r => r.json()).then(j => (DATA = j));
@@ -46,7 +51,7 @@
   const countEl = view.querySelector('.count');
   const ui = k => DATA.ui[k];
   const card = x => { const co = x.c.slice(0, 3).map(c => DATA.co[c]).join(' · '); const main = x.st || x.s;
-    return `<article class="card" data-id="${x.id}"><div class="meta mono"><span>${esc(ui('type_' + x.t))}</span><span class="dot d-${x.df}">${esc(ui('diff_' + x.df))}</span></div><h3><a class="stretch" href="${qhref(x.id)}" data-q="${x.id}"${x.st ? '' : ` lang="${x.l}"`}>${esc(main)}</a></h3>${x.st ? `<p class="orig" lang="${x.l}">${esc(x.s)}</p>` : ''}<div class="foot-c mono"><span>${esc(co)}</span><span>${esc(DATA.src[x.src].n)}${x.a ? ' · <b class="ours">✎</b>' : ''}</span></div></article>`; };
+    return `<article class="card t-${x.t}" data-id="${x.id}"><div class="meta mono"><span class="tl">${DATA.ic[x.t]}${esc(ui('type_' + x.t))}</span><span class="dot d-${x.df}">${esc(ui('diff_' + x.df))}</span></div><h3><a class="stretch" href="${qhref(x.id)}" data-q="${x.id}"${x.st ? '' : ` lang="${x.l}"`}>${esc(main)}</a></h3>${x.st ? `<p class="orig" lang="${x.l}">${esc(x.s)}</p>` : ''}<div class="foot-c mono"><span>${esc(co)}</span><span>${esc(DATA.src[x.src].n)}${x.a ? ' · <b class="ours">✎</b>' : ''}</span></div></article>`; };
   let list = [], shown = 0; const PAGE = 24;
   const grid = view.querySelector('#grid'), more = view.querySelector('.more'), empty = view.querySelector('.empty');
   const order = arr => arr.slice().sort((a, b) => (!!b.a - !!a.a) || ((b.c[0] !== 'unattributed') - (a.c[0] !== 'unattributed')) || String(b.d || '').localeCompare(String(a.d || '')));
@@ -90,12 +95,12 @@
         if (e.shiftKey && (d.activeElement === a || d.activeElement === modal.querySelector('.sheet'))) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus(); } }
     });
     addEventListener('popstate', () => { const id = new URL(location.href).searchParams.get('q_id'); if (id) { pushed = false; openQ(id, false); } else { pushed = false; closeQ(true); } });
-    view.addEventListener('click', e => {
-      const c = e.target.closest('.card'); if (!c) return;
+    d.addEventListener('click', e => {
+      const c = e.target.closest('main .card'); if (!c) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault(); lastFocus = c.querySelector('.stretch'); openQ(c.dataset.id, true);
     });
-    view.addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('.card .stretch')) { e.preventDefault(); e.target.click(); } });
+    d.addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('.card .stretch')) { e.preventDefault(); e.target.click(); } });
   }
   // ---------- practice ----------
   const pcard = d.getElementById('pcard'); let cur = null;

@@ -31,6 +31,16 @@ const ver = Date.now().toString(36);
 // companies
 const coName = {}; const coCount = {};
 for (const q of questions) { if (HAN.test(q.stem)) q.lang = 'zh'; for (const c of q.companies) { coName[c.id] = c.name; } }
+const ICON = {
+  product_sense: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  llm_sysdesign: '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v2.5h11V9M12 11.5V15"/>',
+  ml_fundamentals: '<path d="M18 5H7l6 7-6 7h11"/>',
+  coding: '<path d="M8 6 3 12l5 6M16 6l5 6-5 6M14 4l-4 16"/>',
+  behavioral: '<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  case_metrics: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  prompt_eval: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/>'
+};
+const icon = (t, cls = 'ico') => `<span class="${cls} t-${t}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[t]}</svg></span>`;
 const ART = (t, sample) => `<div class="deck" aria-hidden="true"><div class="ic ic3"></div><div class="ic ic2"></div><div class="ic ic1"><span class="mono ic-k">${esc(t['type_llm_sysdesign'])}</span><span class="ic-q hand">${esc(sample)}</span><span class="ic-hl"></span></div></div>`;
 function shell(loc, { title, desc, path: p, body, alt = true, noindex = false, ld = null }) {
   const t = I18N[loc].ui; const lc = LOCALES.find(l => l[0] === loc);
@@ -42,7 +52,7 @@ function shell(loc, { title, desc, path: p, body, alt = true, noindex = false, l
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${abs(loc, p)}">
 <meta name="theme-color" content="#F6F4EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1A1917" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${BASE}/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="${BASE}/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${BASE}/assets/fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>${p === '' ? `<link rel="preload" as="image" href="${BASE}/assets/img/hero-1152.webp" type="image/webp">` : ''}
 <link rel="stylesheet" href="${BASE}/assets/app.css?v=${ver}">
 <script>(function(){try{var t=localStorage.getItem('ib_theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
@@ -76,7 +86,7 @@ function qFor(loc) {
 const card = (loc, q) => {
   const t = I18N[loc].ui; const lc = LOCALES.find(l => l[0] === loc);
   const main = q.st || q.s; const co = q.c.map(c => c === 'unattributed' ? t.unattributed : coName[c]).slice(0, 3).join(' · ');
-  return `<article class="card" data-id="${q.id}"><div class="meta mono"><span>${esc(t['type_' + q.t])}</span><span class="dot d-${q.df}">${esc(t['diff_' + q.df])}</span></div>
+  return `<article class="card t-${q.t}" data-id="${q.id}"><div class="meta mono"><span class="tl">${icon(q.t)}${esc(t['type_' + q.t])}</span><span class="dot d-${q.df}">${esc(t['diff_' + q.df])}</span></div>
 <h3><a class="stretch" href="${href(loc, 'q/' + q.id + '/')}" data-q="${q.id}"${!q.st && q.l !== lc[2].slice(0, 2) ? ` lang="${q.l}"` : ''}>${esc(main)}</a></h3>
 ${q.st ? `<p class="orig" lang="${q.l}">${esc(q.s)}</p>` : ''}
 <div class="foot-c mono"><span>${esc(co)}</span><span>${esc(SRC[q.src].name)}${q.a ? ' · <b class="ours">✎</b>' : ''}</span></div></article>`;
@@ -115,16 +125,35 @@ for (const [loc] of LOCALES) {
   const L = I18N[loc]; const t = L.ui; const data = qFor(loc);
   const byCo = {}; for (const q of data) for (const c of q.c) (byCo[c] ||= []).push(q);
   // data.json for client
-  write(`${pre(loc)}/data.json`, JSON.stringify({ q: data, co: Object.fromEntries(Object.keys(byCo).map(c => [c, c === 'unattributed' ? t.unattributed : coName[c]])), src: Object.fromEntries(sources.map(s => [s.id, { n: s.name, a: ZH.has(loc) ? s.author : (s.author_en || s.author), l: ZH.has(loc) ? s.license : s.license_en }])), fw: L.fw, ui: t }));
+  write(`${pre(loc)}/data.json`, JSON.stringify({ q: data, co: Object.fromEntries(Object.keys(byCo).map(c => [c, c === 'unattributed' ? t.unattributed : coName[c]])), src: Object.fromEntries(sources.map(s => [s.id, { n: s.name, a: ZH.has(loc) ? s.author : (s.author_en || s.author), l: ZH.has(loc) ? s.license : s.license_en }])), fw: L.fw, ui: t, ic: Object.fromEntries(TYPES.map(ty => [ty, icon(ty)])) }));
   const hiddenZh = ZH.has(loc) ? 0 : questions.filter(q => q.lang === 'zh').length;
-  const hero = `<section class="hero"><div><p class="kicker mono">${esc(fill(t.results, { n: data.length }))} · ${esc(Object.keys(byCo).length - 1)} ${esc(t.companies)} · ${esc(sources.length)} ${esc(t.sources)}</p>
+  const nAp = data.filter(q => q.a).length; const nCo = Object.keys(byCo).length - 1;
+  const hero = `<section class="hero"><picture class="hero-bg" aria-hidden="true"><source type="image/webp" srcset="${BASE}/assets/img/hero-900.webp 900w, ${BASE}/assets/img/hero-1152.webp 1152w" sizes="(max-width: 860px) 100vw, 1180px"><img src="${BASE}/assets/img/hero-1152.webp" alt="" width="1152" height="864" fetchpriority="high"></picture>
+<div class="hero-tx"><p class="kicker mono">Incidental AI · ${esc(t.updated)} <time class="rel" datetime="${meta.lastChange}">${esc(fmtTime(meta.lastChange, loc))}</time></p>
 <h1 class="display hand"><mark>${esc(t.site)}</mark></h1><p class="lede">${esc(t.tagline)}</p>
-<p><a class="btn" href="${href(loc, 'practice/')}">${esc(t.startPractice)} →</a></p></div>${ART(t, (L.stem?.['c85bc2d695']) || 'Design an LLM inference batching system')}</section>`;
+<p class="cta"><a class="btn" href="${href(loc, 'practice/')}">${esc(t.startPractice)} →</a><a class="btn soft" href="#all">${esc(t.browse)}</a></p></div>
+<div class="hero-card" aria-hidden="true"><span class="mono ic-k">${icon('llm_sysdesign')} ${esc(t['type_llm_sysdesign'])}</span><span class="ic-q hand">${esc(L.stem?.['c85bc2d695'] || 'Design an LLM inference batching system')}</span><span class="mono dim">Anthropic · Nebius</span></div></section>
+<section class="stats" aria-label="${esc(t.sources)}">
+<div class="stat s1"><b class="num" data-n="${data.length}">${data.length}</b><span>${esc(t.st_q)}</span></div>
+<div class="stat s2"><b class="num" data-n="${nCo}">${nCo}</b><span>${esc(t.st_co)}</span></div>
+<div class="stat s3"><b class="num" data-n="${nAp}">${nAp}</b><span>${esc(t.st_ap)}</span></div>
+<div class="stat s4"><b class="num" data-n="${sources.length}">${sources.length}</b><span>${esc(t.st_src)}</span></div></section>`;
+  const feat = data.filter(q => q.a).sort((a, b) => (b.c[0] !== 'unattributed') - (a.c[0] !== 'unattributed') || String(b.d).localeCompare(String(a.d)));
+  const bento = `<section class="sec reveal"><div class="sec-h"><h2 class="hand">${esc(t.featured)}</h2><a class="more-link" href="?ours=1#all">${esc(t.seeAll)} →</a></div><p class="sec-sub">${esc(t.featuredSub)}</p>
+<div class="bento">${feat.slice(0, 7).map((q, i) => { const co = q.c.map(c => c === 'unattributed' ? t.unattributed : coName[c]).slice(0, 3).join(' · ');
+    return `<article class="card bcard b${i} t-${q.t}" data-id="${q.id}"><div class="meta mono"><span class="tl">${icon(q.t)}${esc(t['type_' + q.t])}</span><span class="dot d-${q.df}">${esc(t['diff_' + q.df])}</span></div>
+<h3 class="${i === 0 ? 'hand big' : ''}"><a class="stretch" href="${href(loc, 'q/' + q.id + '/')}" data-q="${q.id}"${q.st ? '' : ` lang="${q.l}"`}>${esc(q.st || q.s)}</a></h3>
+${i < 3 ? `<ol class="peek">${q.a.slice(0, i === 0 ? 3 : 1).map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+<div class="foot-c mono"><span>${esc(co)}</span><span>${esc(SRC[q.src].name)} · <b class="ours">✎</b></span></div></article>`; }).join('')}</div></section>`;
+  const tc = {}; for (const q of data) tc[q.t] = (tc[q.t] || 0) + 1;
+  const types = `<section class="sec reveal"><div class="sec-h"><h2 class="hand">${esc(t.byType)}</h2></div><div class="types">${TYPES.map(ty => `<a class="tile t-${ty}" href="?type=${ty}#all">${icon(ty, 'ico lg')}<span class="tile-n">${esc(t['type_' + ty])}</span><span class="mono tile-c">${tc[ty] || 0}</span></a>`).join('')}</div></section>`;
+  const topCo = Object.entries(byCo).filter(([c]) => c !== 'unattributed').sort((a, b) => b[1].length - a[1].length).slice(0, 12);
+  const cos = `<section class="sec reveal"><div class="sec-h"><h2 class="hand">${esc(t.topCos)}</h2><a class="more-link" href="${href(loc, 'company/')}">${esc(t.seeAll)} →</a></div><div class="cos">${topCo.map(([c, arr], i) => `<a class="cotile c${i % 6}" href="${href(loc, 'company/' + c + '/')}"><span class="mono-g hand" aria-hidden="true">${esc(coName[c].slice(0, 1))}</span><span class="co-n">${esc(coName[c])}</span><span class="mono co-c">${arr.length}</span></a>`).join('')}</div></section>`;
   const list = (arr, fixedCo) => `${filtersHtml(loc, data, fixedCo)}<p class="count mono" aria-live="polite" data-tpl="${esc(t.results)}">${esc(fill(t.results, { n: arr.length }))}</p>
 <div class="grid" id="grid">${arr.slice(0, 24).map(q => card(loc, q)).join('')}</div><p class="empty" hidden>${esc(t.noResults)}</p><p class="more-w"><button class="btn ghost more" type="button" ${arr.length <= 24 ? 'hidden' : ''}>${esc(t.loadMore)}</button></p>
 ${hiddenZh ? `<p class="note">${esc(fill(t.hiddenZh, { n: hiddenZh }))}</p>` : ''}${modalHtml(loc)}`;
   const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: t.site, url: abs(loc), inLanguage: LOCALES.find(l => l[0] === loc)[2], publisher: { '@type': 'Organization', name: 'Incidental AI' } };
-  write(`${pre(loc)}/index.html`, shell(loc, { title: `${t.site} · Incidental AI`, desc: t.tagline, path: '', body: hero + `<section class="list" data-view="list">${list(data)}</section>`, ld })); sitemap.push(abs(loc)); pages++;
+  write(`${pre(loc)}/index.html`, shell(loc, { title: `${t.site} · Incidental AI`, desc: t.tagline, path: '', body: hero + bento + types + cos + `<section class="list sec" id="all" data-view="list"><div class="sec-h"><h2 class="hand">${esc(t.allQ)}</h2></div>${list(data)}</section>`, ld })); sitemap.push(abs(loc)); pages++;
   // practice
   write(`${pre(loc)}/practice/index.html`, shell(loc, { title: `${t.practice} · ${t.site}`, desc: t.practiceIntro, path: 'practice/', body: `<section class="page-head"><h1 class="display sm hand">${esc(t.practice)}</h1><p class="lede">${esc(t.practiceIntro)}</p></section><section class="practice" data-view="practice">${filtersHtml(loc, data)}<p class="count mono" aria-live="polite" data-tpl="${esc(t.results)}"></p><div class="pcard" id="pcard"><noscript>${esc(t.noResults)}</noscript></div><div class="pbtns"><button type="button" class="btn ghost reveal">${esc(t.reveal)}</button><button type="button" class="btn next">${esc(t.next)} →</button></div></section>` })); sitemap.push(abs(loc, 'practice/')); pages++;
   // companies
