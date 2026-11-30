@@ -152,6 +152,7 @@ async function exponent() {
 // status.json (lastRun, per-source ok / lastGood) is runtime state: not committed, deployed with the site.
 // Previous status is read from the live site (STATUS_URL) so "last good" survives between runs.
 const STATUS = ROOT + 'data/status.json';
+const ENABLED = new Set(JSON.parse(fs.readFileSync(ROOT + 'data/sources.json', 'utf8')).filter(s => s.enabled !== false).map(s => s.id)); // set "enabled": false in data/sources.json to switch a source off (its questions are removed on the next run)
 const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : { questions: [] };
 const prevMeta = fs.existsSync(META) ? JSON.parse(fs.readFileSync(META, 'utf8')) : {};
 let prevStatus = { sources: {} };
@@ -161,6 +162,7 @@ const now = new Date().toISOString();
 const status = { lastRun: now, sources: {} };
 let all = []; let failed = 0;
 for (const [sid, fn] of Object.entries(runs)) {
+  if (!ENABLED.has(sid)) { status.sources[sid] = { ok: true, disabled: true, count: 0 }; continue; }
   const old = prev.questions.filter(q => q.source === sid);
   try {
     const got = await fn();
@@ -193,4 +195,4 @@ fs.writeFileSync(META, JSON.stringify(meta, null, 2) + '\n');
 status.lastChange = meta.lastChange; status.total = out.length; status.failed = failed;
 fs.writeFileSync(STATUS, JSON.stringify(status, null, 2));
 console.log('total', out.length, 'changed', changed, JSON.stringify(meta.counts), 'failed', failed);
-if (failed === Object.keys(runs).length) process.exitCode = 1; // all sources down: fail the job (GitHub emails), data stays as before
+if (failed && failed === [...ENABLED].filter(s => runs[s]).length) process.exitCode = 1; // all sources down: fail the job (GitHub emails), data stays as before

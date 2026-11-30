@@ -20,6 +20,9 @@ const pre = loc => loc === 'zh-cn' ? '' : '/' + loc;
 const href = (loc, p = '') => `${BASE}${pre(loc)}/${p}`;
 const abs = (loc, p = '') => `${ORIGIN}${pre(loc)}/${p}`;
 const SRC = Object.fromEntries(sources.map(s => [s.id, s]));
+const OFF = new Set(sources.filter(s => s.enabled === false).map(s => s.id));
+for (let i = questions.length - 1; i >= 0; i--) if (OFF.has(questions[i].source)) questions.splice(i, 1);
+for (let i = sources.length - 1; i >= 0; i--) if (OFF.has(sources[i].id)) sources.splice(i, 1);
 const fmtDate = (d, loc) => d ? new Intl.DateTimeFormat(LOCALES.find(l => l[0] === loc)[2], { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(d)) : '—';
 const fmtTime = (d, loc) => new Intl.DateTimeFormat(LOCALES.find(l => l[0] === loc)[2], { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' }).format(new Date(d)) + ' ET';
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');
@@ -72,6 +75,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <p><a href="${href(loc, 'sources/')}">${esc(t.sources)}</a> · <a href="https://github.com/SiinXu/ai-interview-bank">GitHub</a> · © Incidental AI</p>
 </div></footer>
 <script>window.IB=${JSON.stringify({ loc, base: BASE, pre: pre(loc), data: `${BASE}${pre(loc)}/data.json?v=${ver}` })};</script>
+<script defer src="https://stats.incidental.site/events.js" data-site="interview"></script>
 <script src="${BASE}/assets/app.js?v=${ver}" defer></script>
 </body></html>`;
 }

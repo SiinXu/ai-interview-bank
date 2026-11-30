@@ -1,6 +1,6 @@
 (() => {
   const IB = window.IB, d = document, H = d.documentElement;
-  const track = (name, props) => { (window.__ibEvents ||= []).push([name, props, Date.now()]); }; // stats not whitelisted yet: local hook only
+  const track = (name, props) => { (window.__ibEvents ||= []).push([name, props, Date.now()]); try { window.ievt && window.ievt(name, props || {}); } catch (e) {} }; // incidental-stats (site=interview)
   // theme
   const tb = d.querySelector('.theme');
   tb && tb.addEventListener('click', () => {
@@ -117,6 +117,6 @@
     const rb = view.querySelector('.reveal'); rb.hidden = false;
   }
   view.querySelector('.reveal')?.addEventListener('click', () => { pcard.querySelectorAll('.hidden-ap').forEach(el => el.classList.remove('hidden-ap')); view.querySelector('.reveal').hidden = true; track('preview_open', { id: cur?.id, practice: 1 }); });
-  view.querySelector('.next')?.addEventListener('click', () => practiceNext());
+  view.querySelector('.next')?.addEventListener('click', () => { practiceNext(); track('start_practice', {}); });
   load().then(() => { apply(true); const id = params.get('q_id'); if (id && modal) openQ(id, false); });
 })();

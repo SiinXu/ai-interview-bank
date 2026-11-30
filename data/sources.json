@@ -9,7 +9,8 @@
   "author": "Exponent 社区（候选人回报）",
   "note": "只取题目标题（短句）、公司标签与日期，并链接原题页；不复制任何答案或讨论。",
   "author_en": "Exponent community (candidate reports)",
-  "note_en": "We take only the question title, company tags and date, and link to the original page. No answers or discussion are copied."
+  "note_en": "We take only the question title, company tags and date, and link to the original page. No answers or discussion are copied.",
+  "enabled": true
  },
  {
   "id": "kalyan-llm",
@@ -18,7 +19,8 @@
   "license": "Apache-2.0",
   "license_en": "Apache-2.0",
   "policy": "stem-link",
-  "author": "Kalyan KS"
+  "author": "Kalyan KS",
+  "enabled": true
  },
  {
   "id": "kalyan-rag",
@@ -27,7 +29,8 @@
   "license": "Apache-2.0",
   "license_en": "Apache-2.0",
   "policy": "stem-link",
-  "author": "Kalyan KS"
+  "author": "Kalyan KS",
+  "enabled": true
  },
  {
   "id": "dsi",
@@ -36,7 +39,8 @@
   "license": "CC-BY-4.0",
   "license_en": "CC-BY-4.0",
   "policy": "stem-link",
-  "author": "Alexey Grigorev & contributors"
+  "author": "Alexey Grigorev & contributors",
+  "enabled": true
  },
  {
   "id": "km1994",
@@ -46,6 +50,7 @@
   "license_en": "Apache-2.0",
   "policy": "stem-link",
   "author": "km1994",
-  "lang": "zh"
+  "lang": "zh",
+  "enabled": true
  }
 ]
