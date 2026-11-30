@@ -17,7 +17,7 @@
   const rel = iso => { const s = (new Date(iso) - Date.now()) / 1000; const rtf = new Intl.RelativeTimeFormat(H.lang, { numeric: 'auto' }); const a = Math.abs(s);
     return a < 3600 ? rtf.format(Math.round(s / 60), 'minute') : a < 86400 ? rtf.format(Math.round(s / 3600), 'hour') : rtf.format(Math.round(s / 86400), 'day'); };
   const paintUpd = st => { if (!upd) return; const t = upd.querySelectorAll('time'); if (st) { t[0].dateTime = st.lastRun; t[1].dateTime = st.lastChange; }
-    t.forEach(x => { x.title = x.textContent; x.textContent = rel(x.dateTime); }); };
+    t.forEach(x => { if (isNaN(new Date(x.dateTime))) return; x.title = x.textContent; x.textContent = rel(x.dateTime); }); };
   fetch(`${IB.base}/status.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).then(paintUpd).catch(() => paintUpd());
   const view = d.querySelector('[data-view]'); if (!view) return;
   let DATA = null, FRAG = null;
