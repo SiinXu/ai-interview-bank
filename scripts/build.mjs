@@ -47,8 +47,16 @@ const icon = (t, cls = 'ico') => `<span class="${cls} t-${t}" aria-hidden="true"
 const ART = (t, sample) => `<div class="deck" aria-hidden="true"><div class="ic ic3"></div><div class="ic ic2"></div><div class="ic ic1"><span class="mono ic-k">${esc(t['type_llm_sysdesign'])}</span><span class="ic-q hand">${esc(sample)}</span><span class="ic-hl"></span></div></div>`;
 function shell(loc, { title, desc, path: p, body, alt = true, noindex = false, ld = null }) {
   const t = I18N[loc].ui; const lc = LOCALES.find(l => l[0] === loc);
-  const alts = alt ? LOCALES.map(([l, , h]) => `<link rel="alternate" hreflang="${h}" href="${abs(l, p)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${abs('zh-cn', p)}">` : '';
-  const langMenu = LOCALES.map(([l, name, h]) => `<li><a lang="${h}" hreflang="${h}" href="${href(l, p)}" data-lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${name}</a></li>`).join('');
+  // Question pages are only built for locales that list the question (non-zh
+  // locales omit Chinese-language stems so those pages stay free of Han). The
+  // language switcher must not point at /{loc}/q/{id}/ pages that were never
+  // generated — crawlers followed those links for ~4,200 404s in a day.
+  const qId = (p.match(/^q\/([0-9a-f]{10})\/?$/) || [])[1];
+  const qRec = qId ? questions.find(x => x.id === qId) : null;
+  const locHasQ = l => qRec && (ZH.has(l) || qRec.lang !== 'zh');
+  const dest = l => (qId && !locHasQ(l)) ? href(l) : href(l, p);
+  const alts = alt ? LOCALES.map(([l, , h]) => `<link rel="alternate" hreflang="${h}" href="${qId && !locHasQ(l) ? abs(l) : abs(l, p)}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${qId && !locHasQ('zh-cn') ? abs('zh-cn') : abs('zh-cn', p)}">` : '';
+  const langMenu = LOCALES.map(([l, name, h]) => `<li><a lang="${h}" hreflang="${h}" href="${dest(l)}" data-lang="${l}"${l === loc ? ' aria-current="true"' : ''}>${name}</a></li>`).join('');
   return `<!doctype html><html lang="${lc[2]}" data-loc="${loc}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${abs(loc, p)}">${alts}

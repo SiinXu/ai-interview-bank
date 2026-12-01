@@ -106,12 +106,17 @@ export default {
       return json(await stub(env).start('manual'), 0);
     }
     const r = await fetch(req);
-    if (r.status === 404 && req.method === 'GET') {
+    if (r.status === 404 && (req.method === 'GET' || req.method === 'HEAD')) {
+      const prefix = s => {
+        const loc = String(s || '').replace(/^\//, '').toLowerCase();
+        if (!loc || loc === 'zh-cn') return '';
+        return '/' + loc;
+      };
       // Questions/companies added by the Worker sync after the last static build: open them client-side.
-      let m = p.match(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?)\/q\/([0-9a-f]{10})\/?$/);
-      if (m) return Response.redirect(`${u.origin}${m[1]}/?q_id=${m[2]}`, 302);
-      m = p.match(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?)\/company\/([a-z0-9-]+)\/?$/);
-      if (m) return Response.redirect(`${u.origin}${m[1]}/?company=${m[2]}#all`, 302);
+      let m = p.match(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?)\/q\/([0-9a-f]{10})\/?$/i);
+      if (m) return Response.redirect(`${u.origin}${prefix(m[1])}/?q_id=${m[2]}`, 302);
+      m = p.match(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?)\/company\/([a-z0-9-]+)\/?$/i);
+      if (m) return Response.redirect(`${u.origin}${prefix(m[1])}/?company=${m[2]}#all`, 302);
     }
     return r;
   },
