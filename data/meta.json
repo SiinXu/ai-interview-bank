@@ -1,8 +1,8 @@
 {
-  "lastChange": "2026-12-05T18:24:55.624Z",
-  "total": 1491,
+  "lastChange": "2026-12-06T18:14:55.408Z",
+  "total": 1490,
   "counts": {
-    "exponent": 578,
+    "exponent": 577,
     "kalyan-llm": 115,
     "kalyan-rag": 105,
     "dsi": 164,
